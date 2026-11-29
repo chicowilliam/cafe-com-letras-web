@@ -55,6 +55,204 @@
       },
       "executivo": { "prato": "Feijoada magra com arroz, farofa de limão, couve refogada, vinagrete e laranja", "preco": 44 },
       "vegano": { "prato": "Arroz vermelho temperado com grão-de-bico, linguiça de cogumelos e vinagrete de manga com pimenta dedo-de-moça e coentro", "preco": 49 }
+    },
+    {
+      "data": "2026-11-30",
+      "menuDoDia": {
+        "preco": 71,
+        "entrada": "Carpaccio de beterraba",
+        "principal": "Alcatra ao molho dijon acompanhada de arroz com brócolis e salada de rúcula com tomate",
+        "sobremesa": "Sagu ao vinho e creme de baunilha"
+      },
+      "executivo": { "prato": "Strogonoff de frango com arroz branco, chips de batata e salada", "preco": 44 },
+      "vegano": { "prato": "Almôndegas de soja ao molho picante de tomates acompanhadas de purê de abóbora e salada verde", "preco": 47 }
+    },
+    {
+      "data": "2026-12-01",
+      "menuDoDia": {
+        "preco": 74,
+        "entrada": "Saladinha de cenoura assada ao balsâmico com nozes",
+        "principal": "Pirarucu com abóbora cabotiá, leite de coco, pimenta de cheiro, tomate cereja, salsinha, castanha do Pará e banana grelhada acompanhado de arroz com brócolis",
+        "sobremesa": "Mousse de maracujá"
+      },
+      "executivo": { "prato": "Costelinha braseada com arroz, feijão, farofa de ovos e couve refogada", "preco": 44 },
+      "vegano": { "prato": "Almôndegas de soja ao molho picante de tomates acompanhadas de purê de abóbora e salada verde", "preco": 47 }
+    },
+    {
+      "data": "2026-12-02",
+      "menuDoDia": {
+        "preco": 71,
+        "entrada": "Saladinha caprese (Mix de folhas, mussarela de búfala, tomate andreia e molho pesto)",
+        "principal": "Alcatra ao próprio molho com arroz, farofa de banana e saladinha de couve",
+        "sobremesa": "Cassarola mineira"
+      },
+      "executivo": { "prato": "Parmegiana de frango com purê de batata e salada", "preco": 44 },
+      "vegano": { "prato": "Almôndegas de soja ao molho picante de tomates acompanhadas de purê de abóbora e salada verde", "preco": 47 }
+    },
+    {
+      "data": "2026-12-03",
+      "menuDoDia": {
+        "preco": 66,
+        "entrada": "Parmegiana de berinjela",
+        "principal": "Tilápia grelhada ao chimichurri fresco acompanhada de arroz cremoso de limão e tomate sweet",
+        "sobremesa": "Salada de frutas"
+      },
+      "executivo": { "prato": "Bife acebolado com arroz, feijão, fritas e salada", "preco": 44 },
+      "vegano": { "prato": "Almôndegas de soja ao molho picante de tomates acompanhadas de purê de abóbora e salada verde", "preco": 47 }
+    },
+    {
+      "data": "2026-12-04",
+      "menuDoDia": {
+        "preco": 74,
+        "entrada": "Salada Mediterrânea (Folhas, alcaparras, azeitona, tomate, picles de cebola e molho pesto)",
+        "principal": "Picadinho de alcatra com champignon, salada de tomate e ervilha, purê trufado e farofa de cebola crocante",
+        "sobremesa": "Mousse de limão"
+      },
+      "executivo": { "prato": "Feijão tropeiro com arroz branco, couve, ovo e lombo grelhado", "preco": 44 },
+      "vegano": { "prato": "Almôndegas de soja ao molho picante de tomates acompanhadas de purê de abóbora e salada verde", "preco": 47 }
+    },
+    {
+      "data": "2026-12-07",
+      "menuDoDia": {
+        "preco": 74,
+        "entrada": "Brusqueta de tomate confitado, manjericão e parmesão",
+        "principal": "Picadinho de filé com banana empanada, arroz, feijão e couve",
+        "sobremesa": "Cannoli de doce de leite"
+      },
+      "executivo": { "prato": "Strogonoff de frango com arroz branco, chips de batata e salada", "preco": 44 },
+      "vegano": { "prato": "Risoto ao pesto de manjericão com legumes grelhados e shitake frito", "preco": 49 }
+    },
+    {
+      "data": "2026-12-08",
+      "menuDoDia": {
+        "preco": 62,
+        "entrada": "Saladinha de tabule, folhas verdes, tomatinho e hortelã",
+        "principal": "Escondidinho de mandioca com carne seca, arroz branco e saladinha",
+        "sobremesa": "Mousse de maracujá com farofa amanteigada"
+      },
+      "executivo": { "prato": "Tilápia empanada com arroz branco, feijão e salada russa", "preco": 44 },
+      "vegano": { "prato": "Risoto ao pesto de manjericão com legumes grelhados e shitake frito", "preco": 49 }
+    },
+    {
+      "data": "2026-12-09",
+      "menuDoDia": {
+        "preco": 69,
+        "entrada": "Arancini 2 queijos com geleia de pimenta",
+        "principal": "Tilápia grelhada ao molho de limão com batatas salteadas, tomate, alcaparras, azeitona e manjericão",
+        "sobremesa": "Tapioca cremosa"
+      },
+      "executivo": { "prato": "Bife acebolado com arroz, feijão, fritas e salada", "preco": 44 },
+      "vegano": { "prato": "Risoto ao pesto de manjericão com legumes grelhados e shitake frito", "preco": 49 }
+    },
+    {
+      "data": "2026-12-10",
+      "menuDoDia": {
+        "preco": 62,
+        "entrada": "Batata bolinha com creme de queijo e farofa de bacon",
+        "principal": "Frango grelhado ao molho de laranja acompanhado de fettuccine com legumes",
+        "sobremesa": "Banana flambada com sorvete de creme"
+      },
+      "executivo": { "prato": "Costelinha ao molho barbecue com purê de mandioquinha, coleslaw e farofa crocante", "preco": 44 },
+      "vegano": { "prato": "Risoto ao pesto de manjericão com legumes grelhados e shitake frito", "preco": 49 }
+    },
+    {
+      "data": "2026-12-11",
+      "menuDoDia": {
+        "preco": 72,
+        "entrada": "Salada de folhas, cenoura assada, laranja e mix de castanhas",
+        "principal": "Ancho ao molho chimichurri com arroz ao alho e batata rústica",
+        "sobremesa": "Mousse de limão siciliano brûlée"
+      },
+      "executivo": { "prato": "Lombo a cavalo com arroz, feijão e couve refogada", "preco": 44 },
+      "vegano": { "prato": "Risoto ao pesto de manjericão com legumes grelhados e shitake frito", "preco": 49 }
+    },
+    {
+      "data": "2026-12-14",
+      "menuDoDia": {
+        "preco": 69,
+        "entrada": "Bruschetta de abobrinha com catupiry",
+        "principal": "Tilápia grelhada ao molho mediterrâneo com purê de batata e mix de folhas",
+        "sobremesa": "Banoffee"
+      },
+      "executivo": { "prato": "Strogonoff de frango com arroz branco, chips de batata e salada", "preco": 44 },
+      "vegano": { "prato": "Moqueca de cogumelos e grão-de-bico com arroz branco, brócolis e farofa crocante de cebola", "preco": 52 }
+    },
+    {
+      "data": "2026-12-15",
+      "menuDoDia": {
+        "preco": 64,
+        "entrada": "Salada de pera com redução de balsâmico",
+        "principal": "Frango ao creme de milho com couve flor empanada, arroz e salada de tomate",
+        "sobremesa": "Salada de frutas"
+      },
+      "executivo": { "prato": "Costelinha braseada com arroz, feijão, farofa de ovos e couve refogada", "preco": 44 },
+      "vegano": { "prato": "Moqueca de cogumelos e grão-de-bico com arroz branco, brócolis e farofa crocante de cebola", "preco": 52 }
+    },
+    {
+      "data": "2026-12-16",
+      "menuDoDia": {
+        "preco": 58,
+        "entrada": "Tomate à pizzaiolo",
+        "principal": "Linguiça caseira caipira com tutu, arroz, ovo frito, salada de couve e vinagrete",
+        "sobremesa": "Arroz doce moreno cremoso"
+      },
+      "executivo": { "prato": "Parmegiana de frango com purê de batata e salada", "preco": 44 },
+      "vegano": { "prato": "Moqueca de cogumelos e grão-de-bico com arroz branco, brócolis e farofa crocante de cebola", "preco": 52 }
+    },
+    {
+      "data": "2026-12-17",
+      "menuDoDia": {
+        "preco": 66,
+        "entrada": "Salada mix de repolho com bacon",
+        "principal": "Tilápia grelhada ao molho de champignon com legumes grelhados e arroz de açafrão",
+        "sobremesa": "Nuvem de morango (morango e chantilly)"
+      },
+      "executivo": { "prato": "Bife acebolado com arroz, feijão, fritas e salada", "preco": 44 },
+      "vegano": { "prato": "Moqueca de cogumelos e grão-de-bico com arroz branco, brócolis e farofa crocante de cebola", "preco": 52 }
+    },
+    {
+      "data": "2026-12-18",
+      "menuDoDia": {
+        "preco": 72,
+        "entrada": "Parmegiana de berinjela",
+        "principal": "Alcatra ao molho madeira com penne ao azeite de ervas e salada de tomate sweet",
+        "sobremesa": "Mousse de limão"
+      },
+      "executivo": { "prato": "Feijoada magra com arroz, farofa de limão, couve refogada, vinagrete e laranja", "preco": 44 },
+      "vegano": { "prato": "Moqueca de cogumelos e grão-de-bico com arroz branco, brócolis e farofa crocante de cebola", "preco": 52 }
+    },
+    {
+      "data": "2026-12-21",
+      "menuDoDia": {
+        "preco": 71,
+        "entrada": "Bruschetta de ragu ao roti com catupiry e geléia de pimenta biquinho",
+        "principal": "Bife a cavalo com baião de dois e ceviche de banana-da-terra",
+        "sobremesa": "Mousse de limão"
+      },
+      "executivo": { "prato": "Strogonoff de frango com arroz branco, chips de batata e salada", "preco": 44 },
+      "vegano": { "prato": "Fettuccine de sêmola com legumes ao alho e almôndegas de soja ao pomodoro", "preco": 47 }
+    },
+    {
+      "data": "2026-12-22",
+      "menuDoDia": {
+        "preco": 69,
+        "entrada": "Carpaccio de beterraba",
+        "principal": "Tilápia grelhada ao chimichurri com fettuccine ao creme de limão e brócolis ao alho",
+        "sobremesa": "Sagu ao vinho e creme de baunilha"
+      },
+      "executivo": { "prato": "Tilápia empanada com arroz branco, feijão e salada russa", "preco": 44 },
+      "vegano": { "prato": "Fettuccine de sêmola com legumes ao alho e almôndegas de soja ao pomodoro", "preco": 47 }
+    },
+    {
+      "data": "2026-12-23",
+      "menuDoDia": {
+        "preco": 72,
+        "entrada": "Saladinha caprese (Mix de folhas, mussarela de búfala, tomate andreia e molho pesto)",
+        "principal": "Picadinho de alcatra com champignon, salada de tomate e ervilha, purê trufado e farofa de cebola crocante",
+        "sobremesa": "Mousse de maracujá"
+      },
+      "executivo": { "prato": "Bife acebolado com arroz, feijão, fritas e salada", "preco": 44 },
+      "vegano": { "prato": "Fettuccine de sêmola com legumes ao alho e almôndegas de soja ao pomodoro", "preco": 47 }
     }
   ]
 }
