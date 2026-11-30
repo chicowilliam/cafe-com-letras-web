@@ -1,0 +1,93 @@
+---
+interface Props {
+  book: {
+    title: string;
+    author: string;
+    publisher: string;
+    pages: number;
+    image: {
+      src: string;
+      alt: string;
+      width: number;
+      height: number;
+      variants: { src: string; width: number }[];
+    };
+    awards: string;
+    recommendation: string[];
+    publishedAt: string;
+  };
+}
+
+const { book } = Astro.props;
+const { image } = book;
+const srcset = image.variants.map(variant => `${variant.src} ${variant.width}w`).join(', ');
+---
+
+<section class="livreiro" id="sugestao-do-livreiro" aria-labelledby="t-livreiro">
+  <div class="wrap">
+    <header class="livreiro-abertura">
+      <h2 class="h2" id="t-livreiro">Sugestão do Livreiro</h2>
+      <p>A cada quinze dias, a livraria do Café com Letras escolhe um livro para dividir com você. Pode ser um lançamento, um premiado ou alguma coisa que passou despercebida. A gente indica o que gostaria de ver nas mãos dos nossos leitores, numa mesa do Café, entre um café e outro. A obra pode ser encontrada na nossa livraria.</p>
+    </header>
+    <article class="livreiro-artigo" aria-labelledby="t-livreiro-livro" data-publicado-em={book.publishedAt}>
+      <figure class="livreiro-capa">
+        <img
+          src={image.src}
+          srcset={srcset || undefined}
+          sizes="(min-width:1360px) 500px, (min-width:1024px) 38vw, (min-width:560px) 520px, calc(100vw - 40px)"
+          width={image.width}
+          height={image.height}
+          alt={image.alt}
+          decoding="async"
+          fetchpriority="high"
+        />
+      </figure>
+      <div class="livreiro-texto">
+        <header class="livreiro-livro">
+          <h3 id="t-livreiro-livro">{book.title}</h3>
+          <p class="meta">{book.author} | {book.publisher} | {book.pages} páginas</p>
+          <p class="livreiro-premios">{book.awards}</p>
+        </header>
+        <div class="livreiro-indicacao">
+          <h4>Por que indicamos</h4>
+          {book.recommendation.map(paragraph => <p>{paragraph}</p>)}
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .livreiro { padding-block: clamp(var(--s5), 4vw, var(--s7)) var(--s4); }
+  .livreiro-abertura, .livreiro-artigo { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .livreiro-abertura {
+    gap: var(--s4);
+    padding-bottom: clamp(var(--s5), 4vw, var(--s7));
+    border-bottom: 1.5px solid var(--tinta);
+  }
+  .livreiro-abertura p { max-width: 58ch; font-size: clamp(18px, 1.6vw, 21px); line-height: 1.6; }
+  .livreiro-artigo { gap: clamp(var(--s5), 4vw, var(--s8)); padding-top: clamp(var(--s5), 4vw, var(--s7)); }
+  .livreiro-capa { margin: 0; width: 100%; max-width: 520px; }
+  .livreiro-capa img { width: 100%; height: auto; }
+  .livreiro-texto { min-width: 0; max-width: 62ch; overflow-wrap: anywhere; }
+  .livreiro-livro, .livreiro-indicacao { display: grid; gap: var(--s3); }
+  .livreiro-livro h3 { font-size: clamp(46px, 7vw, 94px); line-height: .98; }
+  .livreiro-livro .meta { font-size: 16px; }
+  .livreiro-livro .livreiro-premios {
+    margin-top: var(--s1);
+    padding-inline-start: var(--s3);
+    border-inline-start: 2px solid var(--vegano);
+    color: var(--vegano);
+    font: 700 16px/1.45 var(--f-display);
+  }
+  .livreiro-indicacao { margin-top: var(--s5); }
+  .livreiro-indicacao h4 { font-size: clamp(23px, 2.5vw, 30px); line-height: 1.1; }
+  .livreiro-indicacao p { font-size: clamp(17px, 1.4vw, 20px); line-height: 1.65; }
+  @media (min-width: 1024px) {
+    .livreiro-abertura, .livreiro-artigo {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(var(--s6), 4vw, var(--s8));
+      align-items: start;
+    }
+  }
+</style>

@@ -12,6 +12,8 @@ import SiteFooter from '../components/SiteFooter.astro';
 import Visit from '../components/Visit.astro';
 import HomeExhibitions from '../components/HomeExhibitions.astro';
 import BookLaunches from '../components/BookLaunches.astro';
+import BookRecommendation from '../components/BookRecommendation.astro';
+import bookRecommendation from '../data/sugestao-do-livreiro.json';
 import FAQ from '../components/FAQ.astro';
 import '../styles/institutional.css';
 import {whatsapp,type WhatsAppContext} from '../config/whatsapp';
@@ -110,7 +112,7 @@ const [booksBeforeUpcoming,booksBetweenLaunches,booksAfterRecent]=adapt(livraria
    :custom?<Fragment set:html={adapt(custom.html)} />
    :v2Home?<><Fragment set:html={homeBeforeExhibitions}/><HomeExhibitions/><Fragment set:html={homeBeforeVisit}/><Visit v2/><Fragment set:html={homeAfterVisit}/></>
    :v2Casa?<><Fragment set:html={casaBeforeVisit}/><Visit v2/><Fragment set:html={casaBeforeFAQ}/><FAQ v2/><Fragment set:html={casaAfterFAQ}/></>
-   :v2Books?<><Fragment set:html={booksBeforeUpcoming}/><BookLaunches group="upcoming"/><Fragment set:html={booksBetweenLaunches}/><BookLaunches group="recent"/><Fragment set:html={booksAfterRecent}/></>
+   :v2Books?<><Fragment set:html={booksBeforeUpcoming}/><BookRecommendation book={bookRecommendation}/><BookLaunches group="upcoming"/><Fragment set:html={booksBetweenLaunches}/><BookLaunches group="recent"/><Fragment set:html={booksAfterRecent}/></>
    :<Fragment set:html={adapt(content[name] ?? home)} />}
   {!documentTitle&&!v2Casa&&<>{!v2Home&&<Visit/>}<FAQ/></>}
   <SiteFooter hasVisit={!documentTitle} v2={v2Design}/>

@@ -1,0 +1,32 @@
+{
+  "title": "Meridiana",
+  "author": "Eliana Alves Cruz",
+  "publisher": "Companhia das Letras",
+  "pages": 184,
+  "image": {
+    "src": "/img/livraria/meridiana-1024.webp",
+    "alt": "Capa de Meridiana, de Eliana Alves Cruz, sobre fundo verde. A capa retrata uma mulher negra vestida de branco e, no canto inferior direito da imagem, aparece o selo de premiado no Jabuti 2026.",
+    "width": 1024,
+    "height": 1024,
+    "variants": [
+      {
+        "src": "/img/livraria/meridiana-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/img/livraria/meridiana-768.webp",
+        "width": 768
+      },
+      {
+        "src": "/img/livraria/meridiana-1024.webp",
+        "width": 1024
+      }
+    ]
+  },
+  "awards": "Vencedor do Prêmio Jabuti 2026 (Romance Literário) e do Prêmio Guimarães Rosa, da ABL",
+  "recommendation": [
+    "Uma família negra consegue subir na vida e se muda para um prédio de classe média. Só que chegar não é a mesma coisa que pertencer. Em Meridiana, Eliana Alves Cruz conta essa travessia ao longo de três gerações e por meio de seis narradores. Cada voz mostra um ângulo do mesmo Brasil, aquele em que as portas se abrem, mas os olhares continuam vigiando quem entra.",
+    "A prosa é leve e direta, e o livro é curto, desses que se leem em duas tardes. Mesmo assim, ele fica com a gente por muito tempo depois da última página. É um romance sobre casa, memória e o preço de seguir em frente, escrito por uma das vozes mais importantes da literatura brasileira hoje. Leia e depois venha conversar com a gente sobre ele."
+  ],
+  "publishedAt": "2026-11-30"
+}
