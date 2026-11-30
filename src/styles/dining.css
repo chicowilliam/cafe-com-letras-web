@@ -16,6 +16,36 @@
 .dining-section-nav .chip { border-color: #fff; color: #fff; padding-inline: 13px; font-size: 13px; }
 .dining-lunch-intro { gap: clamp(16px, 4vw, 64px); align-items: end; margin-bottom: clamp(20px, 4vw, 40px); }
 
+.chef-intro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 24px;
+  margin-bottom: clamp(24px, 4vw, 40px);
+}
+.chef-intro > * { min-width: 0; overflow-wrap: anywhere; }
+.chef-intro .mono { white-space: nowrap; }
+[data-chef-grid] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px 24px;
+}
+[data-chef-grid] .chef-dish.h3 {
+  margin-top: 10px;
+  font-size: 24px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 768px) {
+  [data-chef-grid] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  [data-chef-grid] .chef-dish.h3 { font-size: 22px; }
+}
+@media (min-width: 1280px) {
+  [data-chef-grid].grid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  [data-chef-grid].grid4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
 .dining-mobile { padding: 28px max(20px, env(safe-area-inset-right)) 24px max(20px, env(safe-area-inset-left)); }
 .dining-mobile-title { font-size: clamp(30px, 9vw, 42px); margin-block: 8px 0; }
 .dining-chef-note { margin-top: 12px; padding-top: 12px; border-top: 1px solid rgb(255 255 255 / .6); font-size: 15px; }
