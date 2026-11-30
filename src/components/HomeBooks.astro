@@ -1,0 +1,41 @@
+---
+import BookClubs from './BookClubs.astro';
+import BookLaunches from './BookLaunches.astro';
+import recommendation from '../data/sugestao-do-livreiro.json';
+---
+
+<section class="secao livraria-home" aria-labelledby="t-livros">
+  <div class="wrap">
+    <h2 class="h2" id="t-livros">Livros à mesa</h2>
+    <div class="livraria-home-grade">
+      <div>
+        <figure class="foto r32">
+          <img alt="Estante da livraria do Café com Letras, com luminária verde de banqueiro sobre os livros e papel de parede de folhas" decoding="async" height="300" loading="lazy" sizes="(min-width: 1360px) 496px, (min-width: 1024px) 40vw, (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)" src="/img/livraria/livraria-home-640.webp?v=2" srcset="/img/livraria/livraria-home-640.webp?v=2 640w, /img/livraria/livraria-home-1280.webp?v=2 1280w" width="640" />
+        </figure>
+        <section class="livraria-home-bloco" aria-labelledby="t-home-a-livraria">
+          <h3 class="h3" id="t-home-a-livraria">A Livraria</h3>
+          <p>Desde 1996 os livros dividem o salão com a cozinha e a música. A livraria recebe lançamentos e clubes de leitura; os livros estão à venda na loja.</p>
+          <a class="link" href="/livraria/#a-livraria">Conheça a Livraria</a>
+        </section>
+      </div>
+      <div class="livraria-home-atividades">
+        <section class="livraria-home-bloco" aria-labelledby="t-home-livreiro">
+          <h3 class="h3" id="t-home-livreiro">Sugestão do Livreiro</h3>
+          <p><strong><cite>{recommendation.title}</cite></strong> · {recommendation.author}</p>
+          <a class="link" href="/livraria/#sugestao-do-livreiro">Leia a indicação</a>
+        </section>
+        <section class="livraria-home-bloco" aria-labelledby="t-home-lancamentos">
+          <h3 class="h3" id="t-home-lancamentos">Próximos lançamentos</h3>
+          <p class="meta">Lançamentos literários no Café</p>
+          <BookLaunches group="home" />
+          <a class="link" href="/livraria/#proximos-lancamentos">Ver a agenda de lançamentos</a>
+        </section>
+        <section class="livraria-home-bloco" aria-labelledby="t-home-clubes">
+          <h3 class="h3" id="t-home-clubes">Clubes de leitura</h3>
+          <BookClubs compact />
+          <a class="link" href="/livraria/#clubes-de-leitura">Conheça os clubes de leitura</a>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>

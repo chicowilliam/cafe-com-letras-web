@@ -4,9 +4,9 @@ import { publicData } from '../lib/data';
 import { businessDay } from '../lib/presentation';
 import { reservationUrl } from '../config/visit';
 
-interface Props { group: 'upcoming' | 'recent' }
+interface Props { group: 'home' | 'upcoming' | 'recent' }
 const { group } = Astro.props;
-const upcoming = group === 'upcoming';
+const upcoming = group !== 'recent';
 const today = process.env.CONTENT_DATE ?? businessDay();
 const dateLabel = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', timeZone: 'UTC' });
 const artists = new Map(publicData.artists.map(artist => [artist.artist_id, artist]));
@@ -45,7 +45,26 @@ const rows = upcoming ? future : recent;
 const headingId = upcoming ? 't-prox' : 't-rec';
 ---
 
-<section class:list={['secao', upcoming ? 'livraria-proximos' : 'livraria-recentes']} aria-labelledby={headingId}>
+{group === 'home' ? (
+  <>
+    <p data-book-empty hidden={!!rows.length}>Ainda não há próximos lançamentos confirmados.</p>
+    <ul class="livraria-home-agenda" role="list" data-book-list="home" data-book-day={today}>
+      {rows.map(item => (
+        <li data-book-start={item.day + item.time}>
+          <time datetime={item.iso} class="meta">
+            <strong>{item.iso.slice(8)}/{item.iso.slice(5, 7)}</strong>
+            <span>{shortTime(item.time)}</span>
+          </time>
+          <div>
+            <strong>{item.title}</strong>
+            {item.author && <span class="meta">{item.author}</span>}
+          </div>
+        </li>
+      ))}
+    </ul>
+  </>
+) : (
+<section class:list={['secao', upcoming ? 'livraria-proximos' : 'livraria-recentes']} id={upcoming ? 'proximos-lancamentos' : undefined} aria-labelledby={headingId}>
   <div class="wrap">
     <div class="cab">
       <div>
@@ -74,15 +93,16 @@ const headingId = upcoming ? 't-prox' : 't-rec';
     </ul>
   </div>
 </section>
+)}
 
 <script>
   import { businessDay } from '../lib/presentation';
 
-  const upcoming = document.querySelector<HTMLUListElement>('[data-book-list="upcoming"]');
+  const upcoming = document.querySelector<HTMLUListElement>('[data-book-list="upcoming"], [data-book-list="home"]');
   const recent = document.querySelector<HTMLUListElement>('[data-book-list="recent"]');
   const empty = document.querySelector<HTMLElement>('[data-book-empty]');
   const reserve = document.querySelector<HTMLElement>('[data-book-reserve]');
-  if (upcoming && recent && empty && reserve) {
+  if (upcoming && empty) {
     const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-book-start]'))
       .sort((a, b) => (a.dataset.bookStart ?? '').localeCompare(b.dataset.bookStart ?? ''));
     let lastDay = upcoming.dataset.bookDay;
@@ -92,13 +112,17 @@ const headingId = upcoming ? 't-prox' : 't-rec';
       const today = businessDay(now);
       if (today !== lastDay) {
         const next = rows.filter(row => (row.dataset.bookStart ?? '').slice(0, 8) >= today);
-        const past = rows.filter(row => (row.dataset.bookStart ?? '').slice(0, 8) < today).reverse();
-        const focus = document.activeElement;
-        upcoming.append(...next);
-        recent.append(...past);
+        if (recent) {
+          const focus = document.activeElement;
+          upcoming.append(...next);
+          recent.append(...rows.filter(row => (row.dataset.bookStart ?? '').slice(0, 8) < today).reverse());
+          if (focus instanceof HTMLElement && focus.closest('[data-book-start]')) focus.focus({preventScroll: true});
+        } else {
+          const visible = new Set(next);
+          for (const row of rows) row.hidden = !visible.has(row);
+        }
         empty.hidden = next.length > 0;
-        reserve.hidden = next.length === 0;
-        if (focus instanceof HTMLElement && focus.closest('[data-book-start]')) focus.focus({preventScroll: true});
+        if (reserve) reserve.hidden = next.length === 0;
         lastDay = today;
       }
       window.clearTimeout(timer);

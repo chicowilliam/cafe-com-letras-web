@@ -276,6 +276,23 @@ body[data-v2] .acordeao.faq .conteudo p{color:var(--texto-2)}
 body[data-v2] .divisor{border:0;border-top:1.5px solid var(--tinta);margin:0}
 
 /* ---------- livros ---------- */
+body[data-v2] .livraria-home-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s5);margin-top:var(--s6)}
+body[data-v2] .livraria-home-bloco{display:grid;gap:var(--s2);padding-block-start:var(--s5);min-width:0;overflow-wrap:anywhere}
+body[data-v2] .livraria-home-atividades .livraria-home-bloco{border-top:1px solid var(--linha)}
+body[data-v2] .livraria-home-atividades .livraria-home-bloco+.livraria-home-bloco{margin-top:var(--s4)}
+body[data-v2] .livraria-home-bloco .link{justify-self:start}
+body[data-v2] .livraria-home-bloco .meta{font-size:14px}
+body[data-v2] :is(.livraria-home-agenda,.livraria-home-clubes){list-style:none;padding:0;margin:0}
+body[data-v2] .livraria-home-agenda li{display:grid;grid-template-columns:4.25rem minmax(0,1fr);gap:var(--s3);padding:var(--s2) 0;line-height:1.35}
+body[data-v2] .livraria-home-agenda li[hidden],body[data-v2] .livraria-home-agenda:not(:has(li:not([hidden]))){display:none}
+body[data-v2] .livraria-home-agenda li:not([hidden])~li{border-top:1px solid var(--linha)}
+body[data-v2] .livraria-home-agenda time strong{color:var(--tinta)}
+body[data-v2] :is(.livraria-home-agenda,.livraria-home-clubes) span{display:block}
+body[data-v2] .livraria-home-clubes li+li{margin-top:var(--s2)}
+body[data-v2] .livraria-home-clubes span{color:var(--texto-2);font-size:16px;line-height:1.45}
+@media (min-width:1024px){
+  body[data-v2] .livraria-home-grade{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(var(--s6),5vw,var(--s8));margin-top:var(--s7)}
+}
 body[data-v2] .livraria-salao figure{margin:0}
 body[data-v2] .livraria-salao img{width:100%;height:auto}
 body[data-v2] :is(.livraria-proximos,.livraria-recentes,.livraria-autores) .tag + .h2{margin-top:var(--s3)}

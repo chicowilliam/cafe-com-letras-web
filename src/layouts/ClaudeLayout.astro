@@ -12,6 +12,8 @@ import SiteFooter from '../components/SiteFooter.astro';
 import Visit from '../components/Visit.astro';
 import HomeExhibitions from '../components/HomeExhibitions.astro';
 import BookLaunches from '../components/BookLaunches.astro';
+import BookClubs from '../components/BookClubs.astro';
+import HomeBooks from '../components/HomeBooks.astro';
 import BookRecommendation from '../components/BookRecommendation.astro';
 import bookRecommendation from '../data/sugestao-do-livreiro.json';
 import FAQ from '../components/FAQ.astro';
@@ -69,11 +71,13 @@ const adaptBase=(html:string)=>(production&&!legalReview.approved?html.replace(/
 const adapt=(html:string)=>adaptBase(html).replace('<main>','<main id="main-content" tabindex="-1">');
 const [homeBeforeExhibitions,homeAfterExhibitions]=adapt(home).split('<!--official-exhibitions-->');
 if (homeAfterExhibitions===undefined) throw new Error('Home V2: ponto de montagem de Exposições ausente.');
-const [homeBeforeVisit,homeAfterVisit]=homeAfterExhibitions.split('<!--official-visit-->');
+const [homeBeforeBooks,homeAfterBooks]=homeAfterExhibitions.split('<!--home-books-->');
+if (homeAfterBooks===undefined) throw new Error('Home V2: ponto de montagem da Livraria ausente.');
+const [homeBeforeVisit,homeAfterVisit]=homeAfterBooks.split('<!--official-visit-->');
 const [casaBeforeVisit,casaAfterVisit]=adapt(casa).split('<!--official-visit-->');
 if (casaAfterVisit===undefined) throw new Error('Casa V2: ponto de montagem de Visite ausente.');
 const [casaBeforeFAQ,casaAfterFAQ]=casaAfterVisit.split('<!--official-faq-->');
-const [booksBeforeUpcoming,booksBetweenLaunches,booksAfterRecent]=adapt(livraria).split('<!--book-launches-->');
+const [booksBeforeUpcoming,booksBeforeClubs,booksAfterClubs,booksAfterRecent]=adapt(livraria).split(/<!--(?:book-launches|book-clubs)-->/);
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -110,9 +114,9 @@ const [booksBeforeUpcoming,booksBetweenLaunches,booksAfterRecent]=adapt(livraria
   }
   {documentTitle?<main id="conteudo"><slot/></main>
    :custom?<Fragment set:html={adapt(custom.html)} />
-   :v2Home?<><Fragment set:html={homeBeforeExhibitions}/><HomeExhibitions/><Fragment set:html={homeBeforeVisit}/><Visit v2/><Fragment set:html={homeAfterVisit}/></>
+   :v2Home?<><Fragment set:html={homeBeforeExhibitions}/><HomeExhibitions/><Fragment set:html={homeBeforeBooks}/><HomeBooks/><Fragment set:html={homeBeforeVisit}/><Visit v2/><Fragment set:html={homeAfterVisit}/></>
    :v2Casa?<><Fragment set:html={casaBeforeVisit}/><Visit v2/><Fragment set:html={casaBeforeFAQ}/><FAQ v2/><Fragment set:html={casaAfterFAQ}/></>
-   :v2Books?<><Fragment set:html={booksBeforeUpcoming}/><BookRecommendation book={bookRecommendation}/><BookLaunches group="upcoming"/><Fragment set:html={booksBetweenLaunches}/><BookLaunches group="recent"/><Fragment set:html={booksAfterRecent}/></>
+   :v2Books?<><Fragment set:html={booksBeforeUpcoming}/><BookRecommendation book={bookRecommendation}/><BookLaunches group="upcoming"/><Fragment set:html={booksBeforeClubs}/><BookClubs/><Fragment set:html={booksAfterClubs}/><BookLaunches group="recent"/><Fragment set:html={booksAfterRecent}/></>
    :<Fragment set:html={adapt(content[name] ?? home)} />}
   {!documentTitle&&!v2Casa&&<>{!v2Home&&<Visit/>}<FAQ/></>}
   <SiteFooter hasVisit={!documentTitle} v2={v2Design}/>

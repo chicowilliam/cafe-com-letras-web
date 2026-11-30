@@ -1,0 +1,48 @@
+---
+import { whatsapp } from '../config/whatsapp';
+
+interface Props { compact?: boolean }
+const { compact = false } = Astro.props;
+const url = `https://wa.me/${whatsapp.number}?text=${encodeURIComponent(whatsapp.message)}`;
+const clubs = [
+  {
+    name: 'Clube de Leitura Mulherio',
+    description: 'Encontros para ler e conversar sobre livros de autoras.',
+    label: 'Leituras recentes',
+    readings: [
+      { name: 'Autobiografia do Vermelho', detail: 'Anne Carson · 03/11' },
+      { name: 'A Casa dos Espíritos', detail: 'Isabel Allende · 08/11' },
+    ],
+  },
+  {
+    name: 'Contraponto de encontro: lendo os clássicos',
+    description: 'Um clássico por encontro, lido e discutido em grupo.',
+    label: 'Leitura recente',
+    readings: [{ name: 'Contos de Sebastopol', detail: '10/11' }],
+  },
+];
+---
+
+{compact ? (
+  <ul class="livraria-home-clubes" role="list">
+    {clubs.map(club => <li><strong>{club.name}</strong><span>{club.description}</span></li>)}
+  </ul>
+) : (
+  <section class="secao pedra" id="clubes-de-leitura" aria-labelledby="t-clubes">
+    <div class="wrap">
+      <div class="tag">Leitura em grupo</div>
+      <h2 class="h2" id="t-clubes" style="margin-top:12px;margin-bottom:40px">Clubes de leitura</h2>
+      <div class="grid2" style="gap:32px">
+        {clubs.map(club => (
+          <article style="background:#fff;border:1.5px solid var(--color-ink);padding:36px">
+            <h3 class="h3" style="font-size:36px">{club.name}</h3>
+            <p class="p" style="margin-top:12px;color:var(--color-text-muted)">{club.description}</p>
+            <div class="tag" style="margin:28px 0 6px">{club.label}</div>
+            {club.readings.map(reading => <div class="row"><div><div class="n">{reading.name}</div><div class="d">{reading.detail}</div></div><div class="pr"></div></div>)}
+            <a class="btn" href={url} style="margin-top:24px">Quero participar</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
