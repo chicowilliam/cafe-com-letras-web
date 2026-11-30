@@ -122,6 +122,14 @@ body[data-v2] .na-mesa .meta{color:var(--mesa-2)}
 body[data-v2] .titulo-bloco{font-family:var(--f-display);font-weight:800;font-size:clamp(20px,2vw,24px);letter-spacing:-.01em;line-height:1;margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3)}
 body[data-v2] .palco-corpo{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s5)}
 @media (min-width:640px){body[data-v2] .palco-corpo{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:end}}
+body[data-v2] .palco-sem-foto{grid-template-columns:minmax(0,1fr)}
+body[data-v2] .palco-editorial{display:grid;align-content:start;gap:var(--s5)}
+body[data-v2] .palco-editorial .palco-corpo{align-items:center}
+body[data-v2] .palco-editorial figure{min-width:0;margin:0}
+body[data-v2] .palco-editorial :is(.credito,.meta){color:var(--palco-2)}
+body[data-v2] .palco-editorial .ev-nome{font-size:clamp(34px,4.4vw,54px);line-height:1.02;overflow-wrap:anywhere}
+body[data-v2] .palco-editorial .palco-artista{font-family:var(--f-display);font-size:20px;font-weight:700}
+body[data-v2] .palco-editorial .pilha{gap:var(--s3)}
 body[data-v2] .foto{position:relative;overflow:hidden;background:#2C3A63}
 body[data-v2] .foto img{width:100%;height:100%;object-fit:cover}
 body[data-v2] .foto.r45{aspect-ratio:4/5}body[data-v2] .foto.r32{aspect-ratio:3/2}body[data-v2] .foto.r169{aspect-ratio:16/9}body[data-v2] .foto.r23{aspect-ratio:2/3}
@@ -135,7 +143,15 @@ body[data-v2] .lista-mesa .tipo{font-family:var(--f-display);font-weight:600;fon
 body[data-v2] .lista-mesa .tipo a{color:inherit;text-decoration:none;cursor:pointer}
 body[data-v2] .lista-mesa .prato{font-size:17px;line-height:1.4}
 body[data-v2] .lista-mesa .preco{align-self:end}
+body[data-v2] .opcao-almoco .tipo{font-weight:700;font-size:clamp(18px,1.5vw,21px);line-height:1.25;color:var(--papel)}
+body[data-v2] .opcao-almoco .tipo a:hover{color:var(--mesa-2)}
+body[data-v2] .opcao-almoco .prato{color:var(--mesa-2);overflow-wrap:anywhere}
+body[data-v2] .opcao-almoco .preco{align-self:start}
 body[data-v2] .na-mesa .rodape-bloco{margin-top:auto;display:flex;gap:var(--s4);flex-wrap:wrap;align-items:center}
+@media (min-width:1024px){
+  body[data-v2] .abertura .na-mesa:has([data-chef-link]:not([hidden])) .lista-mesa{margin-top:auto}
+  body[data-v2] .abertura .na-mesa:has([data-chef-link]:not([hidden])) .rodape-bloco{margin-block:0 auto}
+}
 
 /* ---------- agenda ---------- */
 body[data-v2] .agenda{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--tinta)}

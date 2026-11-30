@@ -1,8 +1,9 @@
 // Destaque "No palco" e "Esta semana" da home, escolhidos pela data/hora de Belo Horizonte.
 // Usado no build (HTML inicial) e no navegador (virada da meia-noite sem novo deploy).
-import profilesRaw from '../data/artist-profiles.json';
-import highlightsRaw from '../data/home-highlights.json';
-import { presentationCopy } from './event-presentation';
+import profilesRaw from '../data/artist-profiles.json' with { type: 'json' };
+import highlightsRaw from '../data/home-highlights.json' with { type: 'json' };
+import { isPresentationType, presentationCopy } from './event-presentation.ts';
+import { coverCredit, currentExhibition, currentReparar } from './home-exhibitions.ts';
 import type { CalendarEvent } from './types';
 
 export type StageEvent = CalendarEvent;
@@ -63,19 +64,26 @@ function summary(event: StageEvent, artist?: StageArtist) {
 const hasPrice = (price: string) => /\d|gratuit|livre/i.test(price);
 const couvert = (price: string) => /^R\$/.test(price.trim()) ? `Couvert ${price.trim()}` : price.trim();
 
-export interface HomeState { today: string; featured?: StageEvent; next: StageEvent[]; week: StageEvent[] }
+export interface HomeState { today: string; featured?: StageEvent; music?: StageEvent; next: StageEvent[]; week: StageEvent[] }
+
+function musicCopy(event: StageEvent, artist?: StageArtist) {
+  const profile = profiles.get(event.calendar_artist);
+  return presentationCopy(event.calendar_type, profile?.kind, artist?.artist_name ?? '', profile?.genres ?? '', plain(artist?.artist_release ?? ''));
+}
 
 /** Escolhe a atração do dia: a próxima de hoje que ainda não terminou (≈2h30 após o início); senão a próxima data. */
-export function pickHome(events: StageEvent[], now = bhNow()): HomeState {
+export function pickHome(events: StageEvent[], now = bhNow(), artists?: ReadonlyMap<number, StageArtist>): HomeState {
   const list = events.filter(e => e.calendar_unity === SAVASSI).sort((a, b) => (a.calendar_date + a.calendar_time).localeCompare(b.calendar_date + b.calendar_time));
   const today = list.filter(e => e.calendar_date === now.day);
-  let featured = today.find(e => minutesOf(e.calendar_time) + 150 > now.minutes) ?? today.at(-1);
+  const activeToday = (items: StageEvent[]) => items.find(e => minutesOf(e.calendar_time) + 150 > now.minutes) ?? items.at(-1);
+  const music = activeToday(today.filter(e => isPresentationType(musicCopy(e, artists?.get(e.calendar_artist)).category)));
+  let featured = activeToday(today);
   if (!featured) featured = list.find(e => e.calendar_date > now.day);
   const index = featured ? list.indexOf(featured) : -1;
   const next = index >= 0 ? list.slice(index + 1, index + 3) : [];
   const end = addDays(now.day, 6);
   const week = list.filter(e => e.calendar_date >= now.day && e.calendar_date <= end);
-  return { today: now.day, featured, next, week };
+  return { today: now.day, featured, music, next, week };
 }
 
 const fontFor = (name: string, big: number) => name.length > 40 ? Math.round(big * 0.6) : name.length > 22 ? Math.round(big * 0.78) : big;
@@ -151,7 +159,7 @@ export function renderMobileWeek(state: HomeState, artists: Map<number, StageArt
 
 /** Identifica o conteúdo exibido; o navegador só redesenha quando ele muda. */
 export function homeSignature(state: HomeState) {
-  return [state.today, state.featured?.calendar_id ?? 0, ...state.next.map(e => e.calendar_id), ...state.week.map(e => e.calendar_id)].join('-');
+  return [state.today, state.featured?.calendar_id ?? 0, state.music?.calendar_id ?? 0, ...state.next.map(e => e.calendar_id), ...state.week.map(e => e.calendar_id)].join('-');
 }
 
 export function renderV2Date(state: HomeState) {
@@ -160,27 +168,42 @@ export function renderV2Date(state: HomeState) {
 }
 
 export function renderV2Stage(state: HomeState, artists: Map<number, StageArtist>) {
-  const event = [state.featured, ...state.week].find(
-    item => item && profiles.has(item.calendar_artist) && hasPrice(item.calendar_price),
-  );
-  if (!event) return '<h2 class="titulo-bloco">No palco</h2><h1 class="ev-nome">Programação do Café</h1><a class="link" href="/programacao/">Confira as próximas datas</a>';
+  const event = state.music;
+  if (!event) return renderV2Exhibition(state.today);
   const artist = artists.get(event.calendar_artist);
-  const name = displayName(artist?.artist_name ?? 'Programação do Café');
+  const name = displayName(artist?.artist_name ?? 'Programação musical');
   const profile = profiles.get(event.calendar_artist);
-  const { category: label, cta } = presentationCopy(
-    event.calendar_type, profile?.kind, artist?.artist_name ?? '', profile?.genres ?? '', plain(artist?.artist_release ?? ''),
-  );
+  const { category: label, cta } = musicCopy(event, artist);
   const photo = profile?.photo;
   const href = link(event);
   const image = photo ? `<figure class="foto r45"><img src="${photo.src}" srcset="${photo.small} 440w, ${photo.src} ${photo.width}w" sizes="(max-width: 767px) 100vw, 280px" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}" decoding="async" style="object-position:${photo.position}"></figure>` : '';
   const price = hasPrice(event.calendar_price) ? `<p class="meta">${esc(couvert(event.calendar_price))}</p>` : '';
   return `<h2 class="titulo-bloco">No palco <span class="meta">${relative(event.calendar_date, state.today)}, ${hour(event.calendar_time)}</span></h2>
-   <div class="palco-corpo">${image}<div class="pilha">
+   <div class="palco-corpo${image ? '' : ' palco-sem-foto'}">${image}<div class="pilha">
     <p class="meta">${esc(label)}</p>
     <h1 class="ev-nome"><a href="${href}">${esc(name)}</a></h1>
     <p>${esc(summary(event, artist))}</p>${price}
     <a class="link" href="${href}">${cta}</a>
    </div></div>`;
+}
+
+function renderV2Exhibition(day: string) {
+  const current = currentExhibition(day);
+  const solo = current ? undefined : currentReparar(day);
+  const exhibition = current ? { ...current, href: `/exposicoes/${current.slug}/` } : solo;
+  if (!exhibition) return `<div class="palco-editorial"><h2 class="titulo-bloco">Programação</h2>
+    <div class="pilha"><h1 class="ev-nome">Próximas atrações</h1><p>Hoje, sem programação musical. Confira as próximas atrações e atividades do Café.</p>
+    <a class="link" href="/programacao/">Programação completa</a></div></div>`;
+  const credit = current && coverCredit(current);
+  const caption = solo ? esc(solo.credit) : credit ? `<cite>${esc(credit.title)}</cite>, de ${esc(credit.artist)}` : '';
+  const { cover } = exhibition;
+  return `<div class="palco-editorial"><h2 class="titulo-bloco">Para ver devagar</h2>
+    <div class="palco-corpo">
+     <figure><img src="${esc(cover.src)}" srcset="${esc(cover.small)} ${solo ? 640 : 440}w, ${esc(cover.src)} ${cover.width}w" sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 400px, 380px" width="${cover.width}" height="${cover.height}" alt="${esc(cover.alt)}" decoding="async">${caption ? `<figcaption class="credito">${caption}</figcaption>` : ''}</figure>
+     <div class="pilha"><h1 class="ev-nome">${esc(exhibition.title)}</h1><p class="palco-artista">${esc(exhibition.artistsLine)}</p>
+      <p class="meta">${esc(exhibition.period)}</p><p>${esc(exhibition.intro)}</p>
+      <a class="link" href="${esc(exhibition.href)}">Conheça a exposição</a></div>
+    </div></div>`;
 }
 
 export function renderV2Week(state: HomeState, artists: Map<number, StageArtist>) {

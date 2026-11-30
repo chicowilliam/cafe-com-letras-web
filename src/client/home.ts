@@ -11,6 +11,7 @@ function month(key:string){
  if(!request){
   request=fetch(`/data/calendar/savassi/${key}.json`).then(r=>r.ok?r.json() as Promise<Chunk>:null).catch(()=>null);
   cache.set(key,request);
+  void request.then(chunk=>{if(!chunk)cache.delete(key);});
  }
  return request;
 }
@@ -18,12 +19,13 @@ const renderers:Record<string,(state:HomeState,artists:Map<number,StageArtist>)=
 
 async function refresh(){
  const now=bhNow();
- const keys=[...new Set([now.day.slice(0,6),addDays(now.day,40).slice(0,6)])];
+ const current=now.day.slice(0,6);
+ const keys=[...new Set([current,addDays(now.day,6).slice(0,6),addDays(now.day,40).slice(0,6)])];
  const chunks=await Promise.all(keys.map(month));
- if(!chunks[0])return; // sem dados do mês atual: mantém o HTML publicado
+ if(bhNow().day!==now.day || (!chunks[0]&&monthIndex.savassi.includes(current)))return;
  const events=chunks.flatMap(c=>c?.events??[]);
  const artists=new Map(chunks.flatMap(c=>c?.artists??[]).map(a=>[a.artist_id,a]));
- const state=pickHome(events,now);
+ const state=pickHome(events,now,artists);
  const sig=homeSignature(state);
  for(const element of document.querySelectorAll<HTMLElement>('[data-home]')){
   const render=renderers[element.dataset.home??''];

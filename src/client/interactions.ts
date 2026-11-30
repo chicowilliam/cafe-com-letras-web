@@ -5,7 +5,8 @@ routeLegacySection();
 const sectionLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('nav [data-section-link]'));
 if (sectionLinks.length) {
  const syncSection = () => {
-  const target = sectionLinks.find(link => !link.hidden && link.hash === location.hash);
+  const hash = location.hash.startsWith('#executivo-') ? '#executivo' : location.hash;
+  const target = sectionLinks.find(link => !link.hidden && link.hash === hash);
   const current = target ?? sectionLinks.find(link => !link.hidden);
   for (const link of sectionLinks) {
    link.classList.toggle('on', link === target);

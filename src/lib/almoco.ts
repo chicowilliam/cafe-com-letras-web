@@ -89,6 +89,8 @@ export function almocoStatus(state: AlmocoState) {
 }
 
 const vegan = '<span class="vegan-badge" data-vegan>Vegano</span>';
+type LunchOption = 'menu-do-dia' | 'tradicional' | 'vegano';
+const optionId = (option: LunchOption) => `executivo-${option}`;
 
 /** Linhas compactas (nome do prato + preço) para os destaques da home. */
 function compactRows(dia: DiaAlmoco, size: number, mobile: boolean) {
@@ -117,27 +119,27 @@ export function renderAlmocoMobile(state: AlmocoState) {
 export function renderV2Almoco(state: AlmocoState) {
   if (!state.dia) return '';
   const {menuDoDia, executivo, vegano} = state.dia;
-  const row = (label: string, dish: string, price: number) => `<li><span class="tipo">${label}</span><span class="prato">${esc(dish)}</span><span class="preco">${brl(price)}</span></li>`;
+  const row = (option: LunchOption, label: string, dish: string, price: number, badge = '') => `<li class="opcao-almoco"><span class="tipo"><a href="/gastronomia/#${optionId(option)}">${label}</a>${badge}</span><span class="prato">${esc(dish)}</span><span class="preco">${brl(price)}</span></li>`;
   return [
-    menuDoDia && row('Menu do Dia', menuDoDia.principal, menuDoDia.preco),
-    executivo && row('Executivo', executivo.prato, executivo.preco),
-    vegano && row('Executivo vegano', vegano.prato, vegano.preco),
+    menuDoDia && row('menu-do-dia', 'Menu do Dia', menuDoDia.principal, menuDoDia.preco),
+    executivo && row('tradicional', 'Executivo', executivo.prato, executivo.preco),
+    vegano && row('vegano', 'Executivo vegano', vegano.prato, vegano.preco, vegan),
   ].filter(Boolean).join('');
 }
 
-function panel(dia: DiaAlmoco) {
+function panel(dia: DiaAlmoco, today: boolean) {
   if (dia.feriado || !hasMenu(dia)) {
     const reason = dia.feriado ? `Feriado (${esc(dia.feriado)}): não há almoço executivo neste dia.` : 'Cardápio deste dia ainda não publicado.';
     return `<p style="font-size:19px;font-weight:600;padding:24px 0;border-top:1.5px solid rgba(255,255,255,.55)">${reason}</p>`;
   }
-  const card = (title: string, price: number, body: string, sub = '', badge = '') => `<article style="border-top:1.5px solid rgba(255,255,255,.7);padding-top:16px;min-width:0"><div class="dining-price-row flex justify-between items-baseline gap-[12px]"><h3 class="h3" style="font-size:26px">${title}${badge}</h3><span class="mono" style="font-size:20px;white-space:nowrap">${brl(price)}</span></div>${sub ? `<p class="tag" style="opacity:.8;margin-top:6px">${sub}</p>` : ''}${body}</article>`;
+  const card = (option: LunchOption, title: string, price: number, body: string, sub = '', badge = '') => `<article${today ? ` id="${optionId(option)}" tabindex="-1" data-almoco-option` : ''} style="border-top:1.5px solid rgba(255,255,255,.7);padding-top:16px;min-width:0"><div class="dining-price-row flex justify-between items-baseline gap-[12px]"><h3 class="h3" style="font-size:26px">${title}${badge}</h3><span class="mono" style="font-size:20px;white-space:nowrap">${brl(price)}</span></div>${sub ? `<p class="tag" style="opacity:.8;margin-top:6px">${sub}</p>` : ''}${body}</article>`;
   const text = (value: string) => `<p style="margin-top:14px;font-size:18px;font-weight:600;line-height:1.4">${esc(value)}</p>`;
   const course = (label: string, value: string) => `<div style="padding:10px 0;border-top:1px solid rgba(255,255,255,.3)"><dt class="tag" style="opacity:.75">${label}</dt><dd style="margin:4px 0 0;font-size:17px;font-weight:600;line-height:1.35">${esc(value)}</dd></div>`;
   const m = dia.menuDoDia;
   return `<div class="grid3" style="gap:40px;align-items:start" data-responsive-grid>${[
-    m ? card('Menu do Dia', m.preco, `<dl style="margin:12px 0 0">${course('Entrada', m.entrada)}${course('Prato principal', m.principal)}${course('Sobremesa', m.sobremesa)}</dl>`, 'Entrada, prato principal e sobremesa') : '',
-    dia.executivo ? card('Executivo', dia.executivo.preco, text(dia.executivo.prato), 'Prato único') : '',
-    dia.vegano ? card('Executivo vegano', dia.vegano.preco, text(dia.vegano.prato), 'Prato único', vegan) : '',
+    m ? card('menu-do-dia', 'Menu do Dia', m.preco, `<dl style="margin:12px 0 0">${course('Entrada', m.entrada)}${course('Prato principal', m.principal)}${course('Sobremesa', m.sobremesa)}</dl>`, 'Entrada, prato principal e sobremesa') : '',
+    dia.executivo ? card('tradicional', 'Executivo', dia.executivo.preco, text(dia.executivo.prato), 'Prato único') : '',
+    dia.vegano ? card('vegano', 'Executivo vegano', dia.vegano.preco, text(dia.vegano.prato), 'Prato único', vegan) : '',
   ].join('')}</div>`;
 }
 
@@ -150,6 +152,6 @@ export function renderAlmocoSemana(state: AlmocoState) {
     const rel = d.data === state.today ? ' · hoje' : d.data === plus(state.today, 1) ? ' · amanhã' : '';
     return `<button type="button" class="chip" role="tab" id="almoco-tab-${d.data}" aria-controls="almoco-dia-${d.data}" aria-selected="${on}" tabindex="${on ? 0 : -1}" data-almoco-tab="${d.data}"${d.feriado ? ' data-feriado' : ''}><span aria-hidden="true">${shortWeekdays[weekday(d.data)]} ${dm(d.data)}${rel}${d.feriado ? ' · feriado' : ''}</span><span class="sr-only">${cap(weekdays[weekday(d.data)] ?? '')}, ${dm(d.data)}${rel}${d.feriado ? ', feriado' : ''}</span></button>`;
   }).join('');
-  const panels = state.week.map(d => `<div role="tabpanel" id="almoco-dia-${d.data}" aria-labelledby="almoco-tab-${d.data}" tabindex="0"${d.data === state.today ? '' : ' hidden'}>${panel(d)}</div>`).join('');
+  const panels = state.week.map(d => `<div role="tabpanel" id="almoco-dia-${d.data}" aria-labelledby="almoco-tab-${d.data}" tabindex="0"${d.data === state.today ? '' : ' hidden'}>${panel(d, d.data === state.today)}</div>`).join('');
   return `${status}<div role="tablist" aria-label="Dias da semana" class="flex gap-[10px] flex-wrap" style="margin-bottom:28px">${tabs}</div>${panels}`;
 }

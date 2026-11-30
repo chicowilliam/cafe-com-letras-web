@@ -13,7 +13,7 @@ function refresh(){
  const show=!!state.dia;
  const sugestao=sugestaoVigente(sugestaoData as Sugestao,now.day);
  const focus=document.activeElement;
- const moveFocus=available!==show&&focus?.closest(show?'[data-chef-link]':'[data-executivo]');
+ const moveFocus=available!==show&&focus?.closest(show?'[data-chef-link]':'[data-executivo], [data-almoco="v2home"] a, [data-almoco-option]');
  // Mantém a posição dos links e do conteúdo abaixo na troca ao vivo das 14h30.
  if(highlight&&available===true&&!show)highlight.style.minHeight=`${highlight.getBoundingClientRect().height}px`;
  const ssig=sugestaoSignature(sugestao);
@@ -21,7 +21,7 @@ function refresh(){
  for(const element of document.querySelectorAll<HTMLElement>('[data-almoco],[data-sugestao]')){
   const slot=element.dataset.almoco;
   if(slot){
-   const key=slot==='v2home'&&!show?`chef:${ssig}`:sig;
+   const key=slot==='v2home'?(show?state.today:`chef:${ssig}`):sig;
    if(element.dataset.almocoSig===key)continue;
    element.innerHTML=slot==='v2home'?(show?renderV2Almoco(state):renderV2Sugestao(sugestao))
     :slot==='mobile'?renderAlmocoMobile(state):renderAlmocoSemana(state);
@@ -61,9 +61,28 @@ function select(tab:HTMLButtonElement,focus=false){
  if(focus)tab.focus();
 }
 
+function followLunchOption(){
+ const section=document.querySelector<HTMLElement>('#executivo');
+ if(!section||!location.hash.startsWith('#executivo-'))return;
+ const target=document.getElementById(location.hash.slice(1));
+ if(!target?.hasAttribute('data-almoco-option')){
+  document.getElementById(section.hidden?'chef':'executivo')?.scrollIntoView();
+  return;
+ }
+ const panel=target.closest<HTMLElement>('[role="tabpanel"]');
+ if(panel?.hidden){
+  const tab=document.getElementById(panel.getAttribute('aria-labelledby')??'');
+  if(tab instanceof HTMLButtonElement)select(tab);
+ }
+ target.focus({preventScroll:true});
+ target.scrollIntoView();
+}
+
 function initAlmoco(){
  refresh();
+ followLunchOption();
  window.addEventListener('pageshow',refresh);
+ window.addEventListener('hashchange',followLunchOption);
  if(highlight)window.addEventListener('resize',()=>highlight.style.removeProperty('min-height'));
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh();});
  document.addEventListener('click',event=>{

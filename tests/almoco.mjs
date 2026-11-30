@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {sugestaoVigente,renderSugestaoSecao,renderSugestaoHome,renderV2Sugestao,ORDEM} from '../src/lib/sugestao.ts';
-import {agoraBH,pickAlmoco,almocoStatus,renderAlmocoSemana,renderAlmocoHome,renderAlmocoMobile} from '../src/lib/almoco.ts';
+import {agoraBH,pickAlmoco,almocoStatus,renderAlmocoSemana,renderAlmocoHome,renderAlmocoMobile,renderV2Almoco} from '../src/lib/almoco.ts';
 
 const data=JSON.parse(await readFile(new URL('../src/data/almoco-executivo.json',import.meta.url),'utf8'));
 const seen=new Set();
@@ -59,6 +59,12 @@ const html=renderAlmocoSemana(at('20261125',9));
 assert.equal((html.match(/role="tabpanel"/g)??[]).length,5);
 assert.equal((html.match(/role="tabpanel"[^>]*hidden/g)??[]).length,4);
 assert.match(html,/aria-selected="true"[^>]*data-almoco-tab="2026-11-25"/);
+const homeV2=renderV2Almoco(at('20261125',12));
+for(const [anchor,label] of [['executivo-menu-do-dia','Menu do Dia'],['executivo-tradicional','Executivo'],['executivo-vegano','Executivo vegano']]){
+ assert.ok(homeV2.includes(`href="/gastronomia/#${anchor}">${label}</a>`));
+ assert.equal(html.split(`id="${anchor}"`).length,2,`âncora duplicada ou ausente: ${anchor}`);
+}
+assert.match(homeV2,/Executivo vegano<\/a><span class="vegan-badge" data-vegan>Vegano<\/span>/);
 // Destaque da home traz as três opções com preço.
 const mobile=renderAlmocoMobile(at('20261123',12));
 for(const text of ['Menu do Dia','P0','R$ 60','X0','R$ 44','V0','R$ 49']) assert.ok(mobile.includes(text),`home no celular sem "${text}"`);

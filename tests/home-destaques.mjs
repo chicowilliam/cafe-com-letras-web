@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {presentationCopy} from '../src/lib/event-presentation.ts';
+import {bhNow,homeSignature,pickHome,renderV2Stage} from '../src/lib/home-stage.ts';
 
 const strip=s=>s.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 const home=await readFile(new URL('../src/design/claude/index.html',import.meta.url),'utf8');
@@ -42,3 +43,29 @@ assert.equal(presentationCopy(undefined,undefined,'Happy Fitz Big Band').categor
 assert.equal(presentationCopy(undefined,undefined,'Quarteto','bossa nova').category,'Show');
 assert.equal(presentationCopy(undefined,undefined,'Artista convidado','','Especial de discotecagem').category,'DJ Set');
 assert.equal(presentationCopy(undefined,undefined,'Piano Bar com Gabruga').category,'Piano Bar');
+
+const source=JSON.parse(await readFile(new URL('../src/data/public-source.json',import.meta.url),'utf8'));
+const stageArtists=new Map(source.artists.map(artist=>[artist.artist_id,artist]));
+const music=source.events.find(event=>event.calendar_unity===1&&event.calendar_date==='20261202');
+const book=source.events.find(event=>event.calendar_unity===1&&event.calendar_date==='20261201');
+assert.ok(music&&book);
+const stateAt=(instant,events=[music,book])=>pickHome(events,bhNow(new Date(instant)),stageArtists);
+const highlight=state=>renderV2Stage(state,stageArtists);
+const musicToday=stateAt('2026-12-03T02:59:00Z');
+assert.match(highlight(musicToday),/No palco/);
+assert.match(highlight(musicToday),/\/artistas\/michael-eckroth-quarteto\//);
+const afterMidnight=stateAt('2026-12-03T03:00:00Z');
+assert.notEqual(homeSignature(musicToday),homeSignature(afterMidnight));
+for(const day of [afterMidnight,stateAt('2026-12-02T00:00:00Z')]){
+ const html=highlight(day);
+ assert.match(html,/Para ver devagar/);
+ assert.match(html,/Re\(parar\)/);
+ assert.match(html,/Foto: Vini Souza, série Peso/);
+ assert.match(html,/\/artistas\/vini-souza\//);
+}
+const gap=highlight(stateAt('2027-01-19T16:00:00Z',[]));
+assert.match(gap,/Próximas atrações[\s\S]+href="\/programacao\/">Programação completa/);
+assert.doesNotMatch(gap,/Para ver devagar|Programação do Café/);
+const nextExhibition=highlight(stateAt('2027-01-21T16:00:00Z',[]));
+assert.match(nextExhibition,/Para eu Não Me Doer[\s\S]+Petchó Silveira e Luiza Azam/);
+assert.match(nextExhibition,/<cite>Abraço<\/cite>, de Luiza Azam/);
