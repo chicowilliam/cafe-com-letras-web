@@ -119,6 +119,7 @@ body[data-v2] .no-palco .titulo-bloco .meta{
 }
 body[data-v2] .na-mesa{background:var(--mesa);color:#fff;padding:var(--s6) var(--gutter) var(--s7);display:flex;flex-direction:column;gap:var(--s5)}
 body[data-v2] .na-mesa .meta{color:var(--mesa-2)}
+body[data-v2] .na-mesa .horario-almoco{color:var(--papel);font-size:19.5px;font-weight:600;text-align:end}
 body[data-v2] .titulo-bloco{font-family:var(--f-display);font-weight:800;font-size:clamp(20px,2vw,24px);letter-spacing:-.01em;line-height:1;margin:0;display:flex;align-items:baseline;justify-content:space-between;gap:var(--s3)}
 body[data-v2] .palco-corpo{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s5)}
 @media (min-width:640px){body[data-v2] .palco-corpo{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:end}}
@@ -147,10 +148,15 @@ body[data-v2] .opcao-almoco .tipo{font-weight:700;font-size:clamp(18px,1.5vw,21p
 body[data-v2] .opcao-almoco .tipo a:hover{color:var(--mesa-2)}
 body[data-v2] .opcao-almoco .prato{color:var(--mesa-2);overflow-wrap:anywhere}
 body[data-v2] .opcao-almoco .preco{align-self:start}
+body[data-v2] .menu-do-dia .tipo{grid-column:1}
+body[data-v2] .menu-cursos{grid-column:1/-1;display:grid;gap:6px;margin:4px 0 0}
+body[data-v2] .menu-cursos :is(dt,dd){display:inline;margin:0}
+body[data-v2] .menu-cursos dt{font:700 15px/1.4 var(--f-display);color:var(--papel)}
+body[data-v2] .menu-cursos dt::after{content:": "}
 body[data-v2] .na-mesa .rodape-bloco{margin-top:auto;display:flex;gap:var(--s4);flex-wrap:wrap;align-items:center}
 @media (min-width:1024px){
-  body[data-v2] .abertura .na-mesa:has([data-chef-link]:not([hidden])) .lista-mesa{margin-top:auto}
-  body[data-v2] .abertura .na-mesa:has([data-chef-link]:not([hidden])) .rodape-bloco{margin-block:0 auto}
+  body[data-v2] .abertura .na-mesa:not(:has(.opcao-almoco)) .lista-mesa{margin-top:auto}
+  body[data-v2] .abertura .na-mesa:not(:has(.opcao-almoco)) .rodape-bloco{margin-block:0 auto}
 }
 
 /* ---------- agenda ---------- */
@@ -270,6 +276,40 @@ body[data-v2] .acordeao.faq .conteudo p{color:var(--texto-2)}
 body[data-v2] .divisor{border:0;border-top:1.5px solid var(--tinta);margin:0}
 
 /* ---------- livros ---------- */
+body[data-v2] :is(.livraria-proximos,.livraria-recentes,.livraria-autores) .tag + .h2{margin-top:var(--s3)}
+body[data-v2] .livraria-lista{list-style:none;margin:0;padding:0}
+body[data-v2] .livraria-lancamento{display:grid;align-content:start;gap:var(--s3) var(--s4);min-width:0;padding-block:var(--s5);border-top:1px solid var(--linha)}
+body[data-v2] .livraria-data{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 var(--s2);font:600 14px/1.35 var(--f-display);color:var(--texto-2)}
+body[data-v2] .livraria-data strong{font-size:26px;color:var(--tinta);font-variant-numeric:tabular-nums}
+body[data-v2] .livraria-texto{display:grid;align-content:start;gap:var(--s2);min-width:0;overflow-wrap:anywhere}
+body[data-v2] .livraria-texto .h3{line-height:1.16}
+body[data-v2] :is(.livraria-autor,.livraria-resumo){color:var(--texto-2);overflow-wrap:anywhere}
+body[data-v2] .livraria-texto a{text-decoration:none}
+body[data-v2] .livraria-texto a:is(:hover,:focus-visible){text-decoration:underline}
+body[data-v2] .livraria-autor{font-family:var(--f-display);font-weight:600}
+body[data-v2] .livraria-capa{width:100%;max-width:176px;height:auto}
+body[data-v2] .livraria-proximos .livraria-lista:has(.livraria-lancamento){border-bottom:1px solid var(--linha)}
+body[data-v2] .livraria-proximos .livraria-texto .h3{font-size:clamp(25px,2.4vw,34px)}
+body[data-v2] .livraria-proximos .btn[hidden]{display:none}
+body[data-v2] .livraria-recentes .livraria-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%, 280px),1fr));gap:var(--s5)}
+body[data-v2] .livraria-recentes .livraria-lancamento:has(.livraria-capa){grid-template-columns:minmax(0, min(32%, 144px)) minmax(0,1fr)}
+body[data-v2] .livraria-recentes .livraria-lancamento:has(.livraria-capa) > :is(.livraria-data,.livraria-texto){grid-column:2}
+body[data-v2] .livraria-recentes .livraria-capa{grid-area:1/1/span 2;align-self:start}
+body[data-v2] .livraria-recentes .livraria-resumo{grid-column:1/-1}
+body[data-v2] .livraria-recentes .livraria-texto .h3{font-size:22px}
+body[data-v2] .livraria-autores .wrap{align-items:center}
+body[data-v2] .livraria-autores .pilha{align-items:flex-start}
+body[data-v2] .livraria-autores .btn{max-width:100%;text-align:center}
+@media (min-width:768px){
+  body[data-v2] .livraria-proximos .livraria-lancamento{grid-template-columns:minmax(0,124px) minmax(0,1fr);gap:var(--s3) var(--s6)}
+  body[data-v2] .livraria-proximos .livraria-lancamento:has(.livraria-capa){grid-template-columns:minmax(0,124px) minmax(0,1fr) minmax(0,176px)}
+  body[data-v2] .livraria-proximos .livraria-capa{grid-area:1/3/span 2}
+  body[data-v2] .livraria-proximos .livraria-resumo{grid-column:2}
+  body[data-v2] .livraria-proximos .livraria-lancamento:has(.livraria-resumo){grid-template-rows:min-content auto}
+  body[data-v2] .livraria-proximos .livraria-lancamento:has(.livraria-resumo) .livraria-data{grid-area:1/1/span 2}
+  body[data-v2] .livraria-proximos .livraria-data{display:grid}
+  body[data-v2] .livraria-proximos .livraria-data strong{font-size:36px}
+}
 body[data-v2] .livro{display:grid;grid-template-columns:96px minmax(0,1fr);gap:var(--s4);padding:var(--s5) 0;border-bottom:1px solid var(--linha);align-items:start}
 body[data-v2] .livro .capa{aspect-ratio:2/3;background:var(--pedra);display:flex;align-items:flex-end;padding:6px;font-family:var(--f-display);font-size:12px;color:var(--texto-2)}
 body[data-v2] .livro .capa img{width:100%;height:100%;object-fit:cover}

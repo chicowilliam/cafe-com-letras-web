@@ -1,0 +1,111 @@
+---
+import { artistProfiles, shortTime } from '../lib/artists';
+import { publicData } from '../lib/data';
+import { businessDay } from '../lib/presentation';
+import { reservationUrl } from '../config/visit';
+
+interface Props { group: 'upcoming' | 'recent' }
+const { group } = Astro.props;
+const upcoming = group === 'upcoming';
+const today = process.env.CONTENT_DATE ?? businessDay();
+const dateLabel = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', timeZone: 'UTC' });
+const artists = new Map(publicData.artists.map(artist => [artist.artist_id, artist]));
+const profiles = new Map(artistProfiles.map(profile => [profile.artistId, profile]));
+const editorial: Record<number, { title?: string; intro?: string; cover?: { src: string; alt: string; height: number } }> = {
+  4589: { title: 'Papai Tone' },
+  4590: { cover: { src: '/img/livros/o-dragao-sob-o-ceu-silvio-almeida.webp', alt: 'Capa do livro “O dragão sob o céu”, de Silvio Almeida', height: 427 } },
+  4591: {
+    intro: 'Finanças para quem empreende: a autora, CFO e mentora, propõe trocar a pergunta “onde consigo dinheiro?” por “qual conta minha empresa está preparada para pagar?”.',
+    cover: { src: '/img/livros/a-conta-do-crescimento-barbara-andrade.webp', alt: 'Capa do livro “A Conta do Crescimento”, de Bárbara Andrade', height: 400 },
+  },
+};
+const launches = publicData.events.flatMap(event => {
+  if (event.calendar_unity !== 1) return [];
+  const artist = artists.get(event.calendar_artist);
+  const profile = profiles.get(event.calendar_artist);
+  const name = artist?.artist_name?.trim();
+  if (!name || !/^lançamento\s+(?:do livro\b|de\s+["“])/i.test(name)) return [];
+  const [, title, author] = name.match(/["“]([^"”]+)["”](?:\s*,?\s*de\s+(.+))?/i) ?? [];
+  const {calendar_id: id, calendar_date: day, calendar_time: time} = event;
+  const iso = `${day.slice(0, 4)}-${day.slice(4, 6)}-${day.slice(6, 8)}`;
+  return [{
+    id, day, time, iso, author: author?.trim(),
+    title: editorial[id]?.title ?? title ?? name,
+    intro: editorial[id]?.intro, cover: editorial[id]?.cover,
+    href: profile ? `/artistas/${profile.slug}/` : undefined,
+  }];
+}).sort((a, b) => (a.day + a.time).localeCompare(b.day + b.time) || a.id - b.id);
+const future = launches.filter(item => item.day >= today);
+const past = launches.filter(item => item.day < today);
+const lastThree = past.slice(-3);
+// Mantém os lançamentos que já tinham espaço editorial na página, inclusive as capas.
+const preserved = new Set([4589, 4590, 4591, 4604, 4605]);
+const recent = past.filter(item => preserved.has(item.id) || lastThree.includes(item)).reverse();
+const rows = upcoming ? future : recent;
+const headingId = upcoming ? 't-prox' : 't-rec';
+---
+
+<section class:list={['secao', upcoming ? 'livraria-proximos' : 'livraria-recentes']} aria-labelledby={headingId}>
+  <div class="wrap">
+    <div class="cab">
+      <div>
+        <p class="tag">{upcoming ? 'Agenda da livraria' : 'Passaram por aqui'}</p>
+        <h2 class="h2" id={headingId}>{upcoming ? 'Próximos lançamentos' : 'Lançamentos recentes'}</h2>
+      </div>
+      {upcoming && <a class="btn" data-book-reserve hidden={!rows.length} href={reservationUrl} target="_blank" rel="noopener noreferrer">Reservar lugar</a>}
+    </div>
+    {upcoming && <p data-book-empty hidden={!!rows.length}>Ainda não há próximos lançamentos confirmados.</p>}
+    <ul class="livraria-lista" data-book-list={group} data-book-day={today}>
+      {rows.map(item => (
+        <li class="livraria-lancamento" data-book-start={item.day + item.time}>
+          <time class="livraria-data" datetime={item.iso}>
+            <span>{dateLabel.format(new Date(`${item.iso}T12:00:00Z`))}</span>
+            <strong>{item.iso.slice(8)}/{item.iso.slice(5, 7)}</strong>
+            <span class="livraria-hora">{shortTime(item.time)}</span>
+          </time>
+          <div class="livraria-texto">
+            <h3 class="h3">{item.href ? <a href={item.href}>{item.title}</a> : item.title}</h3>
+            {item.author && <p class="livraria-autor">{item.author}</p>}
+          </div>
+          {item.cover && <img class="livraria-capa" src={item.cover.src} alt={item.cover.alt} width="320" height={item.cover.height} loading="lazy" decoding="async" />}
+          {item.intro && <p class="livraria-resumo">{item.intro}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { businessDay } from '../lib/presentation';
+
+  const upcoming = document.querySelector<HTMLUListElement>('[data-book-list="upcoming"]');
+  const recent = document.querySelector<HTMLUListElement>('[data-book-list="recent"]');
+  const empty = document.querySelector<HTMLElement>('[data-book-empty]');
+  const reserve = document.querySelector<HTMLElement>('[data-book-reserve]');
+  if (upcoming && recent && empty && reserve) {
+    const rows = Array.from(document.querySelectorAll<HTMLElement>('[data-book-start]'))
+      .sort((a, b) => (a.dataset.bookStart ?? '').localeCompare(b.dataset.bookStart ?? ''));
+    let lastDay = upcoming.dataset.bookDay;
+    let timer: number;
+    const refresh = () => {
+      const now = new Date();
+      const today = businessDay(now);
+      if (today !== lastDay) {
+        const next = rows.filter(row => (row.dataset.bookStart ?? '').slice(0, 8) >= today);
+        const past = rows.filter(row => (row.dataset.bookStart ?? '').slice(0, 8) < today).reverse();
+        const focus = document.activeElement;
+        upcoming.append(...next);
+        recent.append(...past);
+        empty.hidden = next.length > 0;
+        reserve.hidden = next.length === 0;
+        if (focus instanceof HTMLElement && focus.closest('[data-book-start]')) focus.focus({preventScroll: true});
+        lastDay = today;
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(refresh, 60_000 - now.getTime() % 60_000);
+    };
+    refresh();
+    window.addEventListener('pageshow', refresh);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') refresh(); });
+  }
+</script>

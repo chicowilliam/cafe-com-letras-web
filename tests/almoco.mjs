@@ -65,6 +65,10 @@ for(const [anchor,label] of [['executivo-menu-do-dia','Menu do Dia'],['executivo
  assert.equal(html.split(`id="${anchor}"`).length,2,`âncora duplicada ou ausente: ${anchor}`);
 }
 assert.match(homeV2,/Executivo vegano<\/a><span class="vegan-badge" data-vegan>Vegano<\/span>/);
+assert.match(homeV2,/<span class="preco">R\$ 62<\/span><dl[^>]+>[\s\S]*?<dt>Entrada<\/dt><dd>E2<\/dd>[\s\S]*?<dt>Prato principal<\/dt><dd>P2<\/dd>[\s\S]*?<dt>Sobremesa<\/dt><dd>S2<\/dd>/);
+const partial=pickAlmoco({dias:[{data:'2026-11-25',menuDoDia:{preco:62,entrada:' E2 ',sobremesa:'  '}}]},{day:'20261125',minutes:720});
+assert.match(renderV2Almoco(partial),/<dt>Entrada<\/dt><dd>E2<\/dd>/);
+assert.doesNotMatch(renderV2Almoco(partial),/<dt>(Prato principal|Sobremesa)<\/dt>/);
 // Destaque da home traz as três opções com preço.
 const mobile=renderAlmocoMobile(at('20261123',12));
 for(const text of ['Menu do Dia','P0','R$ 60','X0','R$ 44','V0','R$ 49']) assert.ok(mobile.includes(text),`home no celular sem "${text}"`);

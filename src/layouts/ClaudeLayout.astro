@@ -11,6 +11,7 @@ import {seoFor} from '../lib/seo';
 import SiteFooter from '../components/SiteFooter.astro';
 import Visit from '../components/Visit.astro';
 import HomeExhibitions from '../components/HomeExhibitions.astro';
+import BookLaunches from '../components/BookLaunches.astro';
 import FAQ from '../components/FAQ.astro';
 import '../styles/institutional.css';
 import {whatsapp,type WhatsAppContext} from '../config/whatsapp';
@@ -46,6 +47,7 @@ const mesa=(html:string)=>dynamicSugestao(html).replace('<!--almoco:v2home--><!-
 const home=mesa(dynamicHome(homeRaw));
 const v2Home=name==='index'&&!custom&&!documentTitle;
 const v2Casa=name==='casa'&&!custom&&!documentTitle;
+const v2Books=name==='livraria'&&!custom&&!documentTitle;
 const v2Design=!documentTitle&&(custom?.key.startsWith('artista')||(!custom&&['index','casa','gastronomia','livraria','programacao'].includes(name)));
 const celular=mesa(dynamicHome(celularRaw));
 const gastronomiaPage=mesa(gastronomia);
@@ -69,6 +71,7 @@ const [homeBeforeVisit,homeAfterVisit]=homeAfterExhibitions.split('<!--official-
 const [casaBeforeVisit,casaAfterVisit]=adapt(casa).split('<!--official-visit-->');
 if (casaAfterVisit===undefined) throw new Error('Casa V2: ponto de montagem de Visite ausente.');
 const [casaBeforeFAQ,casaAfterFAQ]=casaAfterVisit.split('<!--official-faq-->');
+const [booksBeforeUpcoming,booksBetweenLaunches,booksAfterRecent]=adapt(livraria).split('<!--book-launches-->');
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -107,6 +110,7 @@ const [casaBeforeFAQ,casaAfterFAQ]=casaAfterVisit.split('<!--official-faq-->');
    :custom?<Fragment set:html={adapt(custom.html)} />
    :v2Home?<><Fragment set:html={homeBeforeExhibitions}/><HomeExhibitions/><Fragment set:html={homeBeforeVisit}/><Visit v2/><Fragment set:html={homeAfterVisit}/></>
    :v2Casa?<><Fragment set:html={casaBeforeVisit}/><Visit v2/><Fragment set:html={casaBeforeFAQ}/><FAQ v2/><Fragment set:html={casaAfterFAQ}/></>
+   :v2Books?<><Fragment set:html={booksBeforeUpcoming}/><BookLaunches group="upcoming"/><Fragment set:html={booksBetweenLaunches}/><BookLaunches group="recent"/><Fragment set:html={booksAfterRecent}/></>
    :<Fragment set:html={adapt(content[name] ?? home)} />}
   {!documentTitle&&!v2Casa&&<>{!v2Home&&<Visit/>}<FAQ/></>}
   <SiteFooter hasVisit={!documentTitle} v2={v2Design}/>

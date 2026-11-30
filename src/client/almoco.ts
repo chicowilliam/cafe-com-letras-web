@@ -13,7 +13,7 @@ function refresh(){
  const show=!!state.dia;
  const sugestao=sugestaoVigente(sugestaoData as Sugestao,now.day);
  const focus=document.activeElement;
- const moveFocus=available!==show&&focus?.closest(show?'[data-chef-link]':'[data-executivo], [data-almoco="v2home"] a, [data-almoco-option]');
+ const moveFocus=available!==show&&focus?.closest(show?'[data-chef-link], [data-almoco="v2home"] a':'[data-executivo], [data-almoco="v2home"] a, [data-almoco-option]');
  // Mantém a posição dos links e do conteúdo abaixo na troca ao vivo das 14h30.
  if(highlight&&available===true&&!show)highlight.style.minHeight=`${highlight.getBoundingClientRect().height}px`;
  const ssig=sugestaoSignature(sugestao);
@@ -38,7 +38,7 @@ function refresh(){
   for(const element of document.querySelectorAll<HTMLElement>('[data-executivo],[data-chef-link]')){
    element.hidden=element.hasAttribute('data-executivo')?!show:show;
   }
-  if(moveFocus)document.querySelector<HTMLElement>(show?'[data-executivo][href]':'[data-chef-link],.dining-section-nav a[href="#chef"],.dining-primary')?.focus({preventScroll:true});
+  if(moveFocus)document.querySelector<HTMLElement>(show?'[data-executivo][href], [data-almoco="v2home"] a':'[data-chef-link], [data-mesa-destaque] .rodape-bloco a[href="/gastronomia/#chef"], .dining-section-nav a[href="#chef"], .dining-primary')?.focus({preventScroll:true});
   available=show;
   document.dispatchEvent(new Event('almocochange'));
  }
