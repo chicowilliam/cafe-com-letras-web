@@ -371,5 +371,53 @@
     "slug": "diego-queijo",
     "kind": "Livro",
     "genres": "lançamento de “Pasajero en trance – Uma história de Charly García no Brasil”"
+  },
+  {
+    "artistId": 1540,
+    "slug": "luciana-jurisdicao-constitucional",
+    "kind": "Livro",
+    "genres": "lançamento de “Da jurisdição constitucional à guarda da Constituição: Supremo Tribunal Federal, um dos equidistantes e concorrentes guardiões da Constituição”"
+  },
+  {
+    "artistId": 1499,
+    "slug": "happy-feet-big-band",
+    "kind": "Jazz",
+    "genres": "big band, swing e jazz dos anos 30 a 50",
+    "photo": {
+      "src": "/img/destaques/happy-feet-big-band-800.webp",
+      "small": "/img/destaques/happy-feet-big-band-440.webp",
+      "width": 800,
+      "height": 1000,
+      "alt": "Os cinco integrantes da Happy Feet Big Band posando diante de uma parede de tijolos",
+      "position": "50% 35%"
+    }
+  },
+  {
+    "artistId": 520,
+    "slug": "evan-megaro",
+    "kind": "Piano Bar",
+    "genres": "piano solo, choro e música brasileira",
+    "photo": {
+      "src": "/img/destaques/evan-megaro-800.webp",
+      "small": "/img/destaques/evan-megaro-440.webp",
+      "width": 800,
+      "height": 1000,
+      "alt": "Evan Megaro tocando piano",
+      "position": "50% 30%"
+    }
+  },
+  {
+    "artistId": 1541,
+    "slug": "vinicius-mendes-toca-folk-music",
+    "kind": "Jazz",
+    "genres": "folk music em versão jazzística",
+    "photo": {
+      "src": "/img/destaques/vinicius-mendes-toca-folk-music-800.webp",
+      "small": "/img/destaques/vinicius-mendes-toca-folk-music-440.webp",
+      "width": 800,
+      "height": 1000,
+      "alt": "Retrato de Vinicius Mendes, de camisa branca e óculos",
+      "position": "50% 40%"
+    }
   }
 ]
