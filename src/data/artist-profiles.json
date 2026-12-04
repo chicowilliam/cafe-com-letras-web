@@ -419,5 +419,33 @@
       "alt": "Retrato de Vinicius Mendes, de camisa branca e óculos",
       "position": "50% 40%"
     }
+  },
+  {
+    "artistId": 1542,
+    "slug": "choro-amoroso",
+    "kind": "Show",
+    "genres": "chorinho e jazz brasileiro",
+    "photo": {
+      "src": "/img/destaques/choro-amoroso-684.webp",
+      "small": "/img/destaques/choro-amoroso-440.webp",
+      "width": 684,
+      "height": 855,
+      "alt": "Os quatro integrantes do Choro Amoroso com pandeiro, flauta e violão, diante de uma cortina escura",
+      "position": "50% 35%"
+    }
+  },
+  {
+    "artistId": 1543,
+    "slug": "chorosas",
+    "kind": "Show",
+    "genres": "chorinho · Mulheres na Música Instrumental",
+    "photo": {
+      "src": "/img/destaques/chorosas-800.webp",
+      "small": "/img/destaques/chorosas-440.webp",
+      "width": 800,
+      "height": 1000,
+      "alt": "As integrantes do Chorosas sorrindo numa rua de casario colonial, à noite",
+      "position": "50% 45%"
+    }
   }
 ]

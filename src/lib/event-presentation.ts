@@ -13,13 +13,13 @@ export function isPresentationType(value: unknown): value is PresentationType {
 const categories = new Map<string, PresentationType>([
   ['dj', 'DJ Set'], ['dj set', 'DJ Set'], ['show', 'Show'],
   ['jazz', 'Show'], ['bossa nova', 'Show'], ['música instrumental', 'Show'],
-  ['piano bar', 'Piano Bar'],
+  ['piano bar', 'Piano Bar'], ['chorinho', 'Show'], ['choro', 'Show'],
 ]);
 
 function inferType(text: string): PresentationType | undefined {
   if (/\bpiano\s+bar\b/i.test(text)) return 'Piano Bar';
   if (/\b(?:djs?|discotec(?:a|agem)|deejay)\b/i.test(text)) return 'DJ Set';
-  if (/\b(?:show|jazz|bossa nova|big band|música instrumental)\b/i.test(text)) return 'Show';
+  if (/\b(?:show|jazz|bossa nova|big band|música instrumental|chorinho)\b/i.test(text)) return 'Show';
 }
 
 export function presentationCopy(eventType?: PresentationType, category?: string, ...evidence: string[]) {

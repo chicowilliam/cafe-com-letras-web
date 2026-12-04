@@ -1,5 +1,5 @@
-type Category='all'|'music'|'jazz'|'bossa'|'dj'|'piano'|'books';
-const categories=new Set<Category>(['all','music','jazz','bossa','dj','piano','books']);
+type Category='all'|'music'|'jazz'|'bossa'|'dj'|'piano'|'choro'|'mulheres'|'books';
+const categories=new Set<Category>(['all','music','jazz','bossa','dj','piano','choro','mulheres','books']);
 export function initAgenda(){
  const agenda=document.querySelector<HTMLElement>('[data-agenda]');
  if(!agenda)return;
@@ -12,7 +12,8 @@ export function initAgenda(){
   let count=0;
   for(const row of rows){
    const kind=row.dataset.eventCategory;
-   row.hidden=!(category==='all'||kind===category||(category==='music'&&kind!=='books'));
+   const tags=(row.dataset.eventTags??'').split(/\s+/);
+   row.hidden=!(category==='all'||kind===category||tags.includes(category)||(category==='music'&&kind!=='books'));
    if(!row.hidden)count++;
   }
   for(const month of agenda!.querySelectorAll<HTMLElement>('[data-agenda-month]'))month.hidden=!month.querySelector('[data-event-row]:not([hidden])');
