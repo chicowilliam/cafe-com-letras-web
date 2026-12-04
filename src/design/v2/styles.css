@@ -63,6 +63,12 @@ body[data-v2] .link:hover{text-decoration-thickness:3px}
 
 /* ---------- cabeçalho ---------- */
 body[data-v2] .topo{border-bottom:1px solid var(--linha);background:var(--papel);position:relative;z-index:40}
+@media (min-width:1024px){
+  html:has([data-desktop-header]){scroll-padding-top:calc(var(--site-header-height, 89px) + 12px)}
+  body[data-v2] .topo{position:sticky;top:0;transition:transform 200ms var(--curva)}
+  body[data-v2] .topo[data-hidden]:not(:focus-within){transform:translateY(-100%);pointer-events:none}
+  body[data-v2] .topo:focus-within{transition:none}
+}
 body[data-v2] .topo .wrap{display:flex;align-items:center;gap:var(--s4);min-height:72px}
 body[data-v2] .marca{display:block;line-height:0;margin-right:auto}
 body[data-v2] .marca img{height:40px;width:auto}
