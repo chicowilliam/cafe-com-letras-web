@@ -1,3 +1,4 @@
+import { watchAgendaDay } from '../lib/agenda-date';
 // Atualiza "No palco" e "Esta semana" da home pela data de Belo Horizonte,
 // para a virada da meia-noite não depender de um novo deploy.
 import {addDays,bhNow,homeSignature,pickHome,renderMobileStage,renderMobileWeek,renderV2Date,renderV2Stage,renderV2Week,renderStage,renderWeek,type HomeState,type StageArtist,type StageEvent} from '../lib/home-stage';
@@ -36,7 +37,5 @@ async function refresh(){
 }
 
 export function initHome(){
- void refresh();
- setInterval(()=>void refresh(),60_000);
- document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')void refresh();});
+ watchAgendaDay(() => void refresh());
 }

@@ -24,5 +24,15 @@ for(const slug of ['politica-de-privacidade','politica-de-cookies','termos-de-us
 }
 const home=await readFile('dist/index.html','utf8');assert.ok(home.includes('Newsletter indisponível'));assert.ok(home.includes('disabled'));assert.ok(home.includes('https://reservation.getin.app/36qBovkN?utm_source=ig'));
 if(production){assert.ok(!/href="\/(?:politica-de-privacidade|politica-de-cookies|termos-de-uso)\//.test(home));const assets=await readdir('dist/_astro');for(const name of assets.filter(n=>n.endsWith('.js')))assert.ok(!(await readFile('dist/_astro/'+name,'utf8')).includes('Identificação jurídica do responsável'));}
-const agenda=await readFile('dist/programacao/index.html','utf8');assert.ok(agenda.includes('data-event-start="2026-11-20T20:00:00-03:00"'));assert.ok(agenda.includes('data-event-start="2026-12-'));assert.ok(!agenda.includes('atualizada direto da planilha'));
+const agenda=await readFile('dist/programacao/index.html','utf8');
+const cutoff=agenda.match(/data-agenda-from="(\d{8})"/)?.[1];
+assert.ok(cutoff);
+const actual=[...agenda.matchAll(/data-event-start="(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):00-03:00"/g)]
+ .map(([,year,month,day,hour,minute])=>year+month+day+hour+minute);
+const source=JSON.parse(await readFile('src/data/public-source.json','utf8'));
+const upcoming=source.events.filter(event=>event.calendar_unity===1&&event.calendar_date>=cutoff)
+ .map(event=>event.calendar_date+event.calendar_time).sort();
+assert.deepEqual(actual,upcoming);
+assert.ok(await readFile('dist/artistas/dj-poetry/index.html','utf8'));
+assert.ok(!agenda.includes('atualizada direto da planilha'));
 console.log('Institutional: legal draft isolation, real event states, disabled newsletter, reservations and cookie inventory passed.');

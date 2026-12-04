@@ -1,3 +1,5 @@
+import { bhNow, isUpcoming } from './agenda-date.ts';
+export { bhNow } from './agenda-date.ts';
 // Destaque "No palco" e "Esta semana" da home, escolhidos pela data/hora de Belo Horizonte.
 // Usado no build (HTML inicial) e no navegador (virada da meia-noite sem novo deploy).
 import profilesRaw from '../data/artist-profiles.json' with { type: 'json' };
@@ -22,11 +24,6 @@ const months = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'jul
 const esc = (value: string) => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const plain = (html: string) => html.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
-/** Data (AAAAMMDD) e minutos do dia em Belo Horizonte. */
-export function bhNow(value = new Date()) {
-  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(value).map(p => [p.type, p.value]));
-  return { day: `${parts.year}${parts.month}${parts.day}`, minutes: Number(parts.hour) * 60 + Number(parts.minute) };
-}
 const utc = (day: string) => new Date(`${day.slice(0, 4)}-${day.slice(4, 6)}-${day.slice(6, 8)}T12:00:00Z`);
 export function addDays(day: string, n: number) { const d = utc(day); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10).replaceAll('-', ''); }
 const weekday = (day: string) => utc(day).getUTCDay();
@@ -62,7 +59,22 @@ function summary(event: StageEvent, artist?: StageArtist) {
   return cut.slice(0, cut.lastIndexOf(' ')) + '…';
 }
 const hasPrice = (price: string) => /\d|gratuit|livre/i.test(price);
-const couvert = (price: string) => /^R\$/.test(price.trim()) ? `Couvert ${price.trim()}` : price.trim();
+const couvert = (price: string) => /^R\$/.test(price.trim()) ? `Couvert ${price.trim()}` : price.trim().replace(/^\.$/, '');
+
+export function agendaEvent(event: StageEvent, artist?: StageArtist) {
+  const name = artist?.artist_name ?? 'Programação do Café';
+  const genre = category(event, name);
+  const classification = `${genre} ${name}`.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+  const kind = isBook(name) || /livro/.test(genre.toLowerCase()) ? 'books'
+    : /\bdjs?\b/.test(classification) ? 'dj' : /\bpiano\b/.test(classification) ? 'piano'
+    : /chor(o|inho|osas)/.test(classification) ? 'choro' : /bossa/.test(classification) ? 'bossa'
+    : /jazz/.test(classification) ? 'jazz' : 'music';
+  return {
+    title: esc(name), genre: esc(genre), category: kind,
+    href: profiles.has(event.calendar_artist) ? link(event) : '',
+    time: hour(event.calendar_time), price: esc(couvert(event.calendar_price)),
+  };
+}
 
 export interface HomeState { today: string; featured?: StageEvent; music?: StageEvent; next: StageEvent[]; week: StageEvent[] }
 
@@ -82,7 +94,7 @@ export function pickHome(events: StageEvent[], now = bhNow(), artists?: Readonly
   const index = featured ? list.indexOf(featured) : -1;
   const next = index >= 0 ? list.slice(index + 1, index + 3) : [];
   const end = addDays(now.day, 6);
-  const week = list.filter(e => e.calendar_date >= now.day && e.calendar_date <= end);
+  const week = list.filter(e => isUpcoming(e.calendar_date, now.day) && e.calendar_date <= end);
   return { today: now.day, featured, music, next, week };
 }
 
@@ -207,7 +219,7 @@ function renderV2Exhibition(day: string) {
 }
 
 export function renderV2Week(state: HomeState, artists: Map<number, StageArtist>) {
-  return state.week.filter(event => hasPrice(event.calendar_price)).map(event => {
+  return state.week.map(event => {
     const raw = artists.get(event.calendar_artist)?.artist_name ?? 'Programação do Café';
     const time = hour(event.calendar_time);
     return `<li class="ev-item"><a class="ev${isBook(raw) ? ' livros' : ''}${event.calendar_date === state.today ? ' hoje-ev' : ''}" href="${link(event)}">
