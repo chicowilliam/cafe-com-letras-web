@@ -67,7 +67,8 @@ body[data-v2] .topo{border-bottom:1px solid var(--linha);background:var(--papel)
   html:has([data-desktop-header]){scroll-padding-top:calc(var(--site-header-height, 89px) + 12px)}
   body[data-v2] .topo{position:sticky;top:0;transition:transform 200ms var(--curva)}
   body[data-v2] .topo[data-hidden]:not(:focus-within){transform:translateY(-100%);pointer-events:none}
-  body[data-v2] .topo:focus-within{transition:none}
+  body[data-v2][data-page="index"] .topo:not([data-past-opening]){position:relative;transition:none}
+  body[data-v2] .topo:is(:focus-within,[data-past-opening="entering"]){transition:none}
 }
 body[data-v2] .topo .wrap{display:flex;align-items:center;gap:var(--s4);min-height:72px}
 body[data-v2] .marca{display:block;line-height:0;margin-right:auto}

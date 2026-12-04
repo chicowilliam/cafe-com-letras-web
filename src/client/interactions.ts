@@ -75,6 +75,7 @@ if(header){
 
 if(desktopHeader){
  const navbar=desktopHeader;
+ const opening=document.querySelector<HTMLElement>('body[data-v2][data-page="index"] main > .abertura');
  let reference=scrollPosition();
  let frame=0;
  let idle:ReturnType<typeof setTimeout>|undefined;
@@ -82,21 +83,29 @@ if(desktopHeader){
  const reveal=()=>{
   clearTimeout(idle);
   navbar.removeAttribute('data-hidden');
+  if(opening){
+   if(desktop.matches&&opening.getBoundingClientRect().bottom<=0)navbar.dataset.pastOpening='';
+   else delete navbar.dataset.pastOpening;
+  }
   reference=scrollPosition();
  };
  const update=()=>{
   frame=0;
   if(!desktop.matches)return;
   const position=scrollPosition();
+  if(opening&&opening.getBoundingClientRect().bottom>0){reveal();return;}
+  const entering=opening&&!navbar.hasAttribute('data-past-opening');
   const distance=position-reference;
   if(position<=8||hovered||navbar.matches(':focus-within')||navbar.querySelector('details[open], [aria-expanded="true"]')){
    reveal();
   }else if(distance<=-8){
    reveal();
-  }else if(distance>=8){
+  }else if(distance>=8||(entering&&distance>0)){
+   if(entering)navbar.dataset.pastOpening='entering';
    navbar.setAttribute('data-hidden','');
    reference=position;
   }
+  if(entering&&!navbar.hasAttribute('data-past-opening'))reveal();
   if(navbar.hasAttribute('data-hidden')){
    clearTimeout(idle);
    idle=setTimeout(reveal,3500);
@@ -118,7 +127,13 @@ if(desktopHeader){
   scrollAnchor=scrollPosition();
  });
  addEventListener('hashchange',()=>{if(desktop.matches)reveal();});
- addEventListener('pageshow',()=>{if(desktop.matches)reveal();});
+ addEventListener('pageshow',event=>{if(desktop.matches&&(event.persisted||location.hash))reveal();});
+ if(opening){
+  const observer=new ResizeObserver(()=>{
+   if(desktop.matches&&!frame)frame=requestAnimationFrame(update);
+  });
+  observer.observe(opening);
+ }
  navbar.addEventListener('pointerenter',event=>{
   if(!desktop.matches||event.pointerType!=='mouse')return;
   hovered=true;
