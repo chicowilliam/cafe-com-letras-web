@@ -124,6 +124,10 @@
     },
     {
       "data": "2026-12-08",
+      "feriado": "Imaculada Conceição"
+    },
+    {
+      "data": "2026-12-09",
       "menuDoDia": {
         "preco": 62,
         "entrada": "Saladinha de tabule, folhas verdes, tomatinho e hortelã",
@@ -131,17 +135,6 @@
         "sobremesa": "Mousse de maracujá com farofa amanteigada"
       },
       "executivo": { "prato": "Tilápia empanada com arroz branco, feijão e salada russa", "preco": 44 },
-      "vegano": { "prato": "Risoto ao pesto de manjericão com legumes grelhados e shitake frito", "preco": 49 }
-    },
-    {
-      "data": "2026-12-09",
-      "menuDoDia": {
-        "preco": 69,
-        "entrada": "Arancini 2 queijos com geleia de pimenta",
-        "principal": "Tilápia grelhada ao molho de limão com batatas salteadas, tomate, alcaparras, azeitona e manjericão",
-        "sobremesa": "Tapioca cremosa"
-      },
-      "executivo": { "prato": "Bife acebolado com arroz, feijão, fritas e salada", "preco": 44 },
       "vegano": { "prato": "Risoto ao pesto de manjericão com legumes grelhados e shitake frito", "preco": 49 }
     },
     {
