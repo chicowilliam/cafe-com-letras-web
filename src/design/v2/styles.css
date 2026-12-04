@@ -86,7 +86,8 @@ body[data-v2] .topo .delivery-d{display:none}
 @media (min-width:1024px){body[data-v2] .topo .delivery-d{display:inline-flex}}
 /* menu mobile: <details> sem JavaScript */
 body[data-v2] .menu-m{position:static}
-body[data-v2] .menu-m>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--tinta);border-radius:var(--raio-acao);font-family:var(--f-display);font-weight:600;font-size:15px;cursor:pointer;position:relative;z-index:52;background:var(--papel)}
+body[data-v2] .menu-m>summary{list-style:none;display:grid;place-items:center;width:46px;height:46px;border:1.5px solid var(--tinta);border-radius:var(--raio-acao);color:var(--tinta);cursor:pointer;position:relative;z-index:52;background:var(--papel);transition:background-color var(--t-rapida) var(--curva)}
+body[data-v2] .menu-m>summary:active{background:var(--pedra)}
 body[data-v2] .menu-m>summary::-webkit-details-marker{display:none}
 body[data-v2] .menu-m>summary .fechar{display:none}
 body[data-v2] .menu-m[open]>summary .abrir{display:none}
@@ -400,7 +401,15 @@ body[data-v2] nav[aria-label="Nesta página"] .link{min-height:44px}
 /* Integrações do site oficial na composição V2. */
 body[data-v2] .topo .marca { flex: 0 1 auto; min-width: 0; }
 body[data-v2] .topo .marca img { object-fit: contain; object-position: left; }
-body[data-v2]:has(.menu-m[open]) { overflow: hidden; }
+@media (width < 1024px){
+  html:has([data-desktop-header]){scroll-padding-top:calc(var(--site-header-height, 73px) + 12px)}
+  html:has(.menu-m[open]){overflow:hidden}
+  body[data-v2] .topo{position:sticky;top:0;transition:transform 200ms var(--curva)}
+  body[data-v2][data-page="index"] .topo:not([data-past-opening]){position:relative;transition:none}
+  body[data-v2] .topo[data-hidden]:not(:has(.menu-m[open],:focus-visible)){transform:translateY(-100%);pointer-events:none}
+  body[data-v2] .topo:is([data-past-opening="entering"],:has(.menu-m[open],:focus-visible)){transition:none}
+  body[data-v2] .menu-m .painel{padding-bottom:max(32px,env(safe-area-inset-bottom))}
+}
 body[data-v2] .no-palco .ev-nome a { text-decoration: none; }
 body[data-v2] .exposicoes-titulo{display:grid;gap:var(--s2);margin-bottom:var(--s6)}
 body[data-v2] .exposicao-home+.exposicao-home{border-top:1px solid var(--linha);margin-top:var(--s7);padding-top:var(--s6)}

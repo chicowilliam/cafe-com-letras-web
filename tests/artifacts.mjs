@@ -54,7 +54,7 @@ const [home, dining, agenda, casa] = await Promise.all(
  ['index.html', 'gastronomia/index.html', 'programacao/index.html', 'casa/index.html']
   .map(file => readFile(path.join(root, file), 'utf8')),
 );
-assert.match(home, /<details class="menu-m">\s*<summary>/);
+assert.match(home, /<details class="menu-m">\s*<summary[^>]*aria-label="Abrir menu"[^>]*aria-expanded="false"/);
 assert.ok(home.includes('href="/gastronomia/#cardapio"'));
 assert.ok(home.includes('href="/programacao/"'));
 assert.ok(home.includes('href="https://reservation.getin.app/36qBovkN?'));
