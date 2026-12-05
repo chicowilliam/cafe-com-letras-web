@@ -1,7 +1,7 @@
 import data from '../data/almoco-executivo.json';
 import sugestaoData from '../data/sugestao-do-chef.json';
 import {renderSugestaoHome,renderSugestaoSecao,renderV2Sugestao,sugestaoSignature,sugestaoVigente,type Sugestao} from '../lib/sugestao';
-import {agoraBH,almocoSignature,pickAlmoco,renderAlmocoMobile,renderAlmocoSemana,renderV2Almoco,type AlmocoData} from '../lib/almoco';
+import {agoraBH,almocoHorario,almocoSignature,pickAlmoco,renderAlmocoMobile,renderAlmocoSemana,renderV2Almoco,type AlmocoData} from '../lib/almoco';
 
 let timer: number;
 let available: boolean | undefined;
@@ -21,7 +21,7 @@ function refresh(){
  for(const element of document.querySelectorAll<HTMLElement>('[data-almoco],[data-sugestao]')){
   const slot=element.dataset.almoco;
   if(slot){
-   const key=slot==='v2home'?(show?state.today:`chef:${ssig}`):sig;
+   const key=slot==='v2home'?(show?sig:`chef:${ssig}`):sig;
    if(element.dataset.almocoSig===key)continue;
    element.innerHTML=slot==='v2home'?(show?renderV2Almoco(state):renderV2Sugestao(sugestao))
     :slot==='mobile'?renderAlmocoMobile(state):renderAlmocoSemana(state);
@@ -31,9 +31,11 @@ function refresh(){
     element.innerHTML=element.dataset.sugestao==='secao'?renderSugestaoSecao(sugestao):renderSugestaoHome(sugestao,true);
     element.dataset.sugestaoSig=ssig;
    }
-   if(element.dataset.sugestao==='mobile')element.hidden=show;
+   // No celular, o próximo almoço (depois das 15h) convive com a sugestão do chef.
+   if(element.dataset.sugestao==='mobile')element.hidden=show&&!state.proximo;
   }
  }
+ for(const element of document.querySelectorAll<HTMLElement>('[data-almoco-horario]'))element.textContent=almocoHorario(state);
  if(available!==show){
   for(const element of document.querySelectorAll<HTMLElement>('[data-executivo],[data-chef-link]')){
    element.hidden=element.hasAttribute('data-executivo')?!show:show;

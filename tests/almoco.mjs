@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {sugestaoVigente,renderSugestaoSecao,renderSugestaoHome,renderV2Sugestao,ORDEM} from '../src/lib/sugestao.ts';
-import {agoraBH,pickAlmoco,almocoStatus,renderAlmocoSemana,renderAlmocoHome,renderAlmocoMobile,renderV2Almoco} from '../src/lib/almoco.ts';
+import {agoraBH,pickAlmoco,almocoStatus,almocoHorario,renderAlmocoSemana,renderAlmocoHome,renderAlmocoMobile,renderV2Almoco} from '../src/lib/almoco.ts';
 
 const data=JSON.parse(await readFile(new URL('../src/data/almoco-executivo.json',import.meta.url),'utf8'));
 const seen=new Set();
@@ -30,10 +30,24 @@ const at=(day,h,m=0)=>pickAlmoco(fixture,{day,minutes:h*60+m});
 assert.equal(at('20261123',12).dia?.data,'2026-11-23');
 assert.equal(almocoStatus(at('20261123',0)),'Hoje, a partir das 12h');
 assert.equal(almocoStatus(at('20261123',12)),'Servido agora, até as 15h');
-assert.equal(at('20261127',14,29).dia?.data,'2026-11-27');
-for(const [day,h,m] of [['20261127',14,30],['20261128',12,0],['20261129',12,0],['20261130',12,0]]){
+assert.equal(at('20261127',14,59).dia?.data,'2026-11-27');
+assert.equal(at('20261127',14,59).proximo,false);
+// A partir das 15h: o próximo dia de almoço, sinalizado (pula fim de semana e feriado).
+const next=at('20261123',15);
+assert.equal(next.dia?.data,'2026-11-24'); assert.equal(next.proximo,true);
+assert.equal(almocoStatus(next),'Almoço de amanhã, das 12h às 15h');
+assert.equal(almocoHorario(next),'Almoço de amanhã, 12h às 15h');
+assert.match(renderAlmocoSemana(next),/aria-selected="true"[^>]*data-almoco-tab="2026-11-24"/);
+assert.match(renderAlmocoMobile(next),/Almoço de amanhã/);
+const fri=at('20261204',22);
+assert.equal(fri.dia?.data,'2026-12-07'); assert.equal(almocoStatus(fri),'Almoço de segunda (07/12), das 12h às 15h');
+assert.equal(at('20261205',10).dia?.data,'2026-12-07');
+assert.equal(at('20261207',15).dia?.data,'2026-12-09','feriado cadastrado deve ser pulado');
+assert.equal(at('20261207',15).week.length,3);
+// Sem cardápio cadastrado para o próximo dia: volta à sugestão do chef.
+for(const [day,h,m] of [['20261127',15,0],['20261128',12,0],['20261129',12,0],['20261130',12,0],['20261209',15,0]]){
  const state=at(day,h,m);
- assert.equal(state.dia,undefined);
+ assert.equal(state.dia,undefined,day);
  assert.equal(renderAlmocoHome(state),'');
  assert.equal(renderAlmocoSemana(state),'');
 }
@@ -41,7 +55,7 @@ for(const [day,h,m] of [['20261127',14,30],['20261128',12,0],['20261129',12,0],[
 const option={executivo:{prato:'Opção do dia',preco:44}};
 const calendar={dias:['2026-04-03','2026-04-21','2026-06-04','2026-02-17','2026-11-28','2026-11-29','2026-12-08','2026-12-31','2027-01-01','2027-01-04','2027-03-26'].map(data=>({data,...option}))};
 for(const day of ['20260403','20260421','20261128','20261129','20270101','20270326']){
- assert.equal(pickAlmoco(calendar,{day,minutes:720}).dia,undefined,day);
+ assert.notEqual(pickAlmoco(calendar,{day,minutes:720}).dia?.data,`${day.slice(0,4)}-${day.slice(4,6)}-${day.slice(6)}`,day);
 }
 for(const day of ['20260217','20260604','20261208','20261231','20270104']){
  assert.ok(pickAlmoco(calendar,{day,minutes:720}).dia,day);
@@ -49,10 +63,11 @@ for(const day of ['20260217','20260604','20261208','20261231','20270104']){
 assert.equal(pickAlmoco({dias:[{data:'2026-11-23',executivo:{prato:' ',preco:0}}]},{day:'20261123',minutes:720}).dia,undefined);
 
 const local=(instant)=>pickAlmoco(fixture,agoraBH(new Date(instant)));
-assert.equal(local('2026-11-23T11:59:59+09:00').dia,undefined);
+assert.equal(local('2026-11-23T11:59:59+09:00').dia?.data,'2026-11-23');
+assert.equal(local('2026-11-23T11:59:59+09:00').proximo,true);
 assert.equal(local('2026-11-23T12:00:00+09:00').dia?.data,'2026-11-23');
-assert.equal(local('2026-11-28T02:29:00+09:00').dia?.data,'2026-11-27');
-assert.equal(local('2026-11-28T02:30:00+09:00').dia,undefined);
+assert.equal(local('2026-11-28T02:59:00+09:00').dia?.data,'2026-11-27');
+assert.equal(local('2026-11-28T03:00:00+09:00').dia,undefined);
 
 // Abas: só o dia de serviço visível.
 const html=renderAlmocoSemana(at('20261125',9));

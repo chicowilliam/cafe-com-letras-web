@@ -5,7 +5,8 @@ export interface AlmocoData { dias: DiaAlmoco[] }
 export interface Agora { day: string; minutes: number } // day = AAAAMMDD (Belo Horizonte)
 
 export const INICIO = 12 * 60;
-export const FIM = 14 * 60 + 30;
+// O almoço termina às 15h; a partir daí o site já mostra o próximo almoço (sinalizado).
+export const FIM = 15 * 60;
 const weekdays = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 const shortWeekdays = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
 
@@ -43,6 +44,10 @@ export function agoraBH(value = new Date()): Agora {
 export interface AlmocoState {
   today: string;
   minutes: number;
+  /** Dia do cardápio exibido: hoje, ou o próximo dia de almoço depois das 15h. */
+  alvo?: string;
+  /** true quando o cardápio exibido é do próximo dia de almoço (não de hoje). */
+  proximo?: boolean;
   dia?: DiaAlmoco;
   week: DiaAlmoco[];
 }
@@ -67,33 +72,65 @@ function validMenu(d: DiaAlmoco): DiaAlmoco {
   };
 }
 const hasMenu = (d: DiaAlmoco) => !d.feriado && !!(d.menuDoDia || d.executivo || d.vegano);
+const serviceDay = (date: string) => weekday(date) >= 1 && weekday(date) <= 5 && !nationalHoliday(date);
+
+function lunchOn(data: AlmocoData, date: string) {
+  const entry = data.dias.find(d => d.data === date);
+  if (!entry) return undefined;
+  const dia = validMenu(entry);
+  return hasMenu(dia) ? dia : undefined;
+}
 
 export function pickAlmoco(data: AlmocoData, now = agoraBH()): AlmocoState {
   const today = iso(now.day);
   const minutes = now.minutes;
-  const day = weekday(today);
   const empty = { today, minutes, week: [] };
-  if (day === 0 || day === 6 || minutes >= FIM || nationalHoliday(today)) return empty;
+  let alvo: string | undefined;
+  let dia: DiaAlmoco | undefined;
+  if (serviceDay(today) && minutes < FIM) {
+    alvo = today;
+    dia = lunchOn(data, today);
+  } else {
+    // Depois das 15h (ou em fim de semana/feriado): o próximo dia de almoço, pulando
+    // fins de semana, feriados nacionais e dias cadastrados como feriado.
+    for (let n = 1; n <= 10 && !alvo; n++) {
+      const date = plus(today, n);
+      if (!serviceDay(date)) continue;
+      if (data.dias.find(d => d.data === date)?.feriado) continue;
+      alvo = date;
+      dia = lunchOn(data, date);
+    }
+  }
+  if (!alvo || !dia) return empty;
 
-  const entry = data.dias.find(d => d.data === today);
-  if (!entry) return empty;
-  const dia = validMenu(entry);
-  if (!hasMenu(dia)) return empty;
-
-  const monday = plus(today, 1 - day);
+  const day = weekday(alvo);
+  const monday = plus(alvo, 1 - day);
   const friday = plus(monday, 4);
   const week = data.dias.filter(d => d.data >= monday && d.data <= friday)
     .sort((a, b) => a.data.localeCompare(b.data))
     .map(d => nationalHoliday(d.data) ? { data: d.data, feriado: d.feriado ?? 'Nacional' } : validMenu(d));
-  return { today, minutes, dia, week };
+  return { today, minutes, alvo, proximo: alvo !== today, dia, week };
 }
 
 export function almocoSignature(state: AlmocoState) {
-  return state.dia ? `${state.today}:${state.minutes < INICIO ? 'antes' : 'servindo'}` : '-';
+  if (!state.dia) return '-';
+  return state.proximo ? `${state.today}:proximo:${state.alvo}` : `${state.today}:${state.minutes < INICIO ? 'antes' : 'servindo'}`;
+}
+
+/** "amanhã" ou "segunda (07/12)" para o próximo almoço. */
+export function almocoQuando(state: AlmocoState) {
+  if (!state.alvo || !state.proximo) return 'hoje';
+  return state.alvo === plus(state.today, 1) ? 'amanhã' : `${weekdays[weekday(state.alvo)]} (${dm(state.alvo)})`;
 }
 
 export function almocoStatus(state: AlmocoState) {
+  if (state.proximo) return `Almoço de ${almocoQuando(state)}, das 12h às 15h`;
   return state.minutes >= INICIO ? 'Servido agora, até as 15h' : 'Hoje, a partir das 12h';
+}
+
+/** Texto ao lado de "À mesa" na home. */
+export function almocoHorario(state: AlmocoState) {
+  return state.proximo ? `Almoço de ${almocoQuando(state)}, 12h às 15h` : 'Almoço, 12h às 15h';
 }
 
 const vegan = '<span class="vegan-badge" data-vegan>Vegano</span>';
@@ -159,10 +196,10 @@ export function renderAlmocoSemana(state: AlmocoState) {
   if (!state.dia) return '';
   const status = `<p class="mono" style="font-size:16px;opacity:.92;margin-bottom:20px" data-almoco-status>${esc(almocoStatus(state))}</p>`;
   const tabs = state.week.map(d => {
-    const on = d.data === state.today;
+    const on = d.data === state.alvo;
     const rel = d.data === state.today ? ' · hoje' : d.data === plus(state.today, 1) ? ' · amanhã' : '';
     return `<button type="button" class="chip" role="tab" id="almoco-tab-${d.data}" aria-controls="almoco-dia-${d.data}" aria-selected="${on}" tabindex="${on ? 0 : -1}" data-almoco-tab="${d.data}"${d.feriado ? ' data-feriado' : ''}><span aria-hidden="true">${shortWeekdays[weekday(d.data)]} ${dm(d.data)}${rel}${d.feriado ? ' · feriado' : ''}</span><span class="sr-only">${cap(weekdays[weekday(d.data)] ?? '')}, ${dm(d.data)}${rel}${d.feriado ? ', feriado' : ''}</span></button>`;
   }).join('');
-  const panels = state.week.map(d => `<div role="tabpanel" id="almoco-dia-${d.data}" aria-labelledby="almoco-tab-${d.data}" tabindex="0"${d.data === state.today ? '' : ' hidden'}>${panel(d, d.data === state.today)}</div>`).join('');
+  const panels = state.week.map(d => `<div role="tabpanel" id="almoco-dia-${d.data}" aria-labelledby="almoco-tab-${d.data}" tabindex="0"${d.data === state.alvo ? '' : ' hidden'}>${panel(d, d.data === state.alvo)}</div>`).join('');
   return `${status}<div role="tablist" aria-label="Dias da semana" class="flex gap-[10px] flex-wrap" style="margin-bottom:28px">${tabs}</div>${panels}`;
 }

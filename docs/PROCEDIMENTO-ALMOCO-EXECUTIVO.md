@@ -15,9 +15,13 @@ Cada dia tem três opções, sempre nesta ordem:
 | Home no computador ("À mesa") | As três opções do dia, com preço |
 | Home no celular | As três opções do dia, com preço, e botão para a semana |
 
-O site exibe o executivo cadastrado para **hoje**, de segunda a sexta, das **00h às 14h29** no
-fuso `America/Sao_Paulo`. A partir das 14h30, em fins de semana, feriados nacionais ou quando
-falta um cardápio válido, a home mostra a Sugestão do Chef e a aba do executivo fica oculta.
+O site exibe o executivo cadastrado para **hoje**, de segunda a sexta, das **00h às 14h59** no
+fuso `America/Sao_Paulo`. **A partir das 15h** (quando o almoço acaba), e também em fins de semana
+e feriados, a home já mostra o **próximo almoço**, sinalizado ("Almoço de amanhã" ou, na sexta e
+antes de feriado, "Almoço de segunda (07/12)"), e a página de Gastronomia abre a aba desse dia.
+Fins de semana, feriados nacionais e dias cadastrados como feriado são pulados. Se o próximo dia
+ainda não tem cardápio cadastrado, a home mostra a Sugestão do Chef e a aba do executivo fica oculta.
+No celular, a Sugestão do Chef continua visível enquanto o próximo almoço é exibido.
 A troca é automática no navegador, inclusive na virada do dia e no retorno à aba.
 
 O calendário federal reconhece as datas nacionais fixas e a Sexta-feira da Paixão. Pontos
