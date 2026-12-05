@@ -123,7 +123,7 @@ body[data-v2] .zap .txt{display:none}
 
 /* ---------- abertura: No palco / À mesa ---------- */
 body[data-v2] .abertura{display:grid;grid-template-columns:minmax(0,1fr)}
-@media (min-width:1024px){body[data-v2] .abertura{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+@media (min-width:1024px){body[data-v2] .abertura{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 body[data-v2] .hoje{
   padding-block:var(--s3);
   padding-left:max(var(--gutter),env(safe-area-inset-left));
