@@ -33,6 +33,11 @@ function etapasTexto(s: Sugestao) {
   return names.length > 1 ? `${names.slice(0, -1).join(', ')} e ${names.at(-1)}` : names[0] ?? '';
 }
 
+/** Os pratos do menu (entrada, prato principal, sobremesa…), um por linha, para os destaques da home. */
+function pratosHome(s: Sugestao, size: number) {
+  return ORDEM.filter(([k]) => s.etapas[k]?.trim()).map(([k, label]) => `<div style="padding:6px 0 0;font-size:${size}px;line-height:1.35"><span class="tag" style="display:block;opacity:.8;font-size:${Math.max(11, size - 4)}px">${label}</span><span style="font-weight:600">${esc(s.etapas[k]!.trim())}</span></div>`).join('');
+}
+
 /** Seção da página de Gastronomia (cabeçalho e etapas). */
 export function renderSugestaoSecao(s?: Sugestao) {
   if (!s) return `<div><div class="tag" style="color:var(--color-mesa)">Sugestão do chef</div><h2 class="h2" id="t-chef" style="margin-top:12px">Sugestão do chef</h2><p class="p" style="margin-top:16px;color:var(--color-text-muted)">Nova sugestão do chef em breve.</p></div>`;
@@ -54,12 +59,13 @@ export function renderSugestaoHome(s: Sugestao | undefined, mobile = false) {
   if (!s) return mobile ? '<h2 class="disp dining-mobile-title">Sugestão do chef</h2><p>Nova sugestão em breve.</p>' : '';
   const label = `Sugestão do chef${s.contexto ? ` · ${esc(s.contexto)}` : ''}`;
   const price = s.preco ? `<span class="mono" style="font-weight:500;white-space:nowrap">${brl(s.preco)}</span>` : '';
-  if (mobile) return `<div class="dining-chef-note"><span class="tag" style="font-size:11px;opacity:.85">${label}</span><div class="dining-price-row flex justify-between gap-[12px] mt-[4px]"><strong>${esc(s.nome)}${s.vegano ? vegan : ''}</strong>${price}</div><div style="font-size:13px;opacity:.85;margin-top:2px">${esc(etapasTexto(s))}</div></div>`;
-  return `<div style="border-top:1.5px solid rgba(255,255,255,.7);padding:16px 0"><div class="tag" style="opacity:.85">${label}</div><div class="flex justify-between gap-[16px] mt-[8px]" style="font-size:20px;font-weight:600;line-height:1.3"><span>${esc(s.nome)}${s.vegano ? vegan : ''}<span style="display:block;font-size:15px;font-weight:500;opacity:.85;margin-top:2px">${esc(etapasTexto(s))}</span></span>${price}</div></div>`;
+  if (mobile) return `<div class="dining-chef-note"><span class="tag" style="font-size:11px;opacity:.85">${label}</span><div class="dining-price-row flex justify-between gap-[12px] mt-[4px]"><strong>${esc(s.nome)}${s.vegano ? vegan : ''}</strong>${price}</div><div style="margin-top:4px">${pratosHome(s, 14)}</div></div>`;
+  return `<div style="border-top:1.5px solid rgba(255,255,255,.7);padding:16px 0"><div class="tag" style="opacity:.85">${label}</div><div class="flex justify-between gap-[16px] mt-[8px]" style="font-size:20px;font-weight:600;line-height:1.3"><span>${esc(s.nome)}${s.vegano ? vegan : ''}</span>${price}</div><div style="margin-top:6px">${pratosHome(s, 16)}</div></div>`;
 }
 
 export function renderV2Sugestao(s?: Sugestao) {
-  const title = s ? `Sugestão do chef${s.contexto ? ` · ${esc(s.contexto)}` : ''}` : 'Sugestão do chef';
-  const dish = s ? `${esc(s.nome)}${s.vegano ? vegan : ''}<br><small>${esc(etapasTexto(s))}</small>` : 'Nova sugestão em breve.';
-  return `<li><span class="tipo">${s ? `<a href="/gastronomia/#chef">${title}</a>` : title}</span><span class="prato">${dish}</span>${s?.preco ? `<span class="preco">${brl(s.preco)}</span>` : ''}</li>`;
+  if (!s) return '<li><span class="tipo">Sugestão do chef</span><span class="prato">Nova sugestão em breve.</span></li>';
+  // Mesmo desenho do Menu do Dia: nome, preço e os pratos (entrada, prato principal, sobremesa).
+  const pratos = ORDEM.filter(([k]) => s.etapas[k]?.trim()).map(([k, label]) => `<div><dt>${label}</dt><dd>${esc(s.etapas[k]!.trim())}</dd></div>`).join('');
+  return `<li class="opcao-almoco menu-do-dia sugestao-chef"><span class="tipo"><a href="/gastronomia/#chef">Sugestão do chef · ${esc(s.nome)}</a>${s.vegano ? vegan : ''}</span>${s.preco ? `<span class="preco">${brl(s.preco)}</span>` : ''}<dl class="prato menu-cursos">${pratos}</dl></li>`;
 }

@@ -103,6 +103,11 @@ const expired=sugestaoVigente(sug,day(after.toISOString().slice(0,10)));
 assert.equal(expired,undefined,'sugestão vencida continua no ar');
 assert.match(renderV2Sugestao(expired),/em breve/);
 assert.match(renderV2Sugestao(sug),/Sugestão do chef/);
+// Sem almoço do dia, a home mostra os pratos da sugestão (entrada, prato principal e sobremesa).
+for(const [k,label] of ORDEM.filter(([k])=>sug.etapas[k])){
+ assert.ok(renderV2Sugestao(sug).includes(`<dt>${label}</dt>`),`home sem ${label} da sugestão`);
+ assert.ok(renderSugestaoHome(sug,true).includes(label)&&renderSugestaoHome(sug).includes(label),`destaque sem ${label}`);
+}
 assert.match(renderSugestaoSecao(expired),/em breve/); assert.equal(renderSugestaoHome(expired),'');
 const secao=renderSugestaoSecao(sugestaoVigente({nome:'T',inicio:'2026-01-01',fim:'2026-12-31',etapas:{sobremesa:'S',compartilhar:'C',principal:'P',entrada:'E'}},'20260601'));
 assert.ok(secao.indexOf('Para compartilhar')<secao.indexOf('>Entrada<')&&secao.indexOf('>Entrada<')<secao.indexOf('Prato principal')&&secao.indexOf('Prato principal')<secao.indexOf('>Sobremesa<'),'etapas fora de ordem');
