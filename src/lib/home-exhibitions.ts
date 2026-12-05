@@ -26,3 +26,11 @@ export function coverCredit(ex: (typeof exhibitions)[number]) {
   const work = artist?.works.find(work => work.image.src === ex.cover.src);
   return artist && work ? { title: work.title, artist: artist.name } : undefined;
 }
+
+export function exhibitionSchedule(day: string) {
+  const active = currentExhibition(day);
+  const current = active ? {...active, href:`/exposicoes/${active.slug}/`} : currentReparar(day);
+  const next = exhibitions.filter(ex => ex.start > day).sort((a,b)=>a.start.localeCompare(b.start))[0];
+  const upcoming = next ? {...next, href:`/exposicoes/${next.slug}/`} : undefined;
+  return {current, upcoming};
+}

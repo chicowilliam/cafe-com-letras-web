@@ -1,3 +1,4 @@
+import { featurePhoto } from './home-feature-media.ts';
 import { bhNow, isUpcoming } from './agenda-date.ts';
 export { bhNow } from './agenda-date.ts';
 // Destaque "No palco" e "Esta semana" da home, escolhidos pela data/hora de Belo Horizonte.
@@ -76,7 +77,7 @@ export function agendaEvent(event: StageEvent, artist?: StageArtist) {
   };
 }
 
-export interface HomeState { today: string; featured?: StageEvent; music?: StageEvent; next: StageEvent[]; week: StageEvent[] }
+export interface HomeState { today: string; isOpen: boolean; musicHighlights: StageEvent[]; featured?: StageEvent; music?: StageEvent; next: StageEvent[]; week: StageEvent[] }
 
 function musicCopy(event: StageEvent, artist?: StageArtist) {
   const profile = profiles.get(event.calendar_artist);
@@ -87,7 +88,9 @@ function musicCopy(event: StageEvent, artist?: StageArtist) {
 export function pickHome(events: StageEvent[], now = bhNow(), artists?: ReadonlyMap<number, StageArtist>): HomeState {
   const list = events.filter(e => e.calendar_unity === SAVASSI).sort((a, b) => (a.calendar_date + a.calendar_time).localeCompare(b.calendar_date + b.calendar_time));
   const today = list.filter(e => e.calendar_date === now.day);
-  const activeToday = (items: StageEvent[]) => items.find(e => minutesOf(e.calendar_time) + 150 > now.minutes) ?? items.at(-1);
+  // Regra de duração já usada no destaque da casa (o cadastro só fornece o início).
+  const stillOnAgenda = (e: StageEvent) => minutesOf(e.calendar_time) + 150 > now.minutes;
+  const activeToday = (items: StageEvent[]) => items.find(stillOnAgenda) ?? items.at(-1);
   const music = activeToday(today.filter(e => isPresentationType(musicCopy(e, artists?.get(e.calendar_artist)).category)));
   let featured = activeToday(today);
   if (!featured) featured = list.find(e => e.calendar_date > now.day);
@@ -95,7 +98,12 @@ export function pickHome(events: StageEvent[], now = bhNow(), artists?: Readonly
   const next = index >= 0 ? list.slice(index + 1, index + 3) : [];
   const end = addDays(now.day, 6);
   const week = list.filter(e => isUpcoming(e.calendar_date, now.day) && e.calendar_date <= end);
-  return { today: now.day, featured, music, next, week };
+  const musical = (e: StageEvent) => isPresentationType(musicCopy(e, artists?.get(e.calendar_artist)).category);
+  const todayMusic = today.filter(e => stillOnAgenda(e) && musical(e));
+  const nextMusic = todayMusic.length ? undefined : list.find(e => e.calendar_date > now.day && musical(e));
+  const musicHighlights = nextMusic ? [nextMusic] : todayMusic;
+  const isOpen = now.minutes >= 12 * 60 && now.minutes < (weekday(now.day) <= 2 ? 22 : 23) * 60;
+  return { today: now.day, isOpen, musicHighlights, featured, music, next, week };
 }
 
 const fontFor = (name: string, big: number) => name.length > 40 ? Math.round(big * 0.6) : name.length > 22 ? Math.round(big * 0.78) : big;
@@ -171,12 +179,37 @@ export function renderMobileWeek(state: HomeState, artists: Map<number, StageArt
 
 /** Identifica o conteúdo exibido; o navegador só redesenha quando ele muda. */
 export function homeSignature(state: HomeState) {
-  return [state.today, state.featured?.calendar_id ?? 0, state.music?.calendar_id ?? 0, ...state.next.map(e => e.calendar_id), ...state.week.map(e => e.calendar_id)].join('-');
+  return [state.today, state.featured?.calendar_id ?? 0, state.music?.calendar_id ?? 0, ...state.next.map(e => e.calendar_id), ...state.week.map(e => e.calendar_id), state.isOpen ? 'open' : 'closed', ...state.musicHighlights.map(e=>e.calendar_id)].join('-');
 }
 
 export function renderV2Date(state: HomeState) {
   const closing = [0, 1, 2].includes(weekday(state.today)) ? '22h' : '23h';
-  return `<span>${longDate(state.today)}</span><span class="aberto">Casa aberta das 12h às ${closing}</span>`;
+  return `<span class="aberto"${state.isOpen ? ' data-open' : ''}>${state.isOpen ? 'Aberto agora · até '+closing : 'Casa aberta das 12h às '+closing}</span><span class="home-address">Rua Antônio de Albuquerque, 781 · Savassi · Belo Horizonte</span><span class="home-date">${longDate(state.today)}</span>`;
+}
+
+export function renderHomeMusic(state: HomeState, artists: Map<number, StageArtist>) {
+  const [event, ...others] = state.musicHighlights;
+  const venue = {src:'/img/home/salao-720.webp', small:'/img/home/salao-320.webp', smallWidth:320,width:720,height:477,alt:'Salão do Café com Letras na Savassi'};
+  if (!event) return `${featurePhoto('Shows & DJs', venue)}
+    <p class="home-kicker">Programação musical</p><h2>Shows & DJs</h2>
+    <p class="home-feature-copy">Consulte a agenda da casa.</p><div class="home-feature-links"><a href="/programacao/">Programação <span aria-hidden="true">→</span></a></div>`;
+  const artist = artists.get(event.calendar_artist);
+  const name = displayName(artist?.artist_name ?? 'Programação musical');
+  const type = musicCopy(event, artist);
+  const photo = profiles.get(event.calendar_artist)?.photo;
+  const when = (e: StageEvent) => e.calendar_date === state.today ? 'Hoje' : dmy(e.calendar_date);
+  const more = others.map(e => {
+    const performer = artists.get(e.calendar_artist);
+    const kind = musicCopy(e, performer).category;
+    const value = hasPrice(e.calendar_price) ? esc(couvert(e.calendar_price)) : '';
+    return `<li><span>${hour(e.calendar_time)} · ${esc(kind)}</span> <a href="${link(e)}">${esc(displayName(performer?.artist_name ?? 'Programação musical'))}</a>${value ? `<span>${value}</span>` : ''}</li>`;
+  }).join('');
+  return `${featurePhoto('Shows & DJs',photo ?? venue)}
+    <p class="home-kicker">${when(event)} · ${hour(event.calendar_time)} · ${esc(type.category)}</p>
+    <h2><a href="${link(event)}">${esc(name)}</a></h2>
+    ${summary(event, artist) ? `<p class="home-feature-copy">${esc(summary(event, artist))}</p>` : ''}
+    <div class="home-feature-links">${hasPrice(event.calendar_price) ? `<strong>${esc(couvert(event.calendar_price))}</strong>` : ''}<a href="/programacao/">Programação <span aria-hidden="true">→</span></a></div>
+    ${more ? `<ul class="home-other-shows" aria-label="Outras atrações de hoje">${more}</ul>` : ''}`;
 }
 
 export function renderV2Stage(state: HomeState, artists: Map<number, StageArtist>) {
@@ -222,7 +255,7 @@ export function renderV2Week(state: HomeState, artists: Map<number, StageArtist>
   return state.week.map(event => {
     const raw = artists.get(event.calendar_artist)?.artist_name ?? 'Programação do Café';
     const time = hour(event.calendar_time);
-    return `<li class="ev-item"><a class="ev${isBook(raw) ? ' livros' : ''}${event.calendar_date === state.today ? ' hoje-ev' : ''}" href="${link(event)}">
+    return `<li class="ev-item" data-week-category="${isBook(raw) ? 'books' : isPresentationType(musicCopy(event, artists.get(event.calendar_artist)).category) ? 'music' : 'other'}"><a class="ev${isBook(raw) ? ' livros' : ''}${event.calendar_date === state.today ? ' hoje-ev' : ''}" href="${link(event)}">
       <span class="dia"><b>${Number(event.calendar_date.slice(6))}</b><span>${shortWeekdays[weekday(event.calendar_date)]}</span></span>
       <span class="hora">${time}</span><span class="ev-t">${esc(displayName(raw))}</span>
       <span class="info k">${esc(category(event, raw))}</span>

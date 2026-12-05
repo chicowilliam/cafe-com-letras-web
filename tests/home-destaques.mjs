@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {presentationCopy} from '../src/lib/event-presentation.ts';
-import {bhNow,homeSignature,pickHome,renderV2Stage} from '../src/lib/home-stage.ts';
+import {bhNow,homeSignature,pickHome,renderHomeMusic,renderV2Stage} from '../src/lib/home-stage.ts';
 
 const strip=s=>s.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 const home=await readFile(new URL('../src/design/claude/index.html',import.meta.url),'utf8');
@@ -69,3 +69,17 @@ assert.doesNotMatch(gap,/Para ver devagar|Programação do Café/);
 const nextExhibition=highlight(stateAt('2027-01-21T16:00:00Z',[]));
 assert.match(nextExhibition,/Para eu Não Me Doer[\s\S]+Petchó Silveira e Luiza Azam/);
 assert.match(nextExhibition,/<cite>Abraço<\/cite>, de Luiza Azam/);
+
+// Destaque independente: duas atrações no dia, retiradas quando termina a janela da casa.
+const weekend=source.events.filter(event=>event.calendar_unity===1&&['20261205','20261206'].includes(event.calendar_date));
+const saturday=stateAt('2026-12-05T15:00:00Z',weekend);
+assert.equal(saturday.musicHighlights.length,2);
+assert.match(renderHomeMusic(saturday,stageArtists),/Marilton Borges[\s\S]+Pied/);
+const endOfShow=stateAt('2026-12-05T19:00:00Z',weekend);
+assert.equal(endOfShow.musicHighlights.length,1);
+assert.match(renderHomeMusic(endOfShow,stageArtists),/Pied/);
+const afterLast=stateAt('2026-12-06T01:30:00Z',weekend);
+assert.equal(afterLast.musicHighlights[0]?.calendar_date,'20261206');
+const nextShow=renderHomeMusic(afterLast,stageArtists);
+assert.match(nextShow,/06\/12\/2026/);
+assert.doesNotMatch(nextShow,/Hoje|Marilton|Pied/);

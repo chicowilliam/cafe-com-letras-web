@@ -1,7 +1,9 @@
+import {renderHomeGallery,renderGallerySection} from '../lib/home-culture';
+import {initHomeFeatures} from './home-features';
 import { watchAgendaDay } from '../lib/agenda-date';
 // Atualiza "No palco" e "Esta semana" da home pela data de Belo Horizonte,
 // para a virada da meia-noite não depender de um novo deploy.
-import {addDays,bhNow,homeSignature,pickHome,renderMobileStage,renderMobileWeek,renderV2Date,renderV2Stage,renderV2Week,renderStage,renderWeek,type HomeState,type StageArtist,type StageEvent} from '../lib/home-stage';
+import {addDays,bhNow,homeSignature,pickHome,renderHomeMusic,renderMobileStage,renderMobileWeek,renderV2Date,renderV2Stage,renderV2Week,renderStage,renderWeek,type HomeState,type StageArtist,type StageEvent} from '../lib/home-stage';
 import monthIndex from '../data/calendar-months.json';
 
 interface Chunk {events:StageEvent[];artists:StageArtist[]}
@@ -16,26 +18,49 @@ function month(key:string){
  }
  return request;
 }
-const renderers:Record<string,(state:HomeState,artists:Map<number,StageArtist>)=>string>={stage:renderStage,week:renderWeek,mstage:renderMobileStage,mweek:renderMobileWeek,v2date:renderV2Date,v2stage:renderV2Stage,v2week:renderV2Week};
+const renderers:Record<string,(state:HomeState,artists:Map<number,StageArtist>)=>string>={stage:renderStage,week:renderWeek,mstage:renderMobileStage,mweek:renderMobileWeek,v2date:renderV2Date,v2stage:renderV2Stage,v2week:renderV2Week,frontmusic:renderHomeMusic,frontgallery:state=>renderHomeGallery(state.today),gallerysection:state=>renderGallerySection(state.today)};
 
 async function refresh(){
  const now=bhNow();
  const current=now.day.slice(0,6);
- const keys=[...new Set([current,addDays(now.day,6).slice(0,6),addDays(now.day,40).slice(0,6)])];
+ const editorial=!!document.querySelector('[data-home-features]');
+ const keys=[...new Set([current,addDays(now.day,6).slice(0,6),...(editorial?[]:[addDays(now.day,40).slice(0,6)])])];
  const chunks=await Promise.all(keys.map(month));
  if(bhNow().day!==now.day || (!chunks[0]&&monthIndex.savassi.includes(current)))return;
  const events=chunks.flatMap(c=>c?.events??[]);
  const artists=new Map(chunks.flatMap(c=>c?.artists??[]).map(a=>[a.artist_id,a]));
- const state=pickHome(events,now,artists);
+ let state=pickHome(events,now,artists);
+ if(editorial&&!state.musicHighlights.length){
+  // O próximo show pode estar além dos meses usados pela agenda resumida.
+  for(const key of monthIndex.savassi.filter(key=>key>current&&!keys.includes(key))){
+   const chunk=await month(key);
+   if(!chunk)break;
+   events.push(...chunk.events);
+   for(const artist of chunk.artists)artists.set(artist.artist_id,artist);
+   state=pickHome(events,now,artists);
+   if(state.musicHighlights.length)break;
+  }
+ }
+ if(bhNow().day!==now.day||bhNow().minutes!==now.minutes)return;
  const sig=homeSignature(state);
  for(const element of document.querySelectorAll<HTMLElement>('[data-home]')){
   const render=renderers[element.dataset.home??''];
-  if(!render||element.dataset.homeSig===sig)continue;
-  element.innerHTML=render(state,artists);
-  element.dataset.homeSig=sig;
+  const key=element.dataset.home;
+  const stamp=key==='frontgallery'||key==='gallerysection'?state.today:sig;
+  if(!render||element.dataset.homeSig===stamp)continue;
+  const next=render(state,artists);
+  const active=document.activeElement;
+  const href=active instanceof HTMLAnchorElement&&element.contains(active)?active.getAttribute('href'):null;
+  if(element.innerHTML!==next)element.innerHTML=next;
+  if(href){
+   const target=[...element.querySelectorAll('a')].find(a=>a.getAttribute('href')===href)??element.querySelector('a');
+   target?.focus({preventScroll:true});
+  }
+  element.dataset.homeSig=stamp;
  }
 }
 
 export function initHome(){
+ initHomeFeatures();
  watchAgendaDay(() => void refresh());
 }

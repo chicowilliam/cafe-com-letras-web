@@ -2,12 +2,16 @@
 import {reservationUrl} from '../config/visit';
 import {legalReview} from '../config/institutional';
 import {pages,production,publicData} from '../lib/data';
-import {bhNow,pickHome,renderStage,renderWeek,renderMobileStage,renderMobileWeek,homeSignature,renderV2Date,renderV2Stage,renderV2Week} from '../lib/home-stage';
-import {agoraBH} from '../lib/almoco';
+import {bhNow,pickHome,renderStage,renderWeek,renderMobileStage,renderMobileWeek,homeSignature,renderHomeMusic,renderV2Date,renderV2Stage,renderV2Week} from '../lib/home-stage';
+import {pickAlmoco,type AlmocoData} from '../lib/almoco';
+import lunchData from '../data/almoco-executivo.json';
+import {renderHomeBook,renderHomeGallery} from '../lib/home-culture';
+import {homeDiningSignature,renderHomeDining} from '../lib/home-dining';
 import almocoClient from '../client/almoco?worker&url';
 import {renderSugestaoHome,renderSugestaoSecao,renderV2Sugestao,sugestaoSignature,sugestaoVigente,type Sugestao} from '../lib/sugestao';
 import sugestaoData from '../data/sugestao-do-chef.json';
 import {seoFor} from '../lib/seo';
+import CulturalPartners from '../components/CulturalPartners.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Visit from '../components/Visit.astro';
 import HomeExhibitions from '../components/HomeExhibitions.astro';
@@ -24,6 +28,7 @@ import WhatsAppContact from '../components/WhatsAppContact.astro';
 import '../styles/site.css';
 import homeRaw from '../design/v2/index.html?raw';
 import v2Styles from '../design/v2/styles.css?url';
+import homeStyles from '../design/v2/home-editorial.css?url';
 import gastronomia from '../design/v2/gastronomia.html?raw';
 import {renderAgenda} from '../lib/agenda-page';
 import programacao from '../design/v2/programacao.html?raw';
@@ -39,17 +44,19 @@ const titles:Record<string,WhatsAppContext>={index:'Home',gastronomia:'Gastronom
 const descriptions:Record<string,string>={index:'Café com Letras Savassi, em Belo Horizonte. Restaurante, café, jazz club e livraria. Cardápio, programação e informações da casa.',gastronomia:'Gastronomia do Café com Letras Savassi: cardápio, almoço executivo, sugestões do chef, bar e vinhos.',programacao:'Programação cultural do Café com Letras Savassi: música, jazz, DJs, livros e exposições em Belo Horizonte.',evento:'Nova Onda: Matheus Avelar Quarteto no Café com Letras Savassi. Informações do modelo de evento da proposta visual.',livraria:'Livraria do Café com Letras Savassi: lançamentos, encontros e clubes de leitura.',casa:'Conheça o Café com Letras Savassi: história, endereço, horários de visita e eventos privados.',celular:'Café com Letras Savassi: gastronomia, programação cultural e informações da casa no celular.'};
 // Home: destaque do dia e semana calculados no build; o navegador recalcula na virada do dia (src/client/home.ts).
 const homeArtists=new Map(publicData.artists.map(a=>[a.artist_id,a]));
-const homeState=pickHome(publicData.events,process.env.CONTENT_DATE?{day:process.env.CONTENT_DATE,minutes:0}:bhNow(),homeArtists);
-const homeSlots:Record<string,()=>string>={stage:()=>renderStage(homeState,homeArtists),week:()=>renderWeek(homeState,homeArtists),mstage:()=>renderMobileStage(homeState,homeArtists),mweek:()=>renderMobileWeek(homeState,homeArtists),v2date:()=>renderV2Date(homeState),v2stage:()=>renderV2Stage(homeState,homeArtists),v2week:()=>renderV2Week(homeState,homeArtists)};
+const now=process.env.CONTENT_DATE?{day:process.env.CONTENT_DATE,minutes:0}:bhNow();
+const homeState=pickHome(publicData.events,now,homeArtists);
+const sugestao=sugestaoVigente(sugestaoData as Sugestao,now.day);
+const lunch=pickAlmoco(lunchData as AlmocoData,now);
+const homeSlots:Record<string,()=>string>={stage:()=>renderStage(homeState,homeArtists),week:()=>renderWeek(homeState,homeArtists),mstage:()=>renderMobileStage(homeState,homeArtists),mweek:()=>renderMobileWeek(homeState,homeArtists),v2date:()=>renderV2Date(homeState),v2stage:()=>renderV2Stage(homeState,homeArtists),v2week:()=>renderV2Week(homeState,homeArtists), dining:()=>renderHomeDining(lunch,sugestao),frontmusic:()=>renderHomeMusic(homeState,homeArtists),frontbook:renderHomeBook,frontgallery:()=>renderHomeGallery(homeState.today)};
 const homeSig=homeSignature(homeState);
 const dynamicHome=(html:string)=>html.replace(/<!--home:(\w+)-->[\s\S]*?<!--\/home:\1-->/g,(match,key:string)=>homeSlots[key]?.()??match).replace(/data-home="(\w+)"/g,`data-home="$1" data-home-sig="${homeSig}"`);
 // Sugestão do chef: só aparece no período de validade; o navegador a retira quando vence (src/client/almoco.ts).
-const sugestao=sugestaoVigente(sugestaoData as Sugestao,process.env.CONTENT_DATE??agoraBH().day);
 const sugestaoSlots:Record<string,()=>string>={secao:()=>renderSugestaoSecao(sugestao),home:()=>renderSugestaoHome(sugestao),mobile:()=>renderSugestaoHome(sugestao,true)};
 const sugestaoSig=sugestaoSignature(sugestao);
 const dynamicSugestao=(html:string)=>html.replace(/<!--sugestao:(\w+)-->[\s\S]*?<!--\/sugestao:\1-->/g,(match,key:string)=>sugestaoSlots[key]?.()??match).replace(/data-sugestao="(\w+)"/g,`data-sugestao="$1" data-sugestao-sig="${sugestaoSig}"`);
 const mesa=(html:string)=>dynamicSugestao(html).replace('<!--almoco:v2home--><!--/almoco:v2home-->',renderV2Sugestao(sugestao));
-const home=mesa(dynamicHome(homeRaw));
+const home=mesa(dynamicHome(homeRaw)).replace('data-almoco="front"',`data-almoco="front" data-almoco-sig="${homeDiningSignature(lunch,sugestao)}"`);
 const v2Home=name==='index'&&!custom&&!documentTitle;
 const v2Casa=name==='casa'&&!custom&&!documentTitle;
 const v2Books=name==='livraria'&&!custom&&!documentTitle;
@@ -74,7 +81,7 @@ const [homeBeforeExhibitions,homeAfterExhibitions]=adapt(home).split('<!--offici
 if (homeAfterExhibitions===undefined) throw new Error('Home V2: ponto de montagem de Exposições ausente.');
 const [homeBeforeBooks,homeAfterBooks]=homeAfterExhibitions.split('<!--home-books-->');
 if (homeAfterBooks===undefined) throw new Error('Home V2: ponto de montagem da Livraria ausente.');
-const [homeBeforeVisit,homeAfterVisit]=homeAfterBooks.split('<!--official-visit-->');
+const [homeBeforePartners,homeBeforeVisit,homeAfterVisit]=homeAfterBooks.split(/<!--(?:cultural-partners|official-visit)-->/);
 const [casaBeforeVisit,casaAfterVisit]=adapt(casa).split('<!--official-visit-->');
 if (casaAfterVisit===undefined) throw new Error('Casa V2: ponto de montagem de Visite ausente.');
 const [casaBeforeFAQ,casaAfterFAQ]=casaAfterVisit.split('<!--official-faq-->');
@@ -83,7 +90,7 @@ const [booksBeforeUpcoming,booksBeforeClubs,booksAfterClubs,booksAfterRecent]=ad
 <!doctype html>
 <html lang="pt-BR">
  <head>
-  {!custom&&!documentTitle&&['index','gastronomia','celular'].includes(name)&&<script is:inline src={almocoClient} defer {...{blocking:"render"}}></script>}
+  {!custom&&!documentTitle&&['index','gastronomia','celular'].includes(name)&&<script is:inline src={almocoClient} defer {...(v2Home?{}:{blocking:"render"})}></script>}
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{title}</title>
@@ -98,6 +105,7 @@ const [booksBeforeUpcoming,booksBeforeClubs,booksAfterClubs,booksAfterRecent]=ad
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap" />
   {v2Design&&<link rel="stylesheet" href={v2Styles} />}
+  {v2Home&&<link rel="stylesheet" href={homeStyles} />}
   <script type="application/ld+json" set:html={schema} />
  </head>
  <body class="w-full min-w-0" data-design="claude" data-v2={v2Design?true:undefined} data-page={custom?.key??name}>
@@ -115,12 +123,12 @@ const [booksBeforeUpcoming,booksBeforeClubs,booksAfterClubs,booksAfterRecent]=ad
   }
   {documentTitle?<main id="conteudo"><slot/></main>
    :custom?<Fragment set:html={adapt(custom.html)} />
-   :v2Home?<><Fragment set:html={homeBeforeExhibitions}/><HomeExhibitions/><Fragment set:html={homeBeforeBooks}/><HomeBooks/><Fragment set:html={homeBeforeVisit}/><Visit v2/><Fragment set:html={homeAfterVisit}/></>
+   :v2Home?<><Fragment set:html={homeBeforeExhibitions}/><HomeExhibitions/><Fragment set:html={homeBeforeBooks}/><HomeBooks/><Fragment set:html={homeBeforePartners}/><CulturalPartners home/><Fragment set:html={homeBeforeVisit}/><Visit v2/><Fragment set:html={homeAfterVisit}/></>
    :v2Casa?<><Fragment set:html={casaBeforeVisit}/><Visit v2/><Fragment set:html={casaBeforeFAQ}/><FAQ v2/><Fragment set:html={casaAfterFAQ}/></>
    :v2Books?<><Fragment set:html={booksBeforeUpcoming}/><BookRecommendation book={bookRecommendation}/><BookLaunches group="upcoming"/><Fragment set:html={booksBeforeClubs}/><BookClubs/><Fragment set:html={booksAfterClubs}/><BookLaunches group="recent"/><Fragment set:html={booksAfterRecent}/></>
    :<Fragment set:html={adapt(content[name] ?? home)} />}
-  {!documentTitle&&!v2Casa&&<>{!v2Home&&<Visit/>}<FAQ/></>}
-  <SiteFooter hasVisit={!documentTitle} v2={v2Design}/>
+  {!documentTitle&&!v2Casa&&<>{!v2Home&&<Visit/>}<FAQ v2={v2Home}/></>}
+  <SiteFooter hasVisit={!documentTitle} v2={v2Design} home={v2Home}/>
   <WhatsAppContact context={custom||documentTitle?undefined:titles[name]} />
   <script>import '../client/interactions';</script>
  </body>
