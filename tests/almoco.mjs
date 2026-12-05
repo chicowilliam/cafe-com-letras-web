@@ -39,11 +39,12 @@ assert.equal(almocoStatus(next),'Almoço de amanhã, das 12h às 15h');
 assert.equal(almocoHorario(next),'Almoço de amanhã, 12h às 15h');
 assert.match(renderAlmocoSemana(next),/aria-selected="true"[^>]*data-almoco-tab="2026-11-24"/);
 assert.match(renderAlmocoMobile(next),/Almoço de amanhã/);
-const fri=at('20261204',22);
-assert.equal(fri.dia?.data,'2026-12-07'); assert.equal(almocoStatus(fri),'Almoço de segunda (07/12), das 12h às 15h');
-assert.equal(at('20261205',10).dia?.data,'2026-12-07');
+// Fim de semana (sexta a partir das 15h, sábado e domingo): Sugestão do Chef, sem próximo almoço.
+for(const [day,h] of [['20261204',15],['20261204',22],['20261205',10],['20261206',20]]) assert.equal(at(day,h).dia,undefined,day);
+assert.equal(at('20261207',0).dia?.data,'2026-12-07');
 assert.equal(at('20261207',15).dia?.data,'2026-12-09','feriado cadastrado deve ser pulado');
 assert.equal(at('20261207',15).week.length,3);
+assert.equal(almocoStatus(at('20261207',15)),'Almoço de quarta (09/12), das 12h às 15h');
 // Sem cardápio cadastrado para o próximo dia: volta à sugestão do chef.
 for(const [day,h,m] of [['20261127',15,0],['20261128',12,0],['20261129',12,0],['20261130',12,0],['20261209',15,0]]){
  const state=at(day,h,m);
@@ -63,8 +64,7 @@ for(const day of ['20260217','20260604','20261208','20261231','20270104']){
 assert.equal(pickAlmoco({dias:[{data:'2026-11-23',executivo:{prato:' ',preco:0}}]},{day:'20261123',minutes:720}).dia,undefined);
 
 const local=(instant)=>pickAlmoco(fixture,agoraBH(new Date(instant)));
-assert.equal(local('2026-11-23T11:59:59+09:00').dia?.data,'2026-11-23');
-assert.equal(local('2026-11-23T11:59:59+09:00').proximo,true);
+assert.equal(local('2026-11-23T11:59:59+09:00').dia,undefined); // domingo à noite em BH
 assert.equal(local('2026-11-23T12:00:00+09:00').dia?.data,'2026-11-23');
 assert.equal(local('2026-11-28T02:59:00+09:00').dia?.data,'2026-11-27');
 assert.equal(local('2026-11-28T03:00:00+09:00').dia,undefined);

@@ -90,9 +90,10 @@ export function pickAlmoco(data: AlmocoData, now = agoraBH()): AlmocoState {
   if (serviceDay(today) && minutes < FIM) {
     alvo = today;
     dia = lunchOn(data, today);
-  } else {
-    // Depois das 15h (ou em fim de semana/feriado): o próximo dia de almoço, pulando
-    // fins de semana, feriados nacionais e dias cadastrados como feriado.
+  } else if (![5, 6, 0].includes(weekday(today))) {
+    // Fim de semana (sexta depois das 15h, sábado e domingo): o destaque é a Sugestão do Chef.
+    // De segunda a quinta depois das 15h (ou em feriado): o próximo dia de almoço,
+    // pulando feriados nacionais e dias cadastrados como feriado.
     for (let n = 1; n <= 10 && !alvo; n++) {
       const date = plus(today, n);
       if (!serviceDay(date)) continue;
