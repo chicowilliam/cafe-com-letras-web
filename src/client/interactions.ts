@@ -289,3 +289,34 @@ if(menuItems&&menuFilters){
 }
 if(document.querySelector('[data-home]'))void import('./home').then(module=>module.initHome());
 if(document.querySelector('[data-agenda]'))import('./agenda').then(module=>module.initAgenda());
+
+document.querySelectorAll<HTMLFormElement>('[data-newsletter-form]').forEach(form => {
+  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const status = form.querySelector<HTMLElement>('[role="status"]')!;
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    const data = new FormData(form);
+    button.disabled = true;
+    status.textContent = 'Enviando…';
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        redirect: 'error',
+        body: JSON.stringify({
+          email: data.get('email'),
+          consent: data.has('consent'),
+          website: data.get('website'),
+        }),
+      });
+      const result = await response.json();
+      status.textContent = result.message;
+      if (response.ok && result.ok) form.reset();
+    } catch {
+      status.textContent = 'Não foi possível concluir a inscrição agora. Tente novamente mais tarde.';
+    } finally {
+      button.disabled = false;
+    }
+  });
+});

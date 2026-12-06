@@ -82,6 +82,14 @@
 </div></section>
 <section aria-labelledby="t-news" class="secao news"><div class="wrap g-2">
 <div><h2 class="h2" id="t-news">A semana do Café no seu e-mail</h2><p class="apoio" style="margin-top:12px">Programação, lançamentos e o que sai da cozinha.</p></div>
-<form aria-describedby="newsletter-status" class="newsletter-form" data-demo-form=""><label for="news" style="position:absolute;left:-9999px">Seu e-mail</label><input aria-describedby="newsletter-status" aria-description="Campo demonstrativo; envio indisponível." data-demo-input="" disabled="" id="news" placeholder="seu@email.com" readonly="" style="flex:1;min-width:220px;min-height:48px;border:1.5px solid var(--color-ink);border-radius:999px;padding:0 20px;font-size:16px;background:#fff" type="email"/><button class="btn" disabled="" type="button">Envio indisponível</button><p class="institutional-form-note form-status" id="newsletter-status" role="status">Newsletter indisponível: nenhum cadastro é realizado. Cadastro, confirmação e descadastramento dependem da integração do serviço de envio. <a href="/politica-de-privacidade/">Privacidade (rascunho)</a>.</p></form>
+<form class="newsletter-form" data-newsletter-form action="/api/newsletter" method="post" aria-describedby="newsletter-status">
+ <label for="news" class="newsletter-email-label">Seu e-mail</label>
+ <input id="news" name="email" type="email" placeholder="seu@email.com" autocomplete="email" maxlength="254" required style="flex:1;min-width:0;min-height:48px;border:1.5px solid var(--color-ink);border-radius:999px;padding:0 20px;font-size:16px;background:#fff">
+ <button class="btn" type="submit">Inscrever-se</button>
+ <label class="newsletter-consent institutional-form-note"><input type="checkbox" name="consent" required><span>Autorizo o Café com Letras a usar meu e-mail para enviar sua newsletter pelo E-goi. Posso cancelar a inscrição pelo link nos e-mails.</span></label>
+ <div hidden><input name="website" autocomplete="off" tabindex="-1" aria-label="Deixe este campo em branco"></div>
+ <p class="institutional-form-note form-status" id="newsletter-status" role="status"></p>
+</form>
+<noscript><p>Ative o JavaScript para se inscrever na newsletter.</p></noscript>
 </div></section>
 </main>

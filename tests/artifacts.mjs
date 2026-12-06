@@ -25,6 +25,12 @@ for(const file of pages){
   const url=new URL(value,origin+route);if(url.origin!==origin)continue;
   if(url.pathname.endsWith('.asp')||url.searchParams.has('unity')||url.searchParams.has('section'))continue;
   if(url.pathname==='/medidas-prevencao/'||url.pathname==='/linktree')continue;
+  if(url.pathname==='/api/newsletter'&&attribute[0].startsWith('action=')&&tag[0].startsWith('<form ')){
+   const endpoint=await onRequest({request:new Request(url),next:async()=>new Response(null,{status:404})});
+   assert.equal(endpoint.status,405);
+   assert.equal(endpoint.headers.get('allow'),'POST');
+   continue;
+  }
   if(!await exists(url))report.missingResources.push({route,resource:url.pathname});
  }
  const raw=/<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)?.[1];assert.ok(raw,'JSON-LD');const schema=JSON.parse(raw);
