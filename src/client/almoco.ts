@@ -1,8 +1,7 @@
-import {homeDiningSignature,renderHomeDining} from '../lib/home-dining';
 import data from '../data/almoco-executivo.json';
 import sugestaoData from '../data/sugestao-do-chef.json';
 import {renderSugestaoHome,renderSugestaoSecao,renderV2Sugestao,sugestaoSignature,sugestaoVigente,type Sugestao} from '../lib/sugestao';
-import {agoraBH,almocoHorario,almocoSignature,pickAlmoco,renderAlmocoMobile,renderAlmocoSemana,renderV2Almoco,type AlmocoData} from '../lib/almoco';
+import {agoraBH,showHomeLunch,almocoHorario,almocoSignature,pickAlmoco,renderAlmocoMobile,renderAlmocoSemana,renderV2Almoco,type AlmocoData} from '../lib/almoco';
 
 let timer: number;
 let available: boolean | undefined;
@@ -11,7 +10,7 @@ function refresh(){
  const date=new Date();
  const now=agoraBH(date);
  const state=pickAlmoco(data as AlmocoData,now);
- const show=!!state.dia;
+ const show=highlight?showHomeLunch(state):!!state.dia;
  const sugestao=sugestaoVigente(sugestaoData as Sugestao,now.day);
  const focus=document.activeElement;
  const moveFocus=available!==show&&focus?.closest(show?'[data-chef-link], [data-almoco="v2home"] a':'[data-executivo], [data-almoco="v2home"] a, [data-almoco-option]');
@@ -21,18 +20,6 @@ function refresh(){
  const sig=almocoSignature(state);
  for(const element of document.querySelectorAll<HTMLElement>('[data-almoco],[data-sugestao]')){
   const slot=element.dataset.almoco;
-  if(slot==='front'){
-   const key=homeDiningSignature(state,sugestao);
-   if(element.dataset.almocoSig===key)continue;
-   const open=!!element.querySelector('details[open]');
-   const focused=element.contains(document.activeElement);
-   element.innerHTML=renderHomeDining(state,sugestao);
-   const details=element.querySelector('details');
-   if(details&&open)details.open=true;
-   if(focused)details?.querySelector('summary')?.focus({preventScroll:true});
-   element.dataset.almocoSig=key;
-   continue;
-  }
   if(slot){
    const key=slot==='v2home'?(show?sig:`chef:${ssig}`):sig;
    if(element.dataset.almocoSig===key)continue;

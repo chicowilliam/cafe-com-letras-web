@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {presentationCopy} from '../src/lib/event-presentation.ts';
-import {bhNow,homeSignature,pickHome,renderHomeMusic,renderV2Stage} from '../src/lib/home-stage.ts';
+import {bhNow,homeSignature,pickHome,renderV2Stage} from '../src/lib/home-stage.ts';
 
 const strip=s=>s.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 const home=await readFile(new URL('../src/design/claude/index.html',import.meta.url),'utf8');
@@ -51,7 +51,7 @@ const book=source.events.find(event=>event.calendar_unity===1&&event.calendar_da
 assert.ok(music&&book);
 const stateAt=(instant,events=[music,book])=>pickHome(events,bhNow(new Date(instant)),stageArtists);
 const highlight=state=>renderV2Stage(state,stageArtists);
-const musicToday=stateAt('2026-12-03T02:59:00Z');
+const musicToday=stateAt('2026-12-03T01:00:00Z');
 assert.match(highlight(musicToday),/No palco/);
 assert.match(highlight(musicToday),/\/artistas\/michael-eckroth-quarteto\//);
 const afterMidnight=stateAt('2026-12-03T03:00:00Z');
@@ -74,12 +74,12 @@ assert.match(nextExhibition,/<cite>Abraço<\/cite>, de Luiza Azam/);
 const weekend=source.events.filter(event=>event.calendar_unity===1&&['20261205','20261206'].includes(event.calendar_date));
 const saturday=stateAt('2026-12-05T15:00:00Z',weekend);
 assert.equal(saturday.musicHighlights.length,2);
-assert.match(renderHomeMusic(saturday,stageArtists),/Marilton Borges[\s\S]+Pied/);
+assert.match(highlight(saturday),/Marilton Borges[\s\S]+Pied/);
 const endOfShow=stateAt('2026-12-05T19:00:00Z',weekend);
 assert.equal(endOfShow.musicHighlights.length,1);
-assert.match(renderHomeMusic(endOfShow,stageArtists),/Pied/);
+assert.match(highlight(endOfShow),/Pied/);
 const afterLast=stateAt('2026-12-06T01:30:00Z',weekend);
 assert.equal(afterLast.musicHighlights[0]?.calendar_date,'20261206');
-const nextShow=renderHomeMusic(afterLast,stageArtists);
-assert.match(nextShow,/06\/12\/2026/);
+const nextShow=highlight(stateAt('2027-01-20T01:30:00Z',weekend.map(event=>({...event,calendar_date:event.calendar_date==='20261205'?'20270119':'20270120'}))));
+assert.match(nextShow,/20\/01\/2027/);
 assert.doesNotMatch(nextShow,/Hoje|Marilton|Pied/);

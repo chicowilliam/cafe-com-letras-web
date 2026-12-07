@@ -511,3 +511,5 @@ body[data-v2] .programa .agenda-calendar-grid > * { display: grid; place-items: 
 body[data-v2] .programa .agenda-calendar-grid > span { color: var(--texto-2); font-size: .875rem; }
 body[data-v2] .programa .agenda-calendar-grid > button { border: 1px solid var(--palco); border-radius: 12px; font-weight: 700; cursor: pointer; }
 body[data-v2] .programa .agenda-calendar-grid > [aria-pressed="true"] { background: var(--palco); color: white; }
+
+body[data-v2] .exposicoes-home:empty{display:none}

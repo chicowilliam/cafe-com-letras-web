@@ -113,6 +113,8 @@ export function pickAlmoco(data: AlmocoData, now = agoraBH()): AlmocoState {
   return { today, minutes, alvo, proximo: alvo !== today, dia, week };
 }
 
+export const showHomeLunch = (state: AlmocoState) => state.minutes < 14 * 60 + 30 && !!state.dia && !state.proximo;
+
 export function almocoSignature(state: AlmocoState) {
   if (!state.dia) return '-';
   return state.proximo ? `${state.today}:proximo:${state.alvo}` : `${state.today}:${state.minutes < INICIO ? 'antes' : 'servindo'}`;
