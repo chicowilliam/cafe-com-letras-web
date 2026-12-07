@@ -447,5 +447,19 @@
       "alt": "As integrantes do Chorosas sorrindo numa rua de casario colonial, à noite",
       "position": "50% 45%"
     }
+  },
+  {
+    "artistId": 1231,
+    "slug": "daydreaming",
+    "kind": "Jazz",
+    "genres": "jazz e pop",
+    "photo": {
+      "src": "/img/destaques/daydreaming-800.webp",
+      "small": "/img/destaques/daydreaming-440.webp",
+      "width": 800,
+      "height": 1000,
+      "alt": "Os três músicos do Daydreaming sentados num banco diante de uma parede de plantas, com uma mesinha de café à frente",
+      "position": "50% 50%"
+    }
   }
 ]
