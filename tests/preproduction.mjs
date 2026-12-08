@@ -1,3 +1,4 @@
+import {setEmbed} from '../src/lib/cafe-sets.ts';
 import assert from 'node:assert/strict';
 import {readFile,readdir} from 'node:fs/promises';
 import {onRequest} from '../functions/_middleware.ts';
@@ -34,3 +35,16 @@ await walk('dist');
 const missing=JSON.parse(await readFile('src/data/unavailable-artist-images.json','utf8'));
 for(const id of missing)assert.equal((await readdir('public/img/artists')).some(f=>f===`${id}.jpg`),false);
 console.log(JSON.stringify({passed:true,policyAndRouteCases:cases,spamInPublicData:false,missingImagesExplicit:missing.length}));
+
+
+const widgetUrls = [
+ ['Spotify', 'https://open.spotify.com/playlist/example123', 'open.spotify.com'],
+ ['Mixcloud', 'https://www.mixcloud.com/teste/set/', 'www.mixcloud.com'],
+ ['SoundCloud', 'https://soundcloud.com/teste/set', 'w.soundcloud.com'],
+ ['YouTube', 'https://youtu.be/abcdefghijk', 'www.youtube-nocookie.com'],
+];
+for (const [platform, url, host] of widgetUrls) {
+  assert.equal(new URL(setEmbed(platform, url)).hostname, host);
+}
+assert.equal(setEmbed('SoundCloud', 'https://on.soundcloud.com/example'), undefined);
+assert.equal(setEmbed('Spotify', 'https://open.spotify.com.example.org/track/example123'), undefined);
