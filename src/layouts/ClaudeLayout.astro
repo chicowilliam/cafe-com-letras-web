@@ -22,6 +22,8 @@ import '../styles/institutional.css';
 import {whatsapp,type WhatsAppContext} from '../config/whatsapp';
 import SiteHeader from '../components/SiteHeader.astro';
 import CafeOpening from '../components/CafeOpening.astro';
+import CafeSets from '../components/CafeSets.astro';
+import { cafeSets } from '../lib/cafe-sets';
 import WhatsAppContact from '../components/WhatsAppContact.astro';
 import '../styles/site.css';
 import homeRaw from '../design/v2/index.html?raw';
@@ -61,7 +63,7 @@ const home=dynamicSugestao(dynamicHome(homeRaw))
 const v2Home=name==='index'&&!custom&&!documentTitle;
 const v2Casa=name==='casa'&&!custom&&!documentTitle;
 const v2Books=name==='livraria'&&!custom&&!documentTitle;
-const v2Design=!documentTitle&&(custom?.key.startsWith('artista')||(!custom&&['index','casa','gastronomia','livraria','programacao'].includes(name)));
+const v2Design=!documentTitle&&((custom?.key.startsWith('artista')||custom?.key==='sets')||(!custom&&['index','casa','gastronomia','livraria','programacao'].includes(name)));
 const celular=mesa(dynamicHome(celularRaw));
 const gastronomiaPage=mesa(gastronomia);
 const content:Record<string,string>={index:home,gastronomia:gastronomiaPage,programacao:name==='programacao'?renderAgenda(programacao,publicData.events,homeArtists,homeState.today):programacao,evento,livraria,casa,celular};
@@ -82,6 +84,8 @@ const [homeBeforeExhibitions,homeAfterExhibitions]=adapt(home).split('<!--offici
 const [homeMain, homeAfterOpening] = homeBeforeExhibitions?.split('<!--cafe-opening-->') ?? [];
 if (homeAfterOpening === undefined) throw new Error('Home V2: ponto de montagem da abertura ausente.');
 if (homeAfterExhibitions===undefined) throw new Error('Home V2: ponto de montagem de Exposições ausente.');
+const [homeBeforeSets, homeAfterSets] = homeAfterOpening.split('<!--cafe-sets-->');
+if (homeAfterSets === undefined) throw new Error('Home V2: ponto de montagem de Sets do Café ausente.');
 const [homeBeforeBooks,homeAfterBooks]=homeAfterExhibitions.split('<!--home-books-->');
 if (homeAfterBooks===undefined) throw new Error('Home V2: ponto de montagem da Livraria ausente.');
 const [homeBeforeVisit,homeAfterVisit]=homeAfterBooks.split('<!--official-visit-->');
@@ -124,8 +128,8 @@ const [booksBeforeUpcoming,booksBeforeClubs,booksAfterClubs,booksAfterRecent]=ad
    </nav>
   }
   {documentTitle?<main id="conteudo"><slot/></main>
-   :custom?<Fragment set:html={adapt(custom.html)} />
-   :v2Home?<><Fragment set:html={homeMain}/><CafeOpening state={homeState} artists={homeArtists}/><Fragment set:html={homeAfterOpening}/><HomeExhibitions/><Fragment set:html={homeBeforeBooks}/><HomeBooks/><Fragment set:html={homeBeforeVisit}/><Visit v2/><Fragment set:html={homeAfterVisit}/></>
+   :custom?<>{custom.html ? <Fragment set:html={adapt(custom.html)} /> : <slot/>}</>
+   :v2Home?<><Fragment set:html={homeMain}/><CafeOpening state={homeState} artists={homeArtists}/><Fragment set:html={homeBeforeSets}/>{cafeSets.length > 0 && <CafeSets/>}<Fragment set:html={homeAfterSets}/><HomeExhibitions/><Fragment set:html={homeBeforeBooks}/><HomeBooks/><Fragment set:html={homeBeforeVisit}/><Visit v2/><Fragment set:html={homeAfterVisit}/></>
    :v2Casa?<><Fragment set:html={casaBeforeVisit}/><Visit v2/><Fragment set:html={casaBeforeFAQ}/><FAQ v2/><Fragment set:html={casaAfterFAQ}/></>
    :v2Books?<><Fragment set:html={booksBeforeUpcoming}/><BookRecommendation book={bookRecommendation}/><BookLaunches group="upcoming"/><Fragment set:html={booksBeforeClubs}/><BookClubs/><Fragment set:html={booksAfterClubs}/><BookLaunches group="recent"/><Fragment set:html={booksAfterRecent}/></>
    :<Fragment set:html={adapt(content[name] ?? home)} />}

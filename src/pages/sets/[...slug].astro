@@ -1,0 +1,16 @@
+---
+import ClaudeLayout from '../../layouts/ClaudeLayout.astro';
+import CafeSets from '../../components/CafeSets.astro';
+import { cafeSets, type CafeSet } from '../../lib/cafe-sets';
+export function getStaticPaths() {
+  return cafeSets.length ? [
+    { params: { slug: undefined }, props: {} },
+    ...cafeSets.map(set => ({ params: { slug: set.slug }, props: { set } })),
+  ] : [];
+}
+const { set } = Astro.props as { set?: CafeSet };
+const path = set ? `/sets/${set.slug}/` : '/sets/';
+---
+<ClaudeLayout custom={{key:'sets', path, title:set ? `${set.title} · ${set.dj}` : 'Sets do Café', description:set?.description ?? 'Sets gravados pelos DJs do Café com Letras.', html:''}}>
+  <main id="main-content" tabindex="-1"><CafeSets mode={set ? 'detail' : 'catalog'} set={set} /></main>
+</ClaudeLayout>

@@ -1,0 +1,133 @@
+---
+import type { CafeSet } from '../lib/cafe-sets';
+import { cafeSets } from '../lib/cafe-sets';
+import CafeSetCover from './CafeSetCover.astro';
+interface Props { mode?: 'home' | 'catalog' | 'detail'; set?: CafeSet }
+const { mode = 'home', set } = Astro.props;
+const featured = set ?? cafeSets.find(item => item.featured) ?? cafeSets[0];
+const listing = mode === 'home' ? cafeSets.slice(0, 6) : cafeSets;
+const seriesLabel = (item: CafeSet) => item.series === '30-anos' ? '30 anos do Café' : 'Jazz Remixed · Savassi Festival';
+const sequence = featured?.embed.startsWith('https://open.spotify.com/embed/playlist/')
+  || featured?.embed.startsWith('https://www.youtube-nocookie.com/embed/videoseries?');
+const festival = 'https://www.savassifestival.com.br/';
+const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
+---
+{featured && <section class="secao cafe-sets" aria-labelledby="t-cafe-sets">
+  <div class="wrap">
+    <header class="sets-heading">
+      <div>
+        <p class="rotulo">Para ouvir</p>
+        {mode === 'home' ? <h2 id="t-cafe-sets" class="h2">Sets do Café</h2>
+          : <h1 id="t-cafe-sets" class="h2">{set ? set.dj : 'Sets do Café'}</h1>}
+        {mode !== 'detail' && <p>Sets gravados pelos DJs que tocam no Café, de quem está na programação desta semana a quem fez a história da casa. Sempre tem set novo, para ouvir onde você estiver.</p>}
+      </div>
+      {mode !== 'catalog' && <a class="link" href="/sets/">Todos os sets</a>}
+    </header>
+    {mode !== 'catalog' && <article class="set-feature">
+      <figure>{featured.photo
+        ? <img src={featured.photo} alt={featured.dj} width="640" height="480" loading="lazy" decoding="async" />
+        : <CafeSetCover set={featured} />}</figure>
+      <div class="set-feature-copy">
+        {mode === 'home' && <><p class="meta">{featured.featured ? 'Set em destaque' : 'Set mais recente'}</p><h3 class="h3">{featured.dj}</h3></>}
+        <p class="set-title">{featured.title}</p>
+        {featured.series === 'jazz-remixed' ? <a class="set-series" href={festival}>{seriesLabel(featured)}</a>
+          : featured.series && <p class="set-series">{seriesLabel(featured)}</p>}
+        <p class="meta">{[featured.format, featured.duration, featured.platform].filter(Boolean).join(' · ')}</p>
+        <p>{featured.description}</p>
+        <div class="set-player" data-set-player>
+          <button type="button" class="btn" data-set-embed={featured.embed} data-platform={featured.platform} hidden>Carregar player do {featured.platform}</button>
+          <p class="meta" data-set-privacy hidden>Ao carregar, você se conecta ao serviço externo.</p>
+          <div data-set-slot></div>
+          <a class="link" href={featured.url} target="_blank" rel="noopener noreferrer">{sequence ? 'Ouvir em sequência' : 'Ouvir'} no {featured.platform}</a>
+        </div>
+      </div>
+    </article>}
+    {mode !== 'detail' && <>
+      <h3 class="rotulo sets-list-title">{mode === 'home' ? 'Sets mais recentes' : 'Do mais novo ao mais antigo'}</h3>
+      <ul class="sets-list">
+        {listing.map(item => <li>
+          <CafeSetCover set={item} />
+          <div class="set-list-name">
+            <strong>{item.dj}</strong>
+            <p>{item.title}</p>
+            {item.series === 'jazz-remixed' ? <a class="set-series" href={festival}>{seriesLabel(item)}</a>
+              : item.series && <p class="set-series">{seriesLabel(item)}</p>}
+          </div>
+          <div class="set-list-meta meta">
+            {item.format && <span>{item.format}</span>}
+            <span>{item.duration}</span><span>{item.platform}</span>
+          </div>
+          <a class="btn btn-2" href={urlFor(item)} aria-label={`Ouvir ${item.title}, de ${item.dj}`}>Ouvir</a>
+        </li>)}
+      </ul>
+    </>}
+    <div class="sets-footer">
+      <p>Quer saber quando sai o próximo set? <a href={mode === 'home' ? '#t-news' : '/#t-news'}>Receba no seu e-mail.</a></p>
+      {mode === 'home' && <a class="btn" href="/sets/">Ver todos os sets</a>}
+    </div>
+  </div>
+</section>}
+<script>
+  let activeFrame: HTMLIFrameElement | undefined;
+  let activeButton: HTMLButtonElement | undefined;
+  function stopPlayer() {
+    activeFrame?.remove();
+    if (activeButton) activeButton.hidden = false;
+    activeFrame = undefined;
+    activeButton = undefined;
+  }
+  window.addEventListener('pagehide', stopPlayer);
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>('button[data-set-embed]')) {
+    button.hidden = false;
+    const player = button.closest('[data-set-player]');
+    player?.querySelector<HTMLElement>('[data-set-privacy]')?.removeAttribute('hidden');
+    button.addEventListener('click', () => {
+      stopPlayer();
+      const frame = document.createElement('iframe');
+      frame.title = `Player oficial do ${button.dataset.platform}`;
+      frame.src = button.dataset.setEmbed!;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.allowFullscreen = true;
+      if (button.dataset.platform === 'Spotify') frame.allow = 'encrypted-media';
+      player?.querySelector('[data-set-slot]')?.append(frame);
+      activeFrame = frame;
+      activeButton = button;
+      button.hidden = true;
+      frame.focus();
+    });
+  }
+</script>
+<style>
+.sets-heading,.sets-footer { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:16px 32px; }
+.sets-heading { padding-bottom:24px; }
+.sets-heading p:not(.rotulo) { margin-top:12px; }
+.set-feature { display:grid; gap:24px; align-items:start; padding-block:24px; border-block:1px solid var(--linha); }
+.set-feature figure { margin:0; min-width:0; font-size:clamp(20px,5vw,44px); }
+.set-feature figure img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+.set-feature-copy { min-width:0; display:grid; gap:8px; justify-items:start; }
+.set-title,.set-list-name strong { font:700 17px/1.3 var(--f-display); }
+.set-player { width:100%; }
+.set-player button[hidden],.set-player [hidden] { display:none; }
+.set-player :global(iframe) { display:block; width:100%; height:180px; border:0; margin-block:8px; }
+.set-player :global(iframe[title$="YouTube"]) { height:auto; aspect-ratio:16/9; }
+.set-list-name { min-width:0; overflow-wrap:anywhere; }
+.set-series { font:600 12px/1.4 var(--f-display); color:#715423; }
+a.set-series { color:var(--palco); }
+.sets-list-title { padding-top:24px; }
+.sets-list { padding:0; margin:0; list-style:none; border-top:1px solid var(--linha); }
+.sets-list li { display:grid; grid-template-columns:56px minmax(0,1fr) auto; align-items:center; gap:6px 12px; padding:12px 0; border-bottom:1px solid var(--linha); }
+.sets-list li > :first-child { grid-row:span 2; font-size:9px; }
+.set-list-meta { grid-column:2; display:flex; flex-wrap:wrap; gap:4px 12px; font-size:13px; }
+.sets-list li > .btn { grid-column:3; grid-row:1 / span 2; }
+.cafe-sets :is(.btn,button) { min-height:44px; border-radius:12px; padding-inline:14px; }
+.sets-footer { padding-top:22px; align-items:center; }
+@media (min-width:768px) {
+  .set-feature { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; }
+  .sets-list li { grid-template-columns:64px minmax(0,1fr) minmax(0,36%) auto; }
+  .sets-list li > :first-child,.sets-list li > .btn { grid-row:auto; }
+  .sets-list li > .btn { grid-column:4; }
+  .set-list-meta { grid-column:3; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .set-list-meta span:first-child:not(:nth-last-child(3)) { grid-column:2; }
+}
+</style>
