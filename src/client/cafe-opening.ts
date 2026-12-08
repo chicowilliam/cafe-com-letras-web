@@ -100,7 +100,7 @@ function initOpening(opening: HTMLElement, film: Element, pauseButton: HTMLButto
     paused = value;
     request++;
     opening.toggleAttribute('data-paused', paused);
-    pauseButton.setAttribute('aria-label', paused ? 'Reproduzir animações da abertura' : 'Pausar animações da abertura');
+    pauseButton.textContent = paused ? 'Reproduzir animações da abertura' : 'Pausar animações da abertura';
     schedule();
     scheduleAgenda();
   }

@@ -205,11 +205,6 @@ export function renderTodayAtCafe(state: HomeState, artists: Map<number, StageAr
   }).join('');
 }
 
-export function renderV2Date(state: HomeState) {
-  const closing = closingHour(state.today);
-  return `<span>${longDate(state.today)}</span><span class="aberto">Casa aberta das 12h às ${closing}</span>`;
-}
-
 export function renderV2Stage(state: HomeState, artists: Map<number, StageArtist>) {
   const [event] = state.musicHighlights;
   if (!event || (event.calendar_date !== state.today && (currentExhibition(state.today) || currentReparar(state.today)))) {

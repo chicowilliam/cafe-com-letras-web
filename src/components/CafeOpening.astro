@@ -41,16 +41,11 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
     <aside class="opening-today" aria-labelledby="opening-today-label">
       <div class="opening-today-heading">
         <h2 class="opening-kicker" id="opening-today-label">Hoje no Café</h2>
-        <button type="button" class="opening-pause" data-pause aria-label="Pausar animações da abertura" hidden>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path class="pause-icon" d="M6 3v10m4-10v10" stroke="currentColor" stroke-width="1.5" />
-            <path class="play-icon" d="m5 3 8 5-8 5z" fill="currentColor" />
-          </svg>
-        </button>
       </div>
       <div data-home="openingToday" set:html={renderTodayAtCafe(state, artists)} />
       <a class="opening-directions" href="/casa/#visite">Como chegar</a>
     </aside>
+    <button type="button" class="opening-pause" data-pause hidden>Pausar animações da abertura</button>
   </div>
 </section>
 
@@ -171,7 +166,7 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
   .opening-actions a:hover { border-color: #fff; text-decoration: underline; }
 
   .opening-today { min-width: 0; }
-  .opening-today-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .opening-today-heading { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .opening-today h2::before {
     content: '';
     display: inline-block;
@@ -231,21 +226,18 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
     font-size: 14px;
   }
   .opening-pause {
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    border: 0;
-    padding: 0;
-    background: transparent;
+    position: absolute;
+    inset: auto auto 12px var(--opening-gutter);
+    z-index: 1;
+    min-height: 44px;
+    padding: 8px 14px;
+    border: 1px solid var(--opening-line);
+    border-radius: 12px;
+    background: var(--opening-ink);
     color: var(--opening-cream);
     cursor: pointer;
-    touch-action: manipulation;
   }
-  .opening-pause[hidden] { visibility: hidden; }
-  .opening-pause .play-icon,
-  [data-paused] .opening-pause .pause-icon { display: none; }
-  [data-paused] .opening-pause .play-icon { display: initial; }
+  .opening-pause:not(:focus-visible) { clip-path: inset(50%); pointer-events: none; }
   .cafe-opening :is(a, button):focus-visible { outline: 2px solid var(--opening-cream); outline-offset: 3px; }
 
   @media (max-width: 767px) {

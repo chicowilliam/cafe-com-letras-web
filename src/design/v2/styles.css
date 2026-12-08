@@ -124,15 +124,6 @@ body[data-v2] .zap .txt{display:none}
 /* ---------- abertura: No palco / À mesa ---------- */
 body[data-v2] .abertura{display:grid;grid-template-columns:minmax(0,1fr)}
 @media (min-width:1024px){body[data-v2] .abertura{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
-body[data-v2] .hoje{
-  padding-block:var(--s3);
-  padding-left:max(var(--gutter),env(safe-area-inset-left));
-  padding-right:max(var(--gutter),env(safe-area-inset-right));
-  display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--s4);
-  font:600 15px/1.4 var(--f-display);
-}
-body[data-v2] .hoje>span{min-width:0;overflow-wrap:anywhere}
-body[data-v2] .hoje .aberto{color:var(--texto-2);font-size:14px;font-weight:500}
 body[data-v2] .no-palco{background:var(--palco);color:#fff;padding:var(--s6) var(--gutter) var(--s7);display:grid;gap:var(--s5)}
 body[data-v2] .no-palco .titulo-bloco{white-space:nowrap}
 body[data-v2] .no-palco .titulo-bloco .meta{
