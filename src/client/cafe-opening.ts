@@ -1,20 +1,51 @@
 const opening = document.querySelector<HTMLElement>('[data-cafe-opening]');
 const film = opening?.querySelector('.opening-film');
-const controls = opening?.querySelector<HTMLElement>('.opening-controls');
-const pauseButton = controls?.querySelector<HTMLButtonElement>('[data-pause]');
+const pauseButton = opening?.querySelector<HTMLButtonElement>('[data-pause]');
+const agenda = opening?.querySelector<HTMLElement>('[data-home="openingToday"]');
 
-if (opening && film && controls && pauseButton) initOpening(opening, film, controls, pauseButton);
+if (opening && film && pauseButton && agenda) initOpening(opening, film, pauseButton, agenda);
 
-function initOpening(opening: HTMLElement, film: Element, controls: HTMLElement, pauseButton: HTMLButtonElement) {
-  const slides = [...controls.querySelectorAll<HTMLButtonElement>('[data-slide]')];
+function initOpening(opening: HTMLElement, film: Element, pauseButton: HTMLButtonElement, agenda: HTMLElement) {
+  const photoCount = film.querySelectorAll('[data-photo]').length + 1;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const interval = 23_000 / slides.length;
+  const interval = 23_000 / photoCount;
   let ready = false;
   let current = 0;
   let paused = motion.matches;
   let visible = true;
   let request = 0;
   let timer: number | undefined;
+  let agendaTimer: number | undefined;
+  let activeEvent: string | undefined;
+
+  function scheduleAgenda() {
+    clearTimeout(agendaTimer);
+    if (!ready || paused || !visible || document.hidden) return;
+
+    const entries = [...agenda.querySelectorAll<HTMLElement>('[data-opening-event]')];
+    if (entries.length < 2) return;
+    agendaTimer = window.setTimeout(() => {
+      if (!agenda.matches(':focus-within, :hover')) {
+        const currentIndex = entries.findIndex(entry => !entry.inert);
+        const next = entries[(currentIndex + 1) % entries.length];
+        if (next) setActiveEvent(entries, next);
+      }
+      scheduleAgenda();
+    }, 8500);
+  }
+
+  function setActiveEvent(entries: HTMLElement[], selected: HTMLElement) {
+    activeEvent = selected.dataset.openingEvent;
+    for (const entry of entries) entry.inert = entry !== selected;
+  }
+
+  function syncAgenda() {
+    const entries = [...agenda.querySelectorAll<HTMLElement>('[data-opening-event]')];
+    const selected = entries.find(entry => entry.dataset.openingEvent === activeEvent) ?? entries[0];
+    if (selected) setActiveEvent(entries, selected);
+    else activeEvent = undefined;
+    scheduleAgenda();
+  }
 
   function frameAt(index: number) {
     const existing = film.querySelector<HTMLElement>(`[data-frame="${index}"]`);
@@ -30,7 +61,7 @@ function initOpening(opening: HTMLElement, film: Element, controls: HTMLElement,
     clearTimeout(timer);
     if (!ready || paused || !visible || document.hidden) return;
 
-    const next = (current + 1) % slides.length;
+    const next = (current + 1) % photoCount;
     frameAt(next);
     timer = window.setTimeout(() => void show(next), interval);
   }
@@ -44,7 +75,7 @@ function initOpening(opening: HTMLElement, film: Element, controls: HTMLElement,
     } catch {
       if (index !== current) incoming.remove();
       if (change === request) {
-        const following = (index + 1) % slides.length;
+        const following = (index + 1) % photoCount;
         if (following !== current && !paused && visible && !document.hidden) {
           timer = window.setTimeout(() => void show(following), interval);
         } else {
@@ -60,8 +91,6 @@ function initOpening(opening: HTMLElement, film: Element, controls: HTMLElement,
       const outgoing = frameAt(current);
       outgoing.classList.replace('is-current', 'is-previous');
       incoming.classList.add('is-current');
-      slides[current]?.removeAttribute('aria-current');
-      slides[index]?.setAttribute('aria-current', 'true');
       current = index;
     }
     schedule();
@@ -71,22 +100,28 @@ function initOpening(opening: HTMLElement, film: Element, controls: HTMLElement,
     paused = value;
     request++;
     opening.toggleAttribute('data-paused', paused);
-    pauseButton.setAttribute('aria-label', paused ? 'Reproduzir fotografias' : 'Pausar fotografias');
+    pauseButton.setAttribute('aria-label', paused ? 'Reproduzir animações da abertura' : 'Pausar animações da abertura');
     schedule();
+    scheduleAgenda();
   }
 
   const first = frameAt(0).querySelector('img')!;
   void first.decode().catch(() => {}).then(() => {
     ready = true;
-    controls.hidden = false;
+    pauseButton.hidden = false;
     setPaused(motion.matches);
   });
   pauseButton.addEventListener('click', () => setPaused(!paused));
-  slides.forEach((slide, index) => slide.addEventListener('click', () => void show(index)));
   motion.addEventListener('change', () => setPaused(motion.matches));
-  document.addEventListener('visibilitychange', schedule);
+  document.addEventListener('visibilitychange', () => {
+    schedule();
+    scheduleAgenda();
+  });
+  new MutationObserver(syncAgenda).observe(agenda, {childList: true});
+  syncAgenda();
   new IntersectionObserver(([entry]) => {
     visible = entry?.isIntersecting ?? false;
     schedule();
+    scheduleAgenda();
   }).observe(opening);
 }

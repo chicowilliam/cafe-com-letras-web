@@ -76,7 +76,7 @@ export function agendaEvent(event: StageEvent, artist?: StageArtist) {
   };
 }
 
-export interface HomeState { today: string; openingEvent?: StageEvent; musicHighlights: StageEvent[]; featured?: StageEvent; music?: StageEvent; next: StageEvent[]; week: StageEvent[] }
+export interface HomeState { today: string; openingEvents: StageEvent[]; musicHighlights: StageEvent[]; featured?: StageEvent; music?: StageEvent; next: StageEvent[]; week: StageEvent[] }
 
 function musicCopy(event: StageEvent, artist?: StageArtist) {
   const profile = profiles.get(event.calendar_artist);
@@ -89,7 +89,7 @@ export function pickHome(events: StageEvent[], now = bhNow(), artists?: Readonly
   const today = list.filter(e => e.calendar_date === now.day);
   // Regra de duração já usada no destaque da casa (o cadastro só fornece o início).
   const stillOnAgenda = (e: StageEvent) => minutesOf(e.calendar_time) + 150 > now.minutes;
-  const openingEvent = today.find(e => minutesOf(e.calendar_time) <= now.minutes && stillOnAgenda(e)) ?? today.find(stillOnAgenda);
+  const openingEvents = today.filter(stillOnAgenda);
   const activeToday = (items: StageEvent[]) => items.find(stillOnAgenda) ?? items.at(-1);
   const music = activeToday(today.filter(e => isPresentationType(musicCopy(e, artists?.get(e.calendar_artist)).category)));
   let featured = activeToday(today);
@@ -102,7 +102,7 @@ export function pickHome(events: StageEvent[], now = bhNow(), artists?: Readonly
   const todayMusic = today.filter(e => stillOnAgenda(e) && musical(e));
   const nextMusic = todayMusic.length ? undefined : list.find(e => e.calendar_date > now.day && musical(e));
   const musicHighlights = nextMusic ? [nextMusic] : todayMusic;
-  return { today: now.day, openingEvent, musicHighlights, featured, music, next, week };
+  return { today: now.day, openingEvents, musicHighlights, featured, music, next, week };
 }
 
 const fontFor = (name: string, big: number) => name.length > 40 ? Math.round(big * 0.6) : name.length > 22 ? Math.round(big * 0.78) : big;
@@ -184,19 +184,24 @@ export function homeSignature(state: HomeState) {
 const closingHour = (day: string) => [0, 1, 2].includes(weekday(day)) ? '22h' : '23h';
 
 export function renderTodayAtCafe(state: HomeState, artists: Map<number, StageArtist>) {
-  const event = state.openingEvent;
-  const artist = event && artists.get(event.calendar_artist);
-  const title = artist ? displayName(artist.artist_name) : event ? 'Programação do Café' : 'Horário da casa';
-  const href = event && profiles.has(event.calendar_artist) ? link(event) : '';
-  const meta = event
-    ? `<time datetime="${event.calendar_time.slice(0, 2)}:${event.calendar_time.slice(2)}">${hour(event.calendar_time)}</time> · Savassi`
-    : `Das 12h às ${closingHour(state.today)}`;
-  const entry = `<strong>${esc(title)}</strong><small>${meta}</small>`;
+  if (!state.openingEvents.length) {
+    return `<p class="opening-hours">Casa aberta das 12h às ${closingHour(state.today)}</p>`;
+  }
+
   const arrow = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>';
-  const highlight = href
-    ? `<a class="opening-today-entry" href="${href}">${entry}${arrow}</a>`
-    : `<div class="opening-today-entry">${entry}</div>`;
-  return highlight + '<a class="opening-directions" href="/casa/#visite">Como chegar</a>';
+  return state.openingEvents.map((event, index) => {
+    const artist = artists.get(event.calendar_artist);
+    const fullTitle = displayName(artist?.artist_name ?? 'Programação do Café');
+    const bookTitle = fullTitle.match(/^Lançamento: ([^:]+)(?:: |$)/i)?.[1];
+    const title = bookTitle ?? fullTitle;
+    const href = profiles.has(event.calendar_artist) ? link(event) : '';
+    const attrs = `class="opening-today-entry" data-opening-event="${event.calendar_id}"${index ? ' inert' : ''}`;
+    const time = `${event.calendar_time.slice(0, 2)}:${event.calendar_time.slice(2)}`;
+    const entry = `<strong${bookTitle ? ' class="opening-book-title"' : ''}>${esc(title)}</strong><small><time datetime="${time}">${hour(event.calendar_time)}</time> · ${bookTitle ? 'Lançamento de livro' : 'Savassi'}</small>`;
+    return href
+      ? `<a ${attrs} href="${href}"${title !== fullTitle ? ` aria-label="${esc(fullTitle)} · ${hour(event.calendar_time)}"` : ''}>${entry}${arrow}</a>`
+      : `<div ${attrs}>${entry}</div>`;
+  }).join('');
 }
 
 export function renderV2Date(state: HomeState) {

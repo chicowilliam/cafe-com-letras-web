@@ -4,6 +4,7 @@ import template from '../../design/v2/artista.html?raw';
 import {publicData,contentDay} from '../../lib/data';
 import {artistProfiles,upcomingEvents,shortTime,type ArtistProfile} from '../../lib/artists';
 import {escapeHTML,weekday} from '../../lib/presentation';
+import {reservationUrl} from '../../config/visit';
 
 export function getStaticPaths(){return artistProfiles.map(profile=>({params:{slug:profile.slug},props:{profile}}));}
 interface Props {profile:ArtistProfile}
@@ -40,17 +41,42 @@ const more=events.length>1?`<section class="secao pedra"><div class="wrap">
  <ul class="itens">${events.map(e=>`<li class="item"><span class="n">${day(e.calendar_date)}, ${shortTime(e.calendar_time)}</span><span class="preco">${price(e.calendar_price)}</span></li>`).join('')}</ul>
 </div></section>`:'';
 const photoHTML=photo?`<figure class="foto r45"><img src="${photo.src}" srcset="${photo.small} 440w, ${photo.src} ${photo.width}w" sizes="(max-width:1023px) 100vw, 640px" width="${photo.width}" height="${photo.height}" alt="${escapeHTML(photo.alt)}" decoding="async" fetchpriority="high" style="object-position:${photo.position}"></figure>`:'';
-const content=`<p class="rotulo cor-palco">${escapeHTML(profile.kind)} · ${escapeHTML(profile.genres)}</p>
+const defaultContent=`<p class="rotulo cor-palco">${escapeHTML(profile.kind)} · ${escapeHTML(profile.genres)}</p>
 <h1 class="d-l">${name}</h1>
 <p class="meta">Agenda consultada em ${day(contentDay)}.</p>
 ${when}
 <hr class="divisor">
 <div class="artist-release"><h2 class="h3">Sobre</h2><div class="p">${artist.artist_release}</div></div>`;
+const bookLaunch = profile.slug === 'luciana-jurisdicao-constitucional'
+  ? artist.artist_name.match(/^Lançamento do Livro ["“]([^"”]+)["”] de (.+)$/i)
+  : null;
+let content = defaultContent;
+if (bookLaunch) {
+  const [bookTitle, ...subtitle] = (bookLaunch[1] ?? '').split(': ');
+  const bookPrice = next && /\w/.test(next.calendar_price) ? price(next.calendar_price) : '';
+  const details = next ? `<dl class="book-launch-facts">
+    <div><dt>Quando</dt><dd>${day(next.calendar_date)}</dd></div>
+    <div><dt>Horário</dt><dd>${shortTime(next.calendar_time)}</dd></div>
+    ${bookPrice ? `<div><dt>${/gratuit/i.test(next.calendar_price) ? 'Entrada' : 'Couvert'}</dt><dd>${bookPrice}</dd></div>` : ''}
+  </dl>
+  <div class="acts"><a class="btn palco" href="${escapeHTML(reservationUrl)}">Reservar mesa</a><a class="btn" href="/programacao/">Ver a programação</a></div>` : when;
+  content = `<div>
+    <p class="rotulo cor-palco">Lançamento de livro</p>
+    <h1>${escapeHTML(bookTitle)}</h1>
+    ${subtitle.length ? `<p class="book-launch-subtitle">${escapeHTML(subtitle.join(': '))}</p>` : ''}
+    <p class="meta book-launch-author">Por ${escapeHTML(bookLaunch[2])}</p>
+  </div>
+  ${details}
+  <p class="meta book-launch-agenda">Agenda consultada em ${day(contentDay)}.</p>
+  <div class="artist-release"><h2 class="h3">Sobre</h2><div class="p">${artist.artist_release}</div></div>`;
+}
 const html=template
  .replace('__ARTIST_BREADCRUMB__',()=>`<a href="/programacao/">Programação</a> / ${escapeHTML(profile.kind)}`)
  .replace('__ARTIST_PHOTO__',()=>photoHTML)
  .replace('__ARTIST_CONTENT__',()=>content)
- .replace('__ARTIST_DATES__',()=>more);
+ .replace('__ARTIST_DATES__',()=>more)
+ .replace('class="pilha"', bookLaunch ? 'class="pilha book-launch-detail"' : 'class="pilha"')
+ .replace('wrap g-5-7', bookLaunch && !photo ? 'wrap book-launch-layout' : 'wrap g-5-7');
 const description=`${artist.artist_name} no Café com Letras Savassi: ${profile.genres}.${next?` Agenda consultada em ${day(contentDay)}. Apresentação: ${day(next.calendar_date)}, ${shortTime(next.calendar_time)}.`:ex?` Exposição ${ex.title}: de ${longDay(ex.start)} a ${longDay(ex.end)}.`:''}`;
 ---
 <ClaudeLayout custom={{key:'artista',title:artist.artist_name,description,path:`/artistas/${profile.slug}/`,html}} />

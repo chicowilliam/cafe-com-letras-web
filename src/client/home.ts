@@ -45,8 +45,9 @@ async function refresh(){
  for(const element of document.querySelectorAll<HTMLElement>('[data-home]')){
   const render=renderers[element.dataset.home??''];
   const key=element.dataset.home;
-  const stamp=key==='openingToday'?state.today+':'+(state.openingEvent?.calendar_id??''):key==='gallerysection'?state.today:sig;
+  const stamp=key==='openingToday'?state.today+':'+state.openingEvents.map(event=>event.calendar_id).join(','):key==='gallerysection'?state.today:sig;
   if(!render||element.dataset.homeSig===stamp)continue;
+  if(key==='openingToday'&&element.contains(document.activeElement))continue;
   const next=render(state,artists);
   const active=document.activeElement;
   const href=active instanceof HTMLAnchorElement&&element.contains(active)?active.getAttribute('href'):null;

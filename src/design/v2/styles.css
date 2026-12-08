@@ -520,6 +520,7 @@ body[data-v2][data-page="index"] .topo[data-opening-header] {
   inset: 0 0 auto;
 }
 body[data-v2][data-page="index"] .topo[data-opening-header]:not([data-past-opening]) {
+  position: absolute;
   border-bottom-color: transparent;
   background: transparent;
 }
@@ -529,18 +530,60 @@ body[data-v2] .topo[data-opening-header]:not([data-past-opening], :has(.menu-m[o
 body[data-v2] .topo[data-opening-header]:not([data-past-opening], :has(.menu-m[open])) .marca img {
   content: url('/design-v2/logo-abertura.png');
 }
-body[data-v2] .topo[data-opening-header]:not([data-past-opening]) .btn-p {
-  background: #f8eedb;
-  border-color: #f8eedb;
-  color: #13100e;
+body[data-v2] .topo[data-opening-header] :is(.btn-p, .delivery-d, .acoes a) {
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 clamp(12px, 1.25vw, 18px);
+  border: 1px solid var(--linha);
   border-radius: 12px;
+  font: 600 14px/1 var(--f-display);
+  text-decoration: none;
 }
-body[data-v2] .topo[data-opening-header]:not([data-past-opening]) .menu-m:not([open]) > summary {
-  background: rgb(19 16 14 / .4);
-  border-color: rgb(248 238 219 / .62);
-  border-radius: 12px;
+body[data-v2] .topo[data-opening-header] .btn-p {
+  border-color: var(--tinta);
+  background: var(--tinta);
+  color: var(--papel);
+}
+body[data-v2] .topo[data-opening-header]:not([data-past-opening]) .btn-p {
+  background: #f1e4cc;
+  border-color: #f1e4cc;
+  color: #211a15;
+}
+body[data-v2] .topo[data-opening-header]:not([data-past-opening]) :is(.delivery-d, .menu-m:not([open]) > summary) {
+  background: rgb(19 16 14 / .48);
+  border-color: rgb(248 238 219 / .56);
   color: #f8eedb;
+}
+body[data-v2] .topo[data-opening-header] .menu-m > summary { width: 44px; height: 44px; border-radius: 12px; }
+body[data-v2] .topo[data-opening-header] :is(.btn-p, .delivery-d, .acoes a):hover { text-decoration: underline; }
+@media (max-width: 1023px) {
+  body[data-v2] .topo[data-opening-header] .wrap { min-height: max(72px, calc(60px + env(safe-area-inset-top))); gap: 9px; }
+  body[data-v2] .topo[data-opening-header] .marca img { height: clamp(33px, 9.7vw, 41px); }
 }
 body[data-v2] .topo[data-opening-header]:not([data-past-opening], :has(.menu-m[open])) :focus-visible {
   outline-color: #f8eedb;
 }
+
+
+/* Página do lançamento de Luciana Kellen Santos Pereira Guedes. */
+body[data-v2] .book-launch-layout > div:first-child:empty { display: none; }
+body[data-v2] .book-launch-detail { gap: clamp(15px, 2vw, 24px); max-width: 780px; }
+body[data-v2] .book-launch-detail .rotulo { margin: 0 0 7px; }
+body[data-v2] .book-launch-detail h1 {
+  font: 600 clamp(32px, 6.2vw, 66px)/1.04 var(--f-texto);
+  letter-spacing: -.038em;
+  text-wrap: balance;
+}
+body[data-v2] .book-launch-detail .book-launch-subtitle {
+  margin-top: 9px;
+  font-size: clamp(17px, 2.5vw, 25px);
+  line-height: 1.34;
+  text-wrap: pretty;
+}
+body[data-v2] .book-launch-detail .book-launch-author { margin-top: 10px; }
+body[data-v2] .book-launch-facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 0; }
+body[data-v2] .book-launch-facts dt { color: var(--texto-2); font: 500 13px/1.35 var(--f-display); }
+body[data-v2] .book-launch-facts dd { margin: 3px 0 0; font: 700 16px/1.35 var(--f-display); }
+body[data-v2] .book-launch-detail .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+body[data-v2] .book-launch-detail .acts .btn { min-height: 44px; padding-inline: 14px; border-radius: 12px; font-size: 14px; }
+body[data-v2] .book-launch-detail .book-launch-agenda { font-size: 13px; }

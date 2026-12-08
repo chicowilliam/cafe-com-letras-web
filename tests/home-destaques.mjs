@@ -90,8 +90,12 @@ const todayAtCafe = (instant, events = [music, book]) =>
 assert.match(todayAtCafe('2026-12-02T16:00:00Z'), /<time datetime="20:00">20h<\/time>/);
 assert.match(todayAtCafe('2026-12-03T01:00:00Z'), /href="\/artistas\/michael-eckroth-quarteto\//);
 assert.match(todayAtCafe('2026-12-03T01:00:00Z', [music, {...music, calendar_id: -1, calendar_time: '2100'}]), /<time datetime="20:00">20h<\/time>/);
-assert.match(todayAtCafe('2026-12-03T01:00:00Z', [{...music, calendar_artist: -1}]), /<div class="opening-today-entry"><strong>Programação do Café/);
-assert.match(todayAtCafe('2026-12-03T01:00:00Z', []), /Das 12h às 23h/);
-assert.match(todayAtCafe('2026-12-03T02:30:00Z'), /Horário da casa/);
+assert.match(todayAtCafe('2026-12-03T01:00:00Z', [{...music, calendar_artist: -1}]), /<div class="opening-today-entry"[^>]*><strong>Programação do Café/);
+assert.match(todayAtCafe('2026-12-03T01:00:00Z', []), /das 12h às 23h/);
+assert.match(todayAtCafe('2026-12-03T02:30:00Z'), /Casa aberta das 12h às 23h/);
 assert.match(todayAtCafe('2026-12-06T03:00:00Z', weekend), /<time datetime="18:30">18h30<\/time>/);
-assert.match(todayAtCafe('2026-12-07T02:30:00Z', weekend), /Das 12h às 22h/);
+assert.match(todayAtCafe('2026-12-07T02:30:00Z', weekend), /das 12h às 22h/);
+
+const firstSaturday = todayAtCafe('2026-12-05T17:00:00Z', weekend);
+assert.match(firstSaturday, /data-opening-event="\d+" href="[^"]+">[\s\S]*?13h30[\s\S]*?data-opening-event="\d+" inert[\s\S]*?20h/);
+assert.equal((todayAtCafe('2026-12-05T21:00:00Z', weekend).match(/data-opening-event=/g) ?? []).length, 1);

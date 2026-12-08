@@ -30,32 +30,27 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
   <div class="opening-layout">
     <div class="opening-copy">
       <p class="opening-kicker">Gastronomia · Música · Literatura · Artes visuais</p>
-      <h1 id="cafe-opening-title">A vida com cultura<br /> é melhor.</h1>
+      <h1 id="cafe-opening-title">A vida <span>com cultura</span> <span>é melhor.</span></h1>
       <p class="opening-description">Bistrô, livraria, exposições e música ao vivo, de dia e à noite. Desde 1996 na Savassi, aberto todos os dias a partir das 12h.</p>
       <div class="opening-actions">
-        <a href="/programacao/">Ver a programação</a>
+        <a href="/programacao/">Programação cultural</a>
         <a href="/gastronomia/#cardapio">Conhecer o cardápio</a>
       </div>
     </div>
 
     <aside class="opening-today" aria-labelledby="opening-today-label">
-      <h2 class="opening-kicker" id="opening-today-label">Hoje no Café</h2>
-      <div data-home="openingToday" aria-live="polite" set:html={renderTodayAtCafe(state, artists)} />
+      <div class="opening-today-heading">
+        <h2 class="opening-kicker" id="opening-today-label">Hoje no Café</h2>
+        <button type="button" class="opening-pause" data-pause aria-label="Pausar animações da abertura" hidden>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path class="pause-icon" d="M6 3v10m4-10v10" stroke="currentColor" stroke-width="1.5" />
+            <path class="play-icon" d="m5 3 8 5-8 5z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+      <div data-home="openingToday" set:html={renderTodayAtCafe(state, artists)} />
+      <a class="opening-directions" href="/casa/#visite">Como chegar</a>
     </aside>
-
-    <div class="opening-controls" aria-label="Fotografias históricas" role="group" hidden>
-      {photos.map((_, index) => (
-        <button type="button" class="opening-indicator" data-slide={index}
-          aria-label={`Ver fotografia ${index + 1} de ${photos.length}`}
-          aria-current={index === 0 ? 'true' : undefined}></button>
-      ))}
-      <button type="button" class="opening-pause" data-pause aria-label="Pausar fotografias">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-          <path class="pause-icon" d="M6 3v10m4-10v10" stroke="currentColor" stroke-width="1.5" />
-          <path class="play-icon" d="m5 3 8 5-8 5z" fill="currentColor" />
-        </svg>
-      </button>
-    </div>
   </div>
 </section>
 
@@ -91,7 +86,7 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
     z-index: 3;
     inset: 0;
     background:
-      linear-gradient(180deg, rgb(19 16 14 / .72), transparent 24%, rgb(19 16 14 / .16) 49%, rgb(19 16 14 / .91)),
+      linear-gradient(180deg, rgb(19 16 14 / .72), transparent 24%, rgb(19 16 14 / .27) 43%, rgb(19 16 14 / .98)),
       linear-gradient(90deg, rgb(19 16 14 / .71), rgb(19 16 14 / .43) 37%, transparent 75%);
   }
   .opening-frame, .opening-frame img {
@@ -129,7 +124,7 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
   }
   .cafe-opening .opening-kicker {
     font: 700 11px/1.45 var(--f-display);
-    letter-spacing: .22em;
+    letter-spacing: .14em;
     text-transform: uppercase;
     color: var(--opening-amber);
   }
@@ -137,8 +132,9 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
     margin: .24em 0 .29em;
     font: italic 400 clamp(54px, 7vw, 132px)/.99 var(--f-texto);
     letter-spacing: -.04em;
-    text-wrap: initial;
+    text-wrap: balance;
   }
+  .cafe-opening h1 span { white-space: nowrap; }
   .opening-description {
     color: #fff7e9;
     font-size: clamp(15px, 1.23vw, 20px);
@@ -174,12 +170,8 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
   }
   .opening-actions a:hover { border-color: #fff; text-decoration: underline; }
 
-  .opening-today {
-    padding: 20px;
-    border: 1px solid rgb(248 238 219 / .24);
-    border-radius: 12px;
-    background: rgb(19 16 14 / .83);
-  }
+  .opening-today { min-width: 0; }
+  .opening-today-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .opening-today h2::before {
     content: '';
     display: inline-block;
@@ -189,55 +181,59 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
     border-radius: 50%;
     background: #e48683;
   }
+  [data-home="openingToday"] { display: grid; }
   .opening-today :global(.opening-today-entry) {
+    grid-area: 1 / 1;
+    align-self: start;
     position: relative;
     display: block;
-    margin-top: 7px;
+    width: fit-content;
+    max-width: 100%;
     text-decoration: none;
+    transition: opacity 420ms ease, visibility 420ms;
   }
-  .opening-today :global(a.opening-today-entry) { padding-right: 27px; }
+  .opening-today :global(.opening-today-entry[inert]) { visibility: hidden; opacity: 0; }
+  .opening-today :global(a.opening-today-entry) { padding-right: 31px; }
   .opening-today :global(.opening-today-entry strong) {
     display: -webkit-box;
     overflow: hidden;
     -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    font: italic 400 clamp(23px, 2.3vw, 37px)/1.08 var(--f-texto);
+    -webkit-line-clamp: 3;
+    font: italic 400 clamp(25px, 2.2vw, 36px)/1.12 var(--f-texto);
     overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  .opening-today :global(.opening-today-entry .opening-book-title) {
+    display: block;
+    overflow: visible;
+    font-size: clamp(23px, 1.95vw, 32px);
   }
   .opening-today :global(a:hover strong) { text-decoration: underline; text-underline-offset: .17em; }
-  .opening-today :global(.opening-today-entry small) {
+  .opening-today :global(.opening-today-entry small),
+  .opening-today :global(.opening-hours) {
     display: block;
-    margin-top: 5px;
+    margin-top: 6px;
     color: #f1e3cc;
-    font-size: 14px;
-    line-height: 1.35;
+    font-size: 15px;
+    line-height: 1.4;
     font-variant-numeric: tabular-nums;
   }
   .opening-today :global(.opening-today-entry svg) {
     position: absolute;
-    inset: 50% 0 auto auto;
-    translate: 0 -50%;
+    right: 0;
+    top: .36em;
   }
-  .opening-today :global(.opening-directions) {
+  .opening-directions {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    margin-bottom: -10px;
+    margin-top: 4px;
     font-size: 14px;
   }
-
-  .opening-controls {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: center;
-    width: max-content;
-    max-width: 100%;
-    margin-top: 10px;
-  }
-  .opening-controls[hidden] { display: none; }
-  .opening-controls button {
+  .opening-pause {
     display: grid;
     place-items: center;
+    width: 44px;
     height: 44px;
     border: 0;
     padding: 0;
@@ -246,49 +242,33 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
     cursor: pointer;
     touch-action: manipulation;
   }
-  .opening-indicator { width: clamp(24px, 2.25vw, 34px); }
-  .opening-indicator::after {
-    content: '';
-    width: calc(100% - 5px);
-    height: 2px;
-    background: var(--opening-line);
-  }
-  .opening-indicator:is([aria-current], :hover)::after { background: var(--opening-cream); }
-  .opening-pause { width: 44px; }
+  .opening-pause[hidden] { visibility: hidden; }
   .opening-pause .play-icon,
   [data-paused] .opening-pause .pause-icon { display: none; }
   [data-paused] .opening-pause .play-icon { display: initial; }
   .cafe-opening :is(a, button):focus-visible { outline: 2px solid var(--opening-cream); outline-offset: 3px; }
 
   @media (max-width: 767px) {
-    .opening-film { bottom: auto; height: clamp(280px, 57svh, 560px); }
+    .opening-film { bottom: auto; height: clamp(305px, 61svh, 575px); }
     .opening-film::after {
-      background: linear-gradient(180deg, rgb(19 16 14 / .72), transparent 24%, transparent 52%, var(--opening-ink));
+      background: linear-gradient(180deg, rgb(19 16 14 / .78), transparent 26%, transparent 51%, var(--opening-ink));
     }
     .opening-layout {
       grid-template-columns: minmax(0, 1fr);
-      padding-top: clamp(255px, 46svh, 460px);
-      padding-bottom: max(12px, env(safe-area-inset-bottom));
+      padding-top: clamp(258px, 46svh, 460px);
+      padding-bottom: max(30px, env(safe-area-inset-bottom));
     }
-    .cafe-opening .opening-kicker { font-size: 10px; letter-spacing: .15em; }
-    .cafe-opening h1 { font-size: clamp(34px, 10.65vw, 66px); margin: .16em 0 .24em; }
-    .opening-description { font-size: 14px; }
-    .opening-actions { margin-top: 13px; }
-    .opening-actions a { flex: 1 1 auto; }
-    .opening-today {
-      margin-top: 16px;
-      padding: 10px 0;
-      border: 0;
-      border-block: 1px solid var(--opening-line);
-      border-radius: 0;
-      background: transparent;
-    }
-    .opening-today :global(.opening-today-entry) { margin-top: 4px; }
-    .opening-today :global(.opening-directions) { display: none; }
-    .opening-controls { margin-top: 0; }
+    .cafe-opening .opening-kicker { font-size: clamp(9px, 2.6vw, 11px); letter-spacing: .095em; text-wrap: pretty; }
+    .cafe-opening h1 { font-size: clamp(34px, 10.3vw, 66px); margin: .18em 0 .31em; text-wrap: pretty; }
+    .opening-description { font-size: 15px; line-height: 1.48; }
+    .opening-actions { margin-top: 17px; }
+    .opening-actions a { flex: 1 1 0; padding-inline: 9px; }
+    .opening-today { margin-top: 13px; padding-right: 32px; }
+    .opening-today-heading { justify-content: flex-start; }
+    .opening-directions { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .opening-frame { transition: none; }
+    .opening-frame, .opening-today :global(.opening-today-entry) { transition: none; }
     .opening-frame:is(.is-current, .is-previous) img { animation: none; }
   }
 </style>
