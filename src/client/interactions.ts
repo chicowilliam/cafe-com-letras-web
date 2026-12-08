@@ -36,7 +36,7 @@ if(desktopHeader){
  const navbar=desktopHeader;
  const compactMenu=navbar.querySelector<HTMLDetailsElement>('.menu-m');
  const summary=compactMenu?.querySelector('summary');
- const opening=document.querySelector<HTMLElement>('body[data-v2][data-page="index"] main > .abertura');
+ const opening=document.querySelector<HTMLElement>('[data-cafe-opening]');
  let reference=scrollPosition();
  let frame=0;
  let idle:ReturnType<typeof setTimeout>|undefined;

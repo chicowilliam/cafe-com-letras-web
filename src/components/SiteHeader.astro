@@ -1,8 +1,8 @@
 ---
 import {reservationUrl} from '../config/visit';
 
-interface Props { page: string; v2?: boolean }
-const {page,v2=false}=Astro.props;
+interface Props { page: string; v2?: boolean; overOpening?: boolean }
+const {page,v2=false,overOpening=false}=Astro.props;
 const deliveryUrl='https://www.ifood.com.br/delivery/belo-horizonte-mg/cafe-com-letras-savassi/b53324c0-32a8-4278-b229-4b362b7847cc';
 const activePage=['evento','festival','exposicao'].includes(page)||page.startsWith('artista')?'programacao':page;
 const links=[
@@ -14,7 +14,7 @@ const links=[
  ['/casa/','A Casa','casa','M3 21h18 M5 21V9l7-6 7 6v12 M10 21v-5h4v5 M9 10h6'],
 ] as const;
 ---
-{v2 ? <header class="topo" data-desktop-header><div class="wrap">
+{v2 ? <header class="topo" data-desktop-header data-opening-header={overOpening ? true : undefined}><div class="wrap">
  <a class="marca" href="/" aria-label="Café com Letras, página inicial"><img src="/design-v2/logo-ink.png?v=32a5dfcf" alt="Café com Letras" width="148" height="48"/></a>
  <nav class="nav-d" aria-label="Principal">
   {links.slice(1).map(([href,label,key])=><a href={href} aria-current={activePage===key?'page':undefined}>{label}</a>)}

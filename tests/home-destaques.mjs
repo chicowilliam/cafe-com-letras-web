@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {presentationCopy} from '../src/lib/event-presentation.ts';
-import {bhNow,homeSignature,pickHome,renderV2Stage} from '../src/lib/home-stage.ts';
+import {bhNow,homeSignature,pickHome,renderTodayAtCafe,renderV2Stage} from '../src/lib/home-stage.ts';
 
 const strip=s=>s.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
 const home=await readFile(new URL('../src/design/claude/index.html',import.meta.url),'utf8');
@@ -83,3 +83,15 @@ assert.equal(afterLast.musicHighlights[0]?.calendar_date,'20261206');
 const nextShow=highlight(stateAt('2027-01-20T01:30:00Z',weekend.map(event=>({...event,calendar_date:event.calendar_date==='20261205'?'20270119':'20270120'}))));
 assert.match(nextShow,/20\/01\/2027/);
 assert.doesNotMatch(nextShow,/Hoje|Marilton|Pied/);
+
+// A abertura mostra a atração ativa ou a próxima do mesmo dia, e depois os horários da casa.
+const todayAtCafe = (instant, events = [music, book]) =>
+  renderTodayAtCafe(stateAt(instant, events), stageArtists);
+assert.match(todayAtCafe('2026-12-02T16:00:00Z'), /<time datetime="20:00">20h<\/time>/);
+assert.match(todayAtCafe('2026-12-03T01:00:00Z'), /href="\/artistas\/michael-eckroth-quarteto\//);
+assert.match(todayAtCafe('2026-12-03T01:00:00Z', [music, {...music, calendar_id: -1, calendar_time: '2100'}]), /<time datetime="20:00">20h<\/time>/);
+assert.match(todayAtCafe('2026-12-03T01:00:00Z', [{...music, calendar_artist: -1}]), /<div class="opening-today-entry"><strong>Programação do Café/);
+assert.match(todayAtCafe('2026-12-03T01:00:00Z', []), /Das 12h às 23h/);
+assert.match(todayAtCafe('2026-12-03T02:30:00Z'), /Horário da casa/);
+assert.match(todayAtCafe('2026-12-06T03:00:00Z', weekend), /<time datetime="18:30">18h30<\/time>/);
+assert.match(todayAtCafe('2026-12-07T02:30:00Z', weekend), /Das 12h às 22h/);
