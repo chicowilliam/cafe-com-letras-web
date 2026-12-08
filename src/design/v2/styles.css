@@ -463,27 +463,32 @@ body[data-v2] .v2-bar > .wrap + .wrap { margin-top: var(--s6); }
 /* Agenda principal. A ordem das informações acompanha a leitura também no mobile. */
 body[data-v2] .programa [data-agenda-month]:not([hidden]) ~ [data-agenda-month]:not([hidden]) { margin-top: var(--s6); }
 body[data-v2] .programa .agenda-month { padding-block: 0 var(--s3); border-bottom: 3px solid var(--color-palco); }
-body[data-v2] .programa .agenda .ev {
+body[data-v2] .agenda .ev-agenda {
   grid-template-columns: 3.5rem minmax(0, 1fr);
-  grid-template-areas: "data hora" "data titulo" "data categoria" "data couvert";
+  grid-template-areas: "data categoria" "data titulo" "data couvert";
   align-items: start;
   gap: var(--s1) var(--s4);
 }
-body[data-v2] .programa .ev .dia { grid-area: data; display: grid; gap: .3rem; }
-body[data-v2] .programa .ev .dia span { text-transform: capitalize; }
-body[data-v2] .programa .ev .hora { grid-area: hora; display: block; }
-body[data-v2] .programa .ev .ev-t { grid-area: titulo; overflow-wrap: anywhere; }
-body[data-v2] .programa .ev .k { grid-area: categoria; }
-body[data-v2] .programa .ev .k::before { flex: 0 0 8px; }
-body[data-v2] .programa .ev .couvert { grid-area: couvert; }
+body[data-v2] .ev-agenda .dia { grid-area: data; display: grid; gap: .3rem; }
+body[data-v2] .ev-agenda .dia span { text-transform: capitalize; }
+body[data-v2] .ev-agenda .hora { grid-area: hora; }
+body[data-v2] .programa .ev-agenda .hora { display: block; }
+@media (max-width: 767px) {
+  body[data-v2] .programa .agenda .ev-agenda { grid-template-areas: "data hora" "data categoria" "data titulo" "data couvert"; }
+}
+body[data-v2] .ev-agenda .ev-identidade { grid-area: titulo; min-width: 0; display: grid; gap: 3px; }
+body[data-v2] .ev-agenda .ev-complemento { font-size: 14px; line-height: 1.35; overflow-wrap: anywhere; }
+body[data-v2] .ev-agenda .k { grid-area: categoria; font-weight: 700; font-size: 14px; line-height: 1.35; }
+body[data-v2] .ev-agenda .k::before { content: none; }
+body[data-v2] .ev-agenda .couvert { grid-area: couvert; }
 @media (min-width: 768px) {
-  body[data-v2] .programa .agenda .ev {
-    grid-template-columns: 6rem 3.5rem minmax(0, 1fr) minmax(7rem, .45fr) 7rem;
-    grid-template-areas: "data hora titulo categoria couvert";
-    align-items: center;
-    column-gap: clamp(.75rem, 2vw, 2rem);
+  body[data-v2] .agenda .ev-agenda {
+    grid-template-columns: 5.25rem 3.25rem minmax(6rem,.27fr) minmax(0,1fr) 7rem;
+    grid-template-areas: "data hora categoria titulo couvert";
+    align-items: baseline;
+    column-gap: clamp(.65rem, 1.6vw, 1.5rem);
   }
-  body[data-v2] .programa .ev .dia { grid-template-columns: 3.25rem minmax(0, 1fr); align-items: baseline; gap: .55rem; }
+  body[data-v2] .ev-agenda .dia { grid-template-columns: 2.85rem minmax(0,1fr); align-items: baseline; gap: .4rem; }
 }
 body[data-v2] .programa [data-agenda-calendar] { max-width: 41rem; margin-block: 0 var(--s6); }
 body[data-v2] .programa .agenda-calendar-nav { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); margin-bottom: var(--s3); }

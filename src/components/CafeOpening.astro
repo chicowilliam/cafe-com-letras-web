@@ -29,12 +29,11 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
 
   <div class="opening-layout">
     <div class="opening-copy">
-      <p class="opening-kicker">Gastronomia · Música · Literatura · Artes visuais</p>
       <h1 id="cafe-opening-title">A vida <span>com cultura</span> <span>é melhor.</span></h1>
       <p class="opening-description">Bistrô, livraria, exposições e música ao vivo, de dia e à noite. Desde 1996 na Savassi, aberto todos os dias a partir das 12h.</p>
       <div class="opening-actions">
         <a href="/programacao/">Programação cultural</a>
-        <a href="/gastronomia/#cardapio">Conhecer o cardápio</a>
+        <a href="/gastronomia/#cardapio">Cardápio</a>
       </div>
     </div>
 
@@ -43,7 +42,6 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
         <h2 class="opening-kicker" id="opening-today-label">Hoje no Café</h2>
       </div>
       <div data-home="openingToday" set:html={renderTodayAtCafe(state, artists)} />
-      <a class="opening-directions" href="/casa/#visite">Como chegar</a>
     </aside>
     <button type="button" class="opening-pause" data-pause hidden>Pausar animações da abertura</button>
   </div>
@@ -124,7 +122,7 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
     color: var(--opening-amber);
   }
   .cafe-opening h1 {
-    margin: .24em 0 .29em;
+    margin: 0 0 .29em;
     font: italic 400 clamp(54px, 7vw, 132px)/.99 var(--f-texto);
     letter-spacing: -.04em;
     text-wrap: balance;
@@ -218,13 +216,6 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
     right: 0;
     top: .36em;
   }
-  .opening-directions {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    margin-top: 4px;
-    font-size: 14px;
-  }
   .opening-pause {
     position: absolute;
     inset: auto auto 12px var(--opening-gutter);
@@ -251,13 +242,12 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
       padding-bottom: max(30px, env(safe-area-inset-bottom));
     }
     .cafe-opening .opening-kicker { font-size: clamp(9px, 2.6vw, 11px); letter-spacing: .095em; text-wrap: pretty; }
-    .cafe-opening h1 { font-size: clamp(34px, 10.3vw, 66px); margin: .18em 0 .31em; text-wrap: pretty; }
+    .cafe-opening h1 { font-size: clamp(34px, 10.3vw, 66px); margin: 0 0 .31em; text-wrap: pretty; }
     .opening-description { font-size: 15px; line-height: 1.48; }
     .opening-actions { margin-top: 17px; }
     .opening-actions a { flex: 1 1 0; padding-inline: 9px; }
     .opening-today { margin-top: 13px; padding-right: 32px; }
     .opening-today-heading { justify-content: flex-start; }
-    .opening-directions { display: none; }
   }
   @media (prefers-reduced-motion: reduce) {
     .opening-frame, .opening-today :global(.opening-today-entry) { transition: none; }

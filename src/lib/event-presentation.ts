@@ -39,30 +39,39 @@ export function presentationCopy(eventType?: PresentationType, category?: string
   return { category: 'Música', cta: 'Sobre o evento' };
 }
 
-export function agendaTitle(name: string, eventType?: PresentationType, kind?: string, genres?: string) {
+export function agendaPresentation(name: string, eventType?: PresentationType, kind?: string, genres?: string) {
   const title = name.trim();
-  const book = title.match(/^lançamento do livro\s+["“‘'«](.+?)["”’'»](?:\s+(?:de\s+|[—–]\s*)(.+))?$/i);
-  if (book) return `Lançamento do livro ‘${book[1]}’${book[2] ? ` — ${book[2]}` : ''}`;
+  const book = title.match(/^lançamento do livro\s+["“‘'«](.+?)["”’'»](?:\s*,?\s+(?:de\s+|[—–]\s*)(.+))?$/i);
+  if (book) return { type: 'Lançamento de livro', title: `‘${book[1]}’${book[2] ? ` — ${book[2]}` : ''}` };
 
   const category = kind?.trim();
-  if (!eventType && /^exposição\b/i.test(category ?? '')) {
-    return /^exposição\b/i.test(title) ? title : `${category}: ${title}`;
-  }
-  if ((!eventType || eventType === 'Show') && /^bossa nova$/i.test(category ?? '')) {
-    return /\bbossa nova\b/i.test(title) ? title : `Bossa Nova: ${title}`;
-  }
-
   const type = presentationCopy(eventType, category, title, genres ?? '').category;
+  const without = (prefix: RegExp) => title.replace(prefix, '').trim() || title;
   if (type === 'DJ Set') {
-    if (/^DJ Set\s*:/i.test(title)) return title;
-    const artist = title.replace(/^DJs?\.?\s+|\s+DJs?\.?$/gi, '');
-    return `DJ Set: ${artist}`;
+    return { type, title: without(/^DJ Set\s*:\s*|^DJs?\.?\s+|\s+DJs?\.?$/gi) };
   }
   if (type === 'Piano Bar') {
-    return /^Piano Bar\b/i.test(title) ? title : `Piano Bar com ${title}`;
+    return { type, title: without(/^Piano Bar\s*(?::\s*|com\s+)/i) };
   }
   if (type === 'Show') {
-    return /^(?:Show\b|Bossa Nova\b)/i.test(title) ? title : `Show ao vivo: ${title}`;
+    return { type: 'Show ao vivo', title: without(/^Show(?: ao vivo)?(?:\s*:\s*|\s+com\s+)/i) };
   }
-  return title;
+  if (/^exposição\b/i.test(type)) {
+    return { type: 'Exposição', title: without(/^Exposição\s*:\s*/i) };
+  }
+  return { type: type === 'Música' && !category ? 'Evento' : type, title };
+}
+
+export function agendaSupplement(type: string, genre: string) {
+  const [category, ...description] = genre.split(' · ');
+  const normalize = (value: string) => value.toLocaleLowerCase('pt-BR');
+  const first = normalize(category ?? '');
+  const redundant = first === normalize(type)
+    || (type === 'DJ Set' && first === 'dj')
+    || (type === 'Show ao vivo' && first === 'show')
+    || (type === 'Piano Bar' && first === 'piano')
+    || (type === 'Lançamento de livro' && /^livros?$/.test(first));
+  if (redundant) return description.join(' · ');
+  if (description[0] && (normalize(description[0]) === first || normalize(description[0]).startsWith(first + ' '))) return description.join(' · ');
+  return genre === 'Música' && type === 'Evento' ? '' : genre;
 }

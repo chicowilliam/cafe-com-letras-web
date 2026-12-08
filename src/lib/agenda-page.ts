@@ -1,5 +1,5 @@
 import { isUpcoming } from './agenda-date';
-import { agendaEvent, SAVASSI, type StageArtist, type StageEvent } from './home-stage';
+import { agendaEvent, renderAgendaIdentity, SAVASSI, type StageArtist, type StageEvent } from './home-stage';
 
 const monthFormat = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const weekday = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', timeZone: 'UTC' });
@@ -31,10 +31,10 @@ export function renderAgenda(html: string, events: StageEvent[], artists: Map<nu
     const date = new Date(`${iso}T12:00:00Z`);
     const label = weekday.format(date).replace('.', '');
     const tag = details.href ? 'a' : 'div';
-    const row = `<li><${tag} class="ev${category === 'books' ? ' livros' : ''}" data-event-category="${category}" data-event-tags="${tags}" data-event-row data-event-day="${day}" data-event-start="${iso}T${event.calendar_time.slice(0, 2)}:${event.calendar_time.slice(2)}:00-03:00"${details.href ? ` href="${details.href}"` : ''}>
+    const row = `<li><${tag} class="ev ev-agenda${category === 'books' ? ' livros' : ''}" data-event-category="${category}" data-event-tags="${tags}" data-event-row data-event-day="${day}" data-event-start="${iso}T${event.calendar_time.slice(0, 2)}:${event.calendar_time.slice(2)}:00-03:00"${details.href ? ` href="${details.href}"` : ''}>
       <time class="dia" datetime="${iso}"><b>${day.slice(6)}</b><span>${label}</span></time>
-      <span class="hora">${details.time}</span><span class="ev-t">${details.title}</span>
-      <span class="info k">${genre}</span><span class="info couvert">${details.price}</span>
+      <span class="hora">${details.time}</span>${renderAgendaIdentity(details, genre)}
+      <span class="info couvert">${details.price}</span>
     </${tag}></li>`;
     if (!months.has(month)) months.set(month, []);
     months.get(month)!.push(row);

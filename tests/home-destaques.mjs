@@ -2,7 +2,7 @@
 // nunca à Programação geral. Show único → página do artista (mesmo link da agenda); festival → /festivais/<slug>/.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {agendaTitle,presentationCopy} from '../src/lib/event-presentation.ts';
+import {agendaPresentation,agendaSupplement,presentationCopy} from '../src/lib/event-presentation.ts';
 import {bhNow,homeSignature,pickHome,renderTodayAtCafe,renderV2Stage} from '../src/lib/home-stage.ts';
 
 const strip=s=>s.replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
@@ -100,15 +100,19 @@ const firstSaturday = todayAtCafe('2026-12-05T17:00:00Z', weekend);
 assert.match(firstSaturday, /data-opening-event="\d+" href="[^"]+">[\s\S]*?13h30[\s\S]*?data-opening-event="\d+" inert[\s\S]*?20h/);
 assert.equal((todayAtCafe('2026-12-05T21:00:00Z', weekend).match(/data-opening-event=/g) ?? []).length, 1);
 
-assert.equal(agendaTitle('Daydreaming', undefined, 'Jazz'), 'Show ao vivo: Daydreaming');
-assert.equal(agendaTitle('Choro Amoroso', undefined, 'Show'), 'Show ao vivo: Choro Amoroso');
-assert.equal(agendaTitle('Palomita DJ', undefined, 'DJ'), 'DJ Set: Palomita');
-assert.equal(agendaTitle('DJ Leo Oliveira', undefined, 'DJ'), 'DJ Set: Leo Oliveira');
-assert.equal(agendaTitle('DJ Set: Palomita', 'DJ Set'), 'DJ Set: Palomita');
-assert.equal(agendaTitle('Piano Bar com Emílio Castilho', 'Piano Bar'), 'Piano Bar com Emílio Castilho');
-assert.equal(agendaTitle('Emílio Castilho', 'Piano Bar'), 'Piano Bar com Emílio Castilho');
-assert.equal(agendaTitle('Lançamento do Livro "O Livro" de Ana', undefined, 'Livro'), 'Lançamento do livro ‘O Livro’ — Ana');
-assert.equal(agendaTitle('Lançamento do Livro "O Livro"', undefined, 'Livro'), 'Lançamento do livro ‘O Livro’');
-assert.equal(agendaTitle('Bossa Nova na Savassi', 'Show'), 'Bossa Nova na Savassi');
-assert.equal(agendaTitle('Re(parar)', undefined, 'Exposição'), 'Exposição: Re(parar)');
-assert.equal(agendaTitle('Atividade sem categoria'), 'Atividade sem categoria');
+for (const [name, eventType, kind, type, title] of [
+ ['Daydreaming', undefined, 'Jazz', 'Show ao vivo', 'Daydreaming'],
+ ['Choro Amoroso', undefined, 'Show', 'Show ao vivo', 'Choro Amoroso'],
+ ['Palomita DJ', undefined, 'DJ', 'DJ Set', 'Palomita'],
+ ['DJ Leo Oliveira', undefined, 'DJ', 'DJ Set', 'Leo Oliveira'],
+ ['DJ Set: Palomita', 'DJ Set', undefined, 'DJ Set', 'Palomita'],
+ ['Piano Bar com Emílio Castilho', 'Piano Bar', undefined, 'Piano Bar', 'Emílio Castilho'],
+ ['Lançamento do Livro "O Livro" de Ana', undefined, 'Livro', 'Lançamento de livro', '‘O Livro’ — Ana'],
+ ['Lançamento do Livro "O Livro"', undefined, 'Livro', 'Lançamento de livro', '‘O Livro’'],
+ ['Bossa Nova na Savassi', 'Show', undefined, 'Show ao vivo', 'Bossa Nova na Savassi'],
+ ['Re(parar)', undefined, 'Exposição', 'Exposição', 'Re(parar)'],
+ ['Atividade sem categoria', undefined, undefined, 'Evento', 'Atividade sem categoria'],
+]) assert.deepEqual(agendaPresentation(name, eventType, kind), {type, title});
+assert.equal(agendaSupplement('Show ao vivo', 'Bossa Nova · repertório de Marcos Valle'), 'Bossa Nova · repertório de Marcos Valle');
+assert.equal(agendaSupplement('DJ Set', 'DJ · jazz e música eletrônica'), 'jazz e música eletrônica');
+assert.equal(agendaSupplement('Piano Bar', 'Piano Bar'), '');

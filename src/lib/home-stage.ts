@@ -4,7 +4,7 @@ export { bhNow } from './agenda-date.ts';
 // Usado no build (HTML inicial) e no navegador (virada da meia-noite sem novo deploy).
 import profilesRaw from '../data/artist-profiles.json' with { type: 'json' };
 import highlightsRaw from '../data/home-highlights.json' with { type: 'json' };
-import { agendaTitle, isPresentationType, presentationCopy } from './event-presentation.ts';
+import { agendaPresentation, agendaSupplement, isPresentationType, presentationCopy } from './event-presentation.ts';
 import { coverCredit, currentExhibition, currentReparar } from './home-exhibitions.ts';
 import type { CalendarEvent } from './types';
 
@@ -65,16 +65,28 @@ export function agendaEvent(event: StageEvent, artist?: StageArtist) {
   const name = artist?.artist_name.trim() || 'Programação do Café';
   const profile = profiles.get(event.calendar_artist);
   const genre = category(event, name);
+  const presentation = artist?.artist_name.trim()
+    ? agendaPresentation(name, event.calendar_type, profile?.kind, profile?.genres)
+    : { type: 'Evento', title: name };
+  const editorialGenre = profile && genre === profile.kind && presentation.type !== 'Lançamento de livro' && profile.genres
+    ? `${genre} · ${profile.genres}`
+    : genre;
   const classification = `${genre} ${name}`.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
   const kind = isBook(name) || /livro/.test(genre.toLowerCase()) ? 'books'
     : /\bdjs?\b/.test(classification) ? 'dj' : /\bpiano\b/.test(classification) ? 'piano'
     : /chor(o|inho|osas)/.test(classification) ? 'choro' : /bossa/.test(classification) ? 'bossa'
     : /jazz/.test(classification) ? 'jazz' : 'music';
   return {
-    title: esc(artist?.artist_name.trim() ? agendaTitle(name, event.calendar_type, profile?.kind, profile?.genres) : name), genre: esc(genre), category: kind,
+    title: esc(presentation.title), type: esc(presentation.type), genre: esc(editorialGenre), category: kind,
     href: profiles.has(event.calendar_artist) ? link(event) : '',
     time: hour(event.calendar_time), price: esc(couvert(event.calendar_price)),
   };
+}
+
+export function renderAgendaIdentity(details: ReturnType<typeof agendaEvent>, genre = details.genre) {
+  const context = details.genre.startsWith(genre + ' · ') ? details.genre : genre;
+  const supplement = agendaSupplement(details.type, context) || agendaSupplement(details.type, details.genre);
+  return `<span class="info k">${details.type}</span><span class="ev-identidade"><span class="ev-t">${details.title}</span>${supplement ? `<span class="info ev-complemento">${supplement}</span>` : ''}</span>`;
 }
 
 export interface HomeState { today: string; openingEvents: StageEvent[]; musicHighlights: StageEvent[]; featured?: StageEvent; music?: StageEvent; next: StageEvent[]; week: StageEvent[] }
@@ -250,12 +262,12 @@ function renderV2Exhibition(day: string) {
 export function renderV2Week(state: HomeState, artists: Map<number, StageArtist>) {
   return state.week.map(event => {
     const raw = artists.get(event.calendar_artist)?.artist_name ?? 'Programação do Café';
-    const time = hour(event.calendar_time);
-    return `<li class="ev-item"><a class="ev${isBook(raw) ? ' livros' : ''}${event.calendar_date === state.today ? ' hoje-ev' : ''}" href="${link(event)}">
+    const details = agendaEvent(event, artists.get(event.calendar_artist));
+    const time = details.time;
+    return `<li class="ev-item"><a class="ev ev-agenda${isBook(raw) ? ' livros' : ''}${event.calendar_date === state.today ? ' hoje-ev' : ''}" href="${link(event)}">
       <span class="dia"><b>${Number(event.calendar_date.slice(6))}</b><span>${shortWeekdays[weekday(event.calendar_date)]}</span></span>
-      <span class="hora">${time}</span><span class="ev-t">${agendaEvent(event, artists.get(event.calendar_artist)).title}</span>
-      <span class="info k">${esc(category(event, raw))}</span>
-      <span class="info"><span class="hora-m">${time} </span>${esc(couvert(event.calendar_price))}</span>
+      <span class="hora">${time}</span>${renderAgendaIdentity(details)}
+      <span class="info couvert"><span class="hora-m">${time} </span>${details.price}</span>
     </a></li>`;
   }).join('') || '<li>Sem programação confirmada nos próximos dias.</li>';
 }
