@@ -38,3 +38,31 @@ export function presentationCopy(eventType?: PresentationType, category?: string
   }
   return { category: 'Música', cta: 'Sobre o evento' };
 }
+
+export function agendaTitle(name: string, eventType?: PresentationType, kind?: string, genres?: string) {
+  const title = name.trim();
+  const book = title.match(/^lançamento do livro\s+["“‘'«](.+?)["”’'»](?:\s+(?:de\s+|[—–]\s*)(.+))?$/i);
+  if (book) return `Lançamento do livro ‘${book[1]}’${book[2] ? ` — ${book[2]}` : ''}`;
+
+  const category = kind?.trim();
+  if (!eventType && /^exposição\b/i.test(category ?? '')) {
+    return /^exposição\b/i.test(title) ? title : `${category}: ${title}`;
+  }
+  if ((!eventType || eventType === 'Show') && /^bossa nova$/i.test(category ?? '')) {
+    return /\bbossa nova\b/i.test(title) ? title : `Bossa Nova: ${title}`;
+  }
+
+  const type = presentationCopy(eventType, category, title, genres ?? '').category;
+  if (type === 'DJ Set') {
+    if (/^DJ Set\s*:/i.test(title)) return title;
+    const artist = title.replace(/^DJs?\.?\s+|\s+DJs?\.?$/gi, '');
+    return `DJ Set: ${artist}`;
+  }
+  if (type === 'Piano Bar') {
+    return /^Piano Bar\b/i.test(title) ? title : `Piano Bar com ${title}`;
+  }
+  if (type === 'Show') {
+    return /^(?:Show\b|Bossa Nova\b)/i.test(title) ? title : `Show ao vivo: ${title}`;
+  }
+  return title;
+}

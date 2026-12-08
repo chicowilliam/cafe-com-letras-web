@@ -196,7 +196,7 @@ body[data-v2] .ev:hover .ev-t{text-decoration:underline;text-decoration-thicknes
 body[data-v2] .ev .dia{grid-row:span 3;font-family:var(--f-display);line-height:1}
 body[data-v2] .ev .dia b{display:block;font-size:34px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 body[data-v2] .ev .dia span{font-size:14px;font-weight:600;color:var(--texto-2)}
-body[data-v2] .ev-t{font-family:var(--f-display);font-weight:700;font-size:20px;line-height:1.2;letter-spacing:-.01em}
+body[data-v2] .ev-t{min-width:0;overflow-wrap:anywhere;font-family:var(--f-display);font-weight:700;font-size:20px;line-height:1.2;letter-spacing:-.01em}
 body[data-v2] .ev .info{font-family:var(--f-display);font-size:15px;color:var(--texto-2);font-variant-numeric:tabular-nums}
 body[data-v2] .ev .k{display:inline-flex;align-items:center;gap:6px}
 body[data-v2] .ev .k::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--palco)}

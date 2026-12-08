@@ -27,15 +27,13 @@ export function renderAgenda(html: string, events: StageEvent[], artists: Map<nu
     const old = editorial.get(key(day, event.calendar_time, details.href));
     const category = old?.match(/data-event-category="([^"]+)"/)?.[1] ?? details.category;
     const tags = old?.match(/data-event-tags="([^"]+)"/)?.[1] ?? '';
-    const title = (old?.match(/class="ev-t">([\s\S]*?)<\/span><span class="info k">/)?.[1] ?? details.title)
-      .replace(/\s*<span class="tag"[^>]*>·\s*\d{2}\/\d{2}\/\d{4}<\/span>/g, '');
     const genre = old?.match(/class="info k">(?:<span class="dot"[^>]*><\/span>)?([^<]*)<\/span>/)?.[1] ?? details.genre;
     const date = new Date(`${iso}T12:00:00Z`);
     const label = weekday.format(date).replace('.', '');
     const tag = details.href ? 'a' : 'div';
     const row = `<li><${tag} class="ev${category === 'books' ? ' livros' : ''}" data-event-category="${category}" data-event-tags="${tags}" data-event-row data-event-day="${day}" data-event-start="${iso}T${event.calendar_time.slice(0, 2)}:${event.calendar_time.slice(2)}:00-03:00"${details.href ? ` href="${details.href}"` : ''}>
       <time class="dia" datetime="${iso}"><b>${day.slice(6)}</b><span>${label}</span></time>
-      <span class="hora">${details.time}</span><span class="ev-t">${title}</span>
+      <span class="hora">${details.time}</span><span class="ev-t">${details.title}</span>
       <span class="info k">${genre}</span><span class="info couvert">${details.price}</span>
     </${tag}></li>`;
     if (!months.has(month)) months.set(month, []);

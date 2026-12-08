@@ -4,7 +4,7 @@ export { bhNow } from './agenda-date.ts';
 // Usado no build (HTML inicial) e no navegador (virada da meia-noite sem novo deploy).
 import profilesRaw from '../data/artist-profiles.json' with { type: 'json' };
 import highlightsRaw from '../data/home-highlights.json' with { type: 'json' };
-import { isPresentationType, presentationCopy } from './event-presentation.ts';
+import { agendaTitle, isPresentationType, presentationCopy } from './event-presentation.ts';
 import { coverCredit, currentExhibition, currentReparar } from './home-exhibitions.ts';
 import type { CalendarEvent } from './types';
 
@@ -62,7 +62,8 @@ const hasPrice = (price: string) => /\d|gratuit|livre/i.test(price);
 const couvert = (price: string) => /^R\$/.test(price.trim()) ? `Couvert ${price.trim()}` : price.trim().replace(/^\.$/, '');
 
 export function agendaEvent(event: StageEvent, artist?: StageArtist) {
-  const name = artist?.artist_name ?? 'Programação do Café';
+  const name = artist?.artist_name.trim() || 'Programação do Café';
+  const profile = profiles.get(event.calendar_artist);
   const genre = category(event, name);
   const classification = `${genre} ${name}`.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
   const kind = isBook(name) || /livro/.test(genre.toLowerCase()) ? 'books'
@@ -70,7 +71,7 @@ export function agendaEvent(event: StageEvent, artist?: StageArtist) {
     : /chor(o|inho|osas)/.test(classification) ? 'choro' : /bossa/.test(classification) ? 'bossa'
     : /jazz/.test(classification) ? 'jazz' : 'music';
   return {
-    title: esc(name), genre: esc(genre), category: kind,
+    title: esc(artist?.artist_name.trim() ? agendaTitle(name, event.calendar_type, profile?.kind, profile?.genres) : name), genre: esc(genre), category: kind,
     href: profiles.has(event.calendar_artist) ? link(event) : '',
     time: hour(event.calendar_time), price: esc(couvert(event.calendar_price)),
   };
@@ -257,7 +258,7 @@ export function renderV2Week(state: HomeState, artists: Map<number, StageArtist>
     const time = hour(event.calendar_time);
     return `<li class="ev-item"><a class="ev${isBook(raw) ? ' livros' : ''}${event.calendar_date === state.today ? ' hoje-ev' : ''}" href="${link(event)}">
       <span class="dia"><b>${Number(event.calendar_date.slice(6))}</b><span>${shortWeekdays[weekday(event.calendar_date)]}</span></span>
-      <span class="hora">${time}</span><span class="ev-t">${esc(displayName(raw))}</span>
+      <span class="hora">${time}</span><span class="ev-t">${agendaEvent(event, artists.get(event.calendar_artist)).title}</span>
       <span class="info k">${esc(category(event, raw))}</span>
       <span class="info"><span class="hora-m">${time} </span>${esc(couvert(event.calendar_price))}</span>
     </a></li>`;
