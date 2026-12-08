@@ -1,3 +1,4 @@
+import {galleryVisitCopy,renderGallerySection} from '../src/lib/home-culture.ts';
 // Destaques "Em cartaz" da home: cada card leva a uma página sobre o próprio conteúdo do destaque,
 // nunca à Programação geral. Show único → página do artista (mesmo link da agenda); festival → /festivais/<slug>/.
 import assert from 'node:assert/strict';
@@ -116,3 +117,12 @@ for (const [name, eventType, kind, type, title] of [
 assert.equal(agendaSupplement('Show ao vivo', 'Bossa Nova · repertório de Marcos Valle'), 'Bossa Nova · repertório de Marcos Valle');
 assert.equal(agendaSupplement('DJ Set', 'DJ · jazz e música eletrônica'), 'jazz e música eletrônica');
 assert.equal(agendaSupplement('Piano Bar', 'Piano Bar'), '');
+
+const galleryInDecember = renderGallerySection('20261208');
+assert.match(galleryInDecember, /Galeria Sopro/);
+assert.match(galleryInDecember, /\/artistas\/vini-souza\/[\s\S]+\/exposicoes\/para-eu-nao-me-doer\//);
+assert.ok(galleryInDecember.includes(galleryVisitCopy));
+assert.match(galleryInDecember, /\/programacao\/#em-cartaz/);
+assert.doesNotMatch(renderGallerySection('20270119'), /id="exposicao-atual"/);
+assert.match(renderGallerySection('20270121'), /id="exposicao-atual">Em exposição[\s\S]+Para eu Não Me Doer/);
+assert.equal(renderGallerySection('20270322'), '');

@@ -3,4 +3,4 @@ import {renderGallerySection} from '../lib/home-culture';
 import {bhNow} from '../lib/agenda-date';
 const today=process.env.CONTENT_DATE??bhNow().day;
 ---
-<section aria-label="Exposições" class="secao pedra exposicoes-home" id="em-cartaz" data-home="gallerysection" data-home-sig={today} set:html={renderGallerySection(today)} />
+<section aria-labelledby="t-cartaz" class="secao galeria-sopro exposicoes-home" id="em-cartaz" data-home="gallerysection" data-home-sig={today} set:html={renderGallerySection(today)} />

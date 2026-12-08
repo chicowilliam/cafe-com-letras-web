@@ -36,7 +36,7 @@ import livraria from '../design/v2/livraria.html?raw';
 import casa from '../design/v2/casa.html?raw';
 import celularRaw from '../design/claude/celular.html?raw';
 // custom: página gerada a partir dos dados (ex.: /artistas/<slug>/), com o mesmo cabeçalho, estilos e scripts.
-interface Custom {key:string;title:string;description:string;path:string;html:string}
+interface Custom {key:string;title:string;seoTitle?:string;description:string;path:string;html:string}
 interface Props {name?:string;custom?:Custom;documentTitle?:string}
 const {name='index',custom,documentTitle}=Astro.props;
 const titles:Record<string,WhatsAppContext>={index:'Home',gastronomia:'Gastronomia',programacao:'Programação',evento:'Evento',livraria:'Livraria',casa:'A Casa',celular:'Home no celular'};
@@ -67,7 +67,7 @@ const v2Design=!documentTitle&&((custom?.key.startsWith('artista')||custom?.key=
 const celular=mesa(dynamicHome(celularRaw));
 const gastronomiaPage=mesa(gastronomia);
 const content:Record<string,string>={index:home,gastronomia:gastronomiaPage,programacao:name==='programacao'?renderAgenda(programacao,publicData.events,homeArtists,homeState.today):programacao,evento,livraria,casa,celular};
-const title='Café com Letras · '+(documentTitle??custom?.title??titles[name]);
+const title=custom?.seoTitle??('Café com Letras · '+(documentTitle??custom?.title??titles[name]));
 const description=documentTitle??custom?.description??descriptions[name];
 const canonical='https://cafecomletras.com.br'+(custom?custom.path:['index','celular'].includes(name)?'/':'/'+name+'/');
 const base=pages.find(p=>p.key==='savassi-desktop')!;
