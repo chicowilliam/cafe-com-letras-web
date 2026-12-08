@@ -25,7 +25,7 @@ const when=next?`<div class="gap-[20px]" style="background:var(--color-palco);co
    <div><div class="tag" style="opacity:.75">Horário</div><div class="mt-[6px]" style="font-weight:700;font-size:20px">${shortTime(next.calendar_time)}</div></div>
    <div><div class="tag" style="opacity:.75">${/gratuit/i.test(next.calendar_price)?'Entrada':'Couvert'}</div><div class="mt-[6px]" style="font-weight:700;font-size:20px">${price(next.calendar_price)}</div></div>
   </div>
-  <div class="acts"><a class="btn palco" href="https://reservation.getin.app/36qBovkN?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRleAVuqRlleHRuA2FlbQIxMQBwZG9mAmZkaWQWUSprkyoRb8PZn_lrfI4UitinV6V4UHNydGMGYXBwX2lkDzEyNDAyNDU3NDI4NzQxNAABp3OtnfkFWrddmH6vz1lHWFMNHRadofO9_j-0MJiUF2jYwv61asJeZZDc2fT6_aem_9Z7Y5oVvOBGYougNCU8vKg">Reservar mesa</a><a class="btn" href="/programacao/">Ver a programação</a></div>`
+  <div class="acts"><a class="btn palco" href="https://reservation.getin.app/36qBovkN?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAdGRleAVuqRlleHRuA2FlbQIxMQBwZG9mAmZkaWQWUSprkyoRb8PZn_lrfI4UitinV6V4UHNydGMGYXBwX2lkDzEyNDAyNDU3NDI4NzQxNAABp3OtnfkFWrddmH6vz1lHWFMNHRadofO9_j-0MJiUF2jYwv61asJeZZDc2fT6_aem_9Z7Y5oVvOBGYougNCU8vKg">Reservas</a><a class="btn" href="/programacao/">Ver a programação</a></div>`
  :ex?`<div style="background:var(--color-palco);color:#fff;padding:28px">
    <div class="tag" style="opacity:.75">${contentDay<ex.start?'Exposição em breve':'Exposição em cartaz'}</div>
    <div class="mt-[6px]" style="font-weight:700;font-size:26px">${escapeHTML(ex.title)}</div>
@@ -59,7 +59,7 @@ if (bookLaunch) {
     <div><dt>Horário</dt><dd>${shortTime(next.calendar_time)}</dd></div>
     ${bookPrice ? `<div><dt>${/gratuit/i.test(next.calendar_price) ? 'Entrada' : 'Couvert'}</dt><dd>${bookPrice}</dd></div>` : ''}
   </dl>
-  <div class="acts"><a class="btn palco" href="${escapeHTML(reservationUrl)}">Reservar mesa</a><a class="btn" href="/programacao/">Ver a programação</a></div>` : when;
+  <div class="acts"><a class="btn palco" href="${escapeHTML(reservationUrl)}">Reservas</a><a class="btn" href="/programacao/">Ver a programação</a></div>` : when;
   content = `<div>
     <p class="rotulo cor-palco">Lançamento de livro</p>
     <h1>${escapeHTML(bookTitle)}</h1>

@@ -74,7 +74,8 @@ for (const category of ['all', 'dj', 'books']) {
 }
 assert.ok(agenda.includes('id="agenda"'));
 assert.ok(casa.includes('id="visite"'));
-assert.match(casa, /<template>\s*<iframe src="https:\/\/www\.google\.com\/maps\?/);
+assert.doesNotMatch(casa, /data-visit-map|Carregar mapa|maps[^"]*output=embed/);
+assert.match(casa, /href="https:\/\/www\.google\.com\/maps\/search\/[^"]+"[^>]*>Como chegar<\/a>/);
 assert.ok(casa.includes('href="https://clubedejazzdocafe.com"'));
 assert.ok(casa.includes('href="https://www.instagram.com/ototoibardediscos/"'));
 assert.ok(casa.includes('href="https://www.savassifestival.com.br/"'));

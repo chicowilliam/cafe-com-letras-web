@@ -71,7 +71,7 @@ const headingId = upcoming ? 't-prox' : 't-rec';
         <p class="tag">{upcoming ? 'Agenda da livraria' : 'Passaram por aqui'}</p>
         <h2 class="h2" id={headingId}>{upcoming ? 'Próximos lançamentos' : 'Lançamentos recentes'}</h2>
       </div>
-      {upcoming && <a class="btn" data-book-reserve hidden={!rows.length} href={reservationUrl} target="_blank" rel="noopener noreferrer">Reservar lugar</a>}
+      {upcoming && <a class="btn" data-book-reserve hidden={!rows.length} href={reservationUrl} target="_blank" rel="noopener noreferrer">Reservas</a>}
     </div>
     {upcoming && <p data-book-empty hidden={!!rows.length}>Ainda não há próximos lançamentos confirmados.</p>}
     <ul class="livraria-lista" data-book-list={group} data-book-day={today}>

@@ -509,7 +509,9 @@ body[data-v2] .galeria-sopro a:focus-visible { outline-color:var(--sopro-amarelo
 
 body[data-v2] .v2-visit-actions { display: flex; flex-wrap: wrap; gap: var(--s4); align-items: center; }
 body[data-v2] .v2-visit .item { border-color: rgba(255,255,255,.2); }
-body[data-v2] .v2-visit .visit-map { min-height: 0; background: transparent; }
+body[data-v2] .v2-visit-actions .btn { border-radius:12px; }
+body[data-v2] .v2-visit-actions .btn-2 { border-color:currentColor; color:inherit; }
+body[data-v2] .v2-visit-actions .btn-2:hover { background:var(--papel); border-color:var(--papel); color:var(--tinta); }
 body[data-v2] #t-news + p { margin-top: var(--s3); }
 body[data-v2] .whatsapp-contact { background: var(--tinta); font-family: var(--f-display); }
 @media (max-width: 420px) {
