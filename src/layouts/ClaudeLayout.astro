@@ -102,6 +102,7 @@ const [booksBeforeUpcoming,booksBeforeClubs,booksAfterClubs,booksAfterRecent]=ad
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   {v2Home && <meta name="theme-color" content={openingInk} />}
+  {v2Home && <style is:inline media="(max-width: 767px)">html[data-cafe-home] { background-color: var(--opening-ink); }</style>}
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta name="robots" content={production&&!documentTitle&&!['celular','evento'].includes(name)?'index, follow, max-image-preview:large':'noindex, nofollow'} />

@@ -247,20 +247,19 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
   .cafe-opening :is(a, button):focus-visible { outline: 2px solid var(--opening-cream); outline-offset: 3px; }
 
   @media (max-width: 767px) {
-    :global(html[data-cafe-home]) { background: var(--opening-ink); }
-    .cafe-opening { min-height: max(100dvh, calc(100svh + clamp(24px, 4svh, 40px))); }
-    .opening-film { top: env(safe-area-inset-top); bottom: auto; height: clamp(337px, 66svh, 615px); }
+    .cafe-opening { min-height: 100vh; min-height: max(100lvh, calc(100dvh + 12px)); }
+    .cafe-opening::after { content: none; }
     .opening-film::after {
-      background: linear-gradient(180deg, rgb(19 16 14 / .78), transparent 26%, transparent 51%, var(--opening-ink));
+      background: linear-gradient(180deg, var(--opening-ink) env(safe-area-inset-top), rgb(19 16 14 / .38) 15%, transparent 30%, rgb(19 16 14 / .78) 75%, var(--opening-ink));
     }
     .opening-layout {
       grid-template-columns: minmax(0, 1fr);
-      padding-top: calc(env(safe-area-inset-top) + clamp(282px, 49svh, 488px));
-      padding-bottom: max(38px, env(safe-area-inset-bottom));
+      padding-top: calc(env(safe-area-inset-top) + clamp(250px, 52svh, 500px));
+      padding-bottom: max(28px, calc(env(safe-area-inset-bottom) + 16px), calc(100lvh - 100dvh + 16px));
     }
     .cafe-opening .opening-kicker { font-size: clamp(9px, 2.6vw, 11px); letter-spacing: .095em; text-wrap: pretty; }
     .cafe-opening h1 { font-size: clamp(34px, 10.3vw, 66px); margin: 0 0 .31em; text-wrap: pretty; }
-    .opening-description { font-size: 15px; line-height: 1.48; }
+    .opening-description { display: none; }
     .opening-actions { margin-top: 17px; }
     .opening-actions a { flex: 1 1 0; padding-inline: 9px; }
     .opening-today { margin-top: 13px; padding-right: 32px; }

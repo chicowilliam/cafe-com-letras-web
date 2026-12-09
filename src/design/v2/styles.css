@@ -654,6 +654,12 @@ body[data-v2] .topo[data-opening-header] :is(.btn-p, .delivery-d, .acoes a):hove
   body[data-v2] .topo[data-opening-header] .wrap { min-height: max(72px, calc(60px + env(safe-area-inset-top))); gap: 9px; }
   body[data-v2] .topo[data-opening-header] .marca img { height: clamp(33px, 9.7vw, 41px); }
 }
+@media (max-width: 767px) {
+  body[data-v2] .topo[data-opening-header] .marca img { height: clamp(30px, 8.73vw, 37px); }
+  body[data-v2] .topo[data-opening-header] a.btn-p { min-height: 44px; padding-inline: 9px; font-size: 13px; }
+  body[data-v2] .topo[data-opening-header] .wrap .menu-m > summary[aria-controls] { border: 0; background: transparent; }
+  body[data-v2] .topo[data-opening-header] .menu-m > summary .abrir { width: 22px; height: 22px; stroke-width: 1.5; }
+}
 body[data-v2] .topo[data-opening-header]:not([data-past-opening], :has(.menu-m[open])) :focus-visible {
   outline-color: #f8eedb;
 }
