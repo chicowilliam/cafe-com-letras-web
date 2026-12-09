@@ -467,5 +467,17 @@
     "slug": "contraponto-de-encontro-noites-brancas",
     "kind": "Livro",
     "genres": "clube de leitura · “Noites Brancas”"
+  },
+  {
+    "artistId": 1545,
+    "slug": "clube-de-leitura-mulherio-armarios-vazios",
+    "kind": "Livro",
+    "genres": "clube de leitura · “Armários Vazios”"
+  },
+  {
+    "artistId": 1546,
+    "slug": "clube-de-leitura-mulherio-a-arvore-mais-sozinha-do-mundo",
+    "kind": "Livro",
+    "genres": "clube de leitura · “A árvore mais sozinha do mundo”"
   }
 ]
