@@ -123,7 +123,6 @@ body[data-v2] .zap .txt{display:none}
 
 /* ---------- abertura: No palco / À mesa ---------- */
 body[data-v2] .abertura{display:grid;grid-template-columns:minmax(0,1fr)}
-@media (min-width:1024px){body[data-v2] .abertura{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
 body[data-v2] .no-palco{background:var(--palco);color:#fff;padding:var(--s6) var(--gutter) var(--s7);display:grid;gap:var(--s5)}
 body[data-v2] .no-palco .titulo-bloco{white-space:nowrap}
 body[data-v2] .no-palco .titulo-bloco .meta{
@@ -175,8 +174,34 @@ body[data-v2] .menu-cursos dt{font:700 15px/1.4 var(--f-display);color:var(--pap
 body[data-v2] .menu-cursos dt::after{content:": "}
 body[data-v2] .na-mesa .rodape-bloco{margin-top:auto;display:flex;gap:var(--s4);flex-wrap:wrap;align-items:center}
 @media (min-width:1024px){
-  body[data-v2] .abertura .na-mesa:not(:has(.opcao-almoco)) .lista-mesa{margin-top:auto}
-  body[data-v2] .abertura .na-mesa:not(:has(.opcao-almoco)) .rodape-bloco{margin-block:0 auto}
+  body[data-v2] .abertura{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:auto 1fr auto;
+    row-gap:var(--s5);
+  }
+  body[data-v2] .abertura > :is(.na-mesa,.no-palco){
+    display:grid;
+    grid-row:1 / span 3;
+    grid-template-rows:subgrid;
+    min-width:0;
+  }
+  body[data-v2] .abertura > .no-palco{background:#7E2E3B}
+  body[data-v2] .abertura .palco-editorial{display:contents}
+  body[data-v2] .abertura :is(.lista-mesa,.palco-corpo,.palco-editorial > .pilha){
+    grid-row:2;
+    align-self:center;
+    min-width:0;
+  }
+  body[data-v2] .abertura .palco-corpo{align-items:center}
+  body[data-v2] .abertura .na-mesa .rodape-bloco,
+  body[data-v2] .abertura > .no-palco::after{
+    grid-row:3;
+    min-height:44px;
+    margin:0;
+  }
+  body[data-v2] .abertura > .no-palco::after{content:""}
+  body[data-v2] .abertura .no-palco .ev-nome{font-size:clamp(36px,3.4vw,52px);overflow-wrap:anywhere}
+  body[data-v2] .abertura .no-palco .palco-corpo .meta{color:#F1D5DA;opacity:1}
 }
 
 /* ---------- agenda ---------- */
