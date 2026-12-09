@@ -1,3 +1,4 @@
+import { renderGalleryHeading } from './home-culture';
 import { isUpcoming } from './agenda-date';
 import { agendaEvent, renderAgendaIdentity, SAVASSI, type StageArtist, type StageEvent } from './home-stage';
 
@@ -44,6 +45,7 @@ export function renderAgenda(html: string, events: StageEvent[], artists: Map<nu
     return `<div data-agenda-month><h3 class="h3 agenda-month">${label}</h3><ul class="agenda">${rows.join('')}</ul></div>`;
   }).join('');
   return (html.slice(0, start) + groups + '</div></div>' + html.slice(end))
+    .replace('<!--galeria-sopro-heading-->', renderGalleryHeading())
     .replace('<h2 class="h2">Agenda</h2>', '<h2 class="h2" id="t-agenda">Agenda</h2>')
     .replace('<a class="chip" href="/cardapiodigital/#part2">Ver em calendário</a>', '<a class="chip" data-agenda-view href="/cardapiodigital/#part2">Ver em calendário</a>')
     .replace('<div data-agenda="" id="agenda">', `<div data-agenda="" data-agenda-from="${today}" id="agenda"><div data-agenda-calendar hidden></div>`)

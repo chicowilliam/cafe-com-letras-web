@@ -3,10 +3,8 @@ import { esc } from './home-feature-media.ts';
 
 export const galleryVisitCopy = 'Na Galeria Sopro, nas paredes do Café, aberta todos os dias no horário da casa.';
 
-export function renderGallerySection(day: string) {
-  const {current, upcoming} = exhibitionSchedule(day);
-  if (!current && !upcoming) return '';
-  return `<div class="wrap"><header class="exposicoes-titulo">
+export function renderGalleryHeading() {
+  return `<header class="exposicoes-titulo">
     <p class="meta sopro-rotulo">Exposições · Artes visuais</p>
     <h2 class="sopro-marca" id="t-cartaz">
       <span class="sr">Galeria Sopro</span>
@@ -15,7 +13,13 @@ export function renderGallerySection(day: string) {
     </h2>
     <p class="sopro-apoio">Para ver devagar.</p>
     <div class="sopro-estrelas" aria-hidden="true"><span></span><span></span></div>
-    </header>${[current, upcoming].map((ex, index) => {
+    </header>`;
+}
+
+export function renderGallerySection(day: string) {
+  const {current, upcoming} = exhibitionSchedule(day);
+  if (!current && !upcoming) return '';
+  return `<div class="wrap">${renderGalleryHeading()}${[current, upcoming].map((ex, index) => {
     if (!ex) return '';
     const solo = 'credit' in ex;
     const item = solo ? undefined : coverCredit(ex);

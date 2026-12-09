@@ -507,6 +507,10 @@ body[data-v2] .galeria-sopro a:focus-visible { outline-color:var(--sopro-amarelo
   .galeria-sopro .exposicao-proxima .exposicao-conteudo { grid-template-columns:minmax(0,288px) minmax(0,1fr); }
 }
 
+body[data-v2] #em-cartaz.galeria-sopro .tag { color:var(--sopro-amarelo); }
+body[data-v2] #em-cartaz.galeria-sopro .grid2 > * { min-width:0; }
+body[data-v2] #em-cartaz.galeria-sopro .grid2 img { height:auto; aspect-ratio:3 / 2; }
+
 body[data-v2] .v2-visit-actions { display: flex; flex-wrap: wrap; gap: var(--s4); align-items: center; }
 body[data-v2] .v2-visit .item { border-color: rgba(255,255,255,.2); }
 body[data-v2] .v2-visit-actions .btn { border-radius:12px; }
