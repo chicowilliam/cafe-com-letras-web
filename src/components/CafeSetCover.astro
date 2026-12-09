@@ -1,14 +1,17 @@
 ---
 import type { CafeSet } from '../lib/cafe-sets';
-const { set } = Astro.props as { set: CafeSet };
+const { set, compact = false } = Astro.props as { set: CafeSet; compact?: boolean };
 const colors = ['#762e3c','#804729','#624035','#774518'];
 const color = colors[Array.from(set.id).reduce((total,char) => total + char.codePointAt(0)!, 0) % colors.length]!;
+const mark = set.series === '30-anos' ? '30' : set.series === 'jazz-remixed' ? 'JR' : '';
 const label = set.series === '30-anos' ? '30 anos do Café' : set.series === 'jazz-remixed' ? 'Jazz Remixed · Savassi Festival' : 'Sets do Café';
 ---
-<span class:list={['set-cover',set.series]} style={{'--set-cover-color':color}} aria-hidden="true">
-  <span>{label}{set.edition && <><br />{set.edition}</>}</span>
-  <strong>{set.dj}</strong>
-</span>
+{compact
+  ? <span class:list={['set-cover','compact',set.series]} style={{'--set-cover-color':color}} aria-hidden="true"><strong>{mark}</strong></span>
+  : <span class:list={['set-cover',set.series]} style={{'--set-cover-color':color}} aria-hidden="true">
+    <span>{label}{set.edition && <><br />{set.edition}</>}</span>
+    <strong>{set.dj}</strong>
+  </span>}
 <style>
 .set-cover { position:relative; isolation:isolate; display:flex; flex-direction:column; justify-content:space-between; overflow:hidden; aspect-ratio:1; padding:8%; background:var(--set-cover-color); color:#fff2dc; font-family:var(--f-display); line-height:1.15; }
 .set-cover::before { content:''; position:absolute; z-index:-1; inset:-18% -37% 25% 12%; background:url('/design-v2/sets-anel.png') center / contain no-repeat; opacity:.24; }
@@ -16,4 +19,7 @@ const label = set.series === '30-anos' ? '30 anos do Café' : set.series === 'ja
 .set-cover strong { font-size:.9em; overflow-wrap:anywhere; }
 .set-cover[class~="30-anos"] { background:#171614; color:#f2d592; }
 .set-cover.jazz-remixed { background:#293b9c; }
+.set-cover.compact { justify-content:center; align-items:center; }
+.set-cover.compact::before { inset:-30% -60% 10% 0; }
+.set-cover.compact strong { font-size:2em; letter-spacing:.02em; }
 </style>

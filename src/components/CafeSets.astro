@@ -52,7 +52,7 @@ const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
         : <h2 class="rotulo sets-list-title">Do mais novo ao mais antigo</h2>}
       <ul class="sets-list">
         {listing.map(item => <li data-set-player>
-          <CafeSetCover set={item} />
+          <CafeSetCover set={item} compact />
           <div class="set-list-name">
             <strong>{item.dj}</strong>
             <p><a href={urlFor(item)}>{item.title}</a></p>
@@ -138,6 +138,7 @@ const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
 .set-feature { display:grid; gap:24px; align-items:start; padding-block:24px; border-block:1px solid var(--linha); }
 .set-feature figure { margin:0; min-width:0; font-size:clamp(20px,5vw,44px); }
 .set-feature figcaption { margin-top:8px; font-size:13px; }
+.set-feature figure :global(.set-cover) { aspect-ratio:4/3; }
 .set-feature figure img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
 .set-feature-copy { min-width:0; display:grid; gap:8px; justify-items:start; }
 .set-title,.set-list-name strong { font:700 17px/1.3 var(--f-display); }
