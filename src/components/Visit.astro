@@ -1,8 +1,5 @@
 ---
 import {mapsUrl, reservationUrl} from '../config/visit';
-import {whatsapp} from '../config/whatsapp';
-
-const whatsappLink = `https://wa.me/${whatsapp.number}?text=${encodeURIComponent(whatsapp.message)}`;
 interface Props { v2?: boolean }
 const {v2=false}=Astro.props;
 ---
@@ -38,7 +35,6 @@ const {v2=false}=Astro.props;
    <div class="visit-contact">
     <a class="btn ink" href={reservationUrl} target="_blank" rel="noopener noreferrer">Reservas</a>
     <a class="btn btn-2" href={mapsUrl} target="_blank" rel="noopener noreferrer">Como chegar</a>
-    <a href={whatsappLink}>WhatsApp (31) 98424-4285</a>
    </div>
   </div>}
 </section>
