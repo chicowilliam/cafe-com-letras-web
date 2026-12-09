@@ -681,3 +681,15 @@ body[data-v2] .book-launch-facts dd { margin: 3px 0 0; font: 700 16px/1.35 var(-
 body[data-v2] .book-launch-detail .acts { display: flex; flex-wrap: wrap; gap: 8px; }
 body[data-v2] .book-launch-detail .acts .btn { min-height: 44px; padding-inline: 14px; border-radius: 12px; font-size: 14px; }
 body[data-v2] .book-launch-detail .book-launch-agenda { font-size: 13px; }
+/* Home: "À mesa" em creme (papel), com texto escuro. Só na home (.abertura). */
+body[data-v2] .abertura .na-mesa{background:#FCF5C6;color:var(--tinta)}
+body[data-v2] .abertura .na-mesa :focus-visible{outline-color:var(--tinta)}
+body[data-v2] .abertura .na-mesa .meta,body[data-v2] .abertura .na-mesa .menu-cursos dt{color:#6B5E45}
+body[data-v2] .abertura .na-mesa :is(.horario-almoco,.lista-mesa .tipo,.opcao-almoco .tipo,.opcao-almoco .prato,a,.selo){color:var(--tinta)}
+body[data-v2] .abertura .na-mesa .opcao-almoco .tipo a:hover{color:#6B5E45}
+body[data-v2] .abertura .na-mesa :is(.lista-mesa,.lista-mesa li){border-color:rgba(22,22,20,.18)}
+body[data-v2] .abertura .na-mesa :is(.itens,.item){border-color:rgba(22,22,20,.18)!important}
+body[data-v2] .abertura .na-mesa .item .d{color:var(--tinta)!important}
+body[data-v2] .abertura .na-mesa .item .n{color:#6B5E45!important}
+body[data-v2] .abertura .na-mesa a:not(.vegan-badge){color:var(--tinta)!important}
+body[data-v2] .abertura .na-mesa .opcao-almoco .tipo a:hover{color:#6B5E45!important}
