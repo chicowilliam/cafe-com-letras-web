@@ -61,6 +61,7 @@ const home=dynamicSugestao(dynamicHome(homeRaw))
  .replace('data-almoco="v2home"',`data-almoco="v2home" data-almoco-sig="${homeLunch?almocoSignature(lunch):`chef:${sugestaoSig}`}"`)
  .replace('data-executivo data-almoco-horario hidden>Almoço, 12h às 15h',`data-executivo data-almoco-horario${homeLunch?'':' hidden'}>${almocoHorario(lunch)}`);
 const v2Home=name==='index'&&!custom&&!documentTitle;
+const openingInk = '#13100e';
 const v2Casa=name==='casa'&&!custom&&!documentTitle;
 const v2Books=name==='livraria'&&!custom&&!documentTitle;
 const v2Design=!documentTitle&&((custom?.key.startsWith('artista')||custom?.key==='sets')||(!custom&&['index','casa','gastronomia','livraria','programacao'].includes(name)));
@@ -95,11 +96,12 @@ const [casaBeforeFAQ,casaAfterFAQ]=casaAfterVisit.split('<!--official-faq-->');
 const [booksBeforeUpcoming,booksBeforeClubs,booksAfterClubs,booksAfterRecent]=adapt(livraria).split(/<!--(?:book-launches|book-clubs)-->/);
 ---
 <!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-cafe-home={v2Home || undefined} style={v2Home ? `--opening-ink: ${openingInk}` : undefined}>
  <head>
   {!custom&&!documentTitle&&['index','gastronomia','celular'].includes(name)&&<script is:inline src={almocoClient} defer {...(v2Home?{}:{blocking:"render"})}></script>}
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  {v2Home && <meta name="theme-color" content={openingInk} />}
   <title>{title}</title>
   <meta name="description" content={description} />
   <meta name="robots" content={production&&!documentTitle&&!['celular','evento'].includes(name)?'index, follow, max-image-preview:large':'noindex, nofollow'} />
