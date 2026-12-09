@@ -2,7 +2,7 @@
 body[data-v2]{
   --tinta:#161614; --papel:#FAFAF7; --pedra:#EDEBE4; --linha:rgba(22,22,20,.14);
   --texto-2:#5A5852;
-  --palco:#1D2B53; --palco-2:#C9CEDD; --palco-claro:#E7EAF2;
+  --palco:#1D2B53; --palco-2:#C9CEDD; --palco-claro:#E7EAF2; --palco-desktop:#7E2E3B;
   --mesa:#B83C18; --mesa-escuro:#A6361A; --mesa-2:#FBE6DC; --mesa-claro:#F7E7DF;
   --vegano:#2F6B3A;
   --f-display:'Bricolage Grotesque',system-ui,sans-serif;
@@ -123,7 +123,8 @@ body[data-v2] .zap .txt{display:none}
 
 /* ---------- abertura: No palco / À mesa ---------- */
 body[data-v2] .abertura{display:grid;grid-template-columns:minmax(0,1fr)}
-body[data-v2] .no-palco{background:var(--palco);color:#fff;padding:var(--s6) var(--gutter) var(--s7);display:grid;gap:var(--s5)}
+body[data-v2] .no-palco{background:var(--palco-desktop);color:#fff;padding:var(--s6) var(--gutter) var(--s7);display:grid;gap:var(--s5)}
+body[data-v2] .abertura .no-palco .palco-corpo .meta{color:#F1D5DA;opacity:1}
 body[data-v2] .no-palco .titulo-bloco{white-space:nowrap}
 body[data-v2] .no-palco .titulo-bloco .meta{
   min-inline-size:0;
@@ -174,7 +175,6 @@ body[data-v2] .menu-cursos dt{font:700 15px/1.4 var(--f-display);color:var(--pap
 body[data-v2] .menu-cursos dt::after{content:": "}
 body[data-v2] .na-mesa .rodape-bloco{margin-top:auto;display:flex;gap:var(--s4);flex-wrap:wrap;align-items:center}
 @media (min-width:1024px){
-  body[data-v2]{--palco-desktop:#7E2E3B}
   body[data-v2] .abertura{
     grid-template-columns:repeat(2,minmax(0,1fr));
     grid-template-rows:auto 1fr auto;
@@ -186,7 +186,6 @@ body[data-v2] .na-mesa .rodape-bloco{margin-top:auto;display:flex;gap:var(--s4);
     grid-template-rows:subgrid;
     min-width:0;
   }
-  body[data-v2] .abertura > .no-palco{background:var(--palco-desktop)}
   body[data-v2] .abertura .palco-editorial{display:contents}
   body[data-v2] .abertura :is(.lista-mesa,.palco-corpo,.palco-editorial > .pilha){
     grid-row:2;
@@ -202,7 +201,6 @@ body[data-v2] .na-mesa .rodape-bloco{margin-top:auto;display:flex;gap:var(--s4);
   }
   body[data-v2] .abertura > .no-palco::after{content:""}
   body[data-v2] .abertura .no-palco .ev-nome{font-size:clamp(36px,3.4vw,52px);overflow-wrap:anywhere}
-  body[data-v2] .abertura .no-palco .palco-corpo .meta{color:#F1D5DA;opacity:1}
 }
 
 /* ---------- agenda ---------- */
