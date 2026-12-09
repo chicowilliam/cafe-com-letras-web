@@ -17,7 +17,7 @@ function month(key:string){
  }
  return request;
 }
-const renderers:Record<string,(state:HomeState,artists:Map<number,StageArtist>)=>string>={openingToday:renderTodayAtCafe,stage:renderStage,week:renderWeek,mstage:renderMobileStage,mweek:renderMobileWeek,v2stage:renderV2Stage,v2week:renderV2Week,gallerysection:state=>renderGallerySection(state.today)};
+const renderers:Record<string,(state:HomeState,artists:Map<number,StageArtist>, element:HTMLElement)=>string>={openingToday:renderTodayAtCafe,stage:renderStage,week:renderWeek,mstage:renderMobileStage,mweek:renderMobileWeek,v2stage:renderV2Stage,v2week:renderV2Week,gallerysection:(state, _artists, element)=>renderGallerySection(state.today, element.dataset.artistBio)};
 
 async function refresh(){
  const now=bhNow();
@@ -48,7 +48,7 @@ async function refresh(){
   const stamp=key==='openingToday'?state.today+':'+state.openingEvents.map(event=>event.calendar_id).join(','):key==='gallerysection'?state.today:sig;
   if(!render||element.dataset.homeSig===stamp)continue;
   if(key==='openingToday'&&element.contains(document.activeElement))continue;
-  const next=render(state,artists);
+  const next=render(state,artists,element);
   const active=document.activeElement;
   const href=active instanceof HTMLAnchorElement&&element.contains(active)?active.getAttribute('href'):null;
   if(element.innerHTML!==next)element.innerHTML=next;

@@ -482,6 +482,8 @@ body[data-v2] .sopro-marca img { height:78px; width:auto; object-fit:contain; ob
 body[data-v2] .galeria-sopro .exposicao-obra { width:100%; height:auto; }
 body[data-v2] .galeria-sopro .exposicao-proxima .exposicao-obra { max-width:288px; }
 .galeria-sopro .exposicao-texto { display:grid; gap:8px; min-width:0; }
+.galeria-sopro .exposicao-home:not(.exposicao-proxima) .exposicao-texto p:not(.meta) { margin:6px 0 0; }
+.galeria-sopro .exposicao-home:not(.exposicao-proxima) .exposicao-texto .meta + p { margin-top:10px; }
 body[data-v2] .galeria-sopro .exposicao-texto .rotulo { margin:0; }
 body[data-v2] .galeria-sopro :is(.credito,.exposicao-texto .meta) { color:var(--sopro-creme); }
 .galeria-sopro .exposicao-texto h4 a { text-decoration:none; }

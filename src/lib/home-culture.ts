@@ -16,7 +16,7 @@ export function renderGalleryHeading() {
     </header>`;
 }
 
-export function renderGallerySection(day: string) {
+export function renderGallerySection(day: string, soloArtistBio = '') {
   const {current, upcoming} = exhibitionSchedule(day);
   if (!current && !upcoming) return '';
   return `<div class="wrap">${renderGalleryHeading()}${[current, upcoming].map((ex, index) => {
@@ -29,6 +29,9 @@ export function renderGallerySection(day: string) {
     const intro = !index && solo
       ? ex.intro.replace('Nas paredes do Café, aberta todos os dias no horário da casa.', galleryVisitCopy)
       : ex.intro;
+    const artistBio = index ? '' : solo
+      ? soloArtistBio
+      : ex.artists.map(artist => artist.bio[0]).filter(Boolean).join(' ');
     return `<article class="exposicao-home${index ? ' exposicao-proxima' : ''}" aria-labelledby="${id}">
       <div class="exposicao-conteudo">
         <figure>${solo?'<div class="foto r32">':''}<img${solo?'':' class="exposicao-obra"'} alt="${esc(cover.alt)}" decoding="async" loading="lazy" width="${cover.width}" height="${cover.height}"
@@ -37,9 +40,10 @@ export function renderGallerySection(day: string) {
         <div class="exposicao-texto">
           <h3 class="rotulo" id="${id}">${index ? 'Próxima exposição' : 'Em exposição'}</h3>
           <h4 class="h3"><a href="${ex.href}">${esc(ex.title)}${solo?`, de ${esc(ex.artistsLine)}`:''}</a></h4>
-          <p class="meta">${esc(ex.period)}</p>${solo?'':`<p>${esc(ex.artistsLine)}</p>`}<p>${esc(intro)}</p>
-          ${!index && !solo ? `<p>${galleryVisitCopy}</p>` : ''}
+          <p class="meta">${esc(ex.period)}</p>${index && !solo ? `<p>${esc(ex.artistsLine)}</p>` : ''}
+          <p>${esc(intro)}${!index && !solo ? ` ${galleryVisitCopy}` : ''}</p>
+          ${artistBio ? `<p>${esc(artistBio)}</p>` : ''}
           ${solo ? '' : `<p class="meta">Por ${esc(ex.gallery)} · Curadoria de ${esc(ex.curator)}.</p>`}</div>
       </div></article>`;
-    }).join('')}<footer class="sopro-rodape"><a class="link" href="/programacao/#em-cartaz">Todas as exposições da Galeria Sopro</a></footer></div>`;
+    }).join('')}<footer class="sopro-rodape" hidden><a class="link" href="/programacao/#em-cartaz">Todas as exposições da Galeria Sopro</a></footer></div>`;
 }

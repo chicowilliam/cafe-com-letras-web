@@ -1,6 +1,12 @@
 ---
 import {renderGallerySection} from '../lib/home-culture';
 import {bhNow} from '../lib/agenda-date';
+import {artistProfiles} from '../lib/artists';
+import {publicData} from '../lib/data';
+import {plain} from '../lib/seo';
 const today=process.env.CONTENT_DATE??bhNow().day;
+const profile = artistProfiles.find(artist => artist.slug === 'vini-souza');
+const release = publicData.artists.find(artist => artist.artist_id === profile?.artistId)?.artist_release ?? '';
+const artistBio = plain(release.split(/(?:\s*<br\s*\/?>){2,}/i, 1)[0] ?? '');
 ---
-<section aria-labelledby="t-cartaz" class="secao galeria-sopro exposicoes-home" id="em-cartaz" data-home="gallerysection" data-home-sig={today} set:html={renderGallerySection(today)} />
+<section aria-labelledby="t-cartaz" class="secao galeria-sopro exposicoes-home" id="em-cartaz" data-home="gallerysection" data-home-sig={today} data-artist-bio={artistBio} set:html={renderGallerySection(today, artistBio)} />
