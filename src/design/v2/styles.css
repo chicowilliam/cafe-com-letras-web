@@ -549,7 +549,57 @@ body[data-v2] .whatsapp-contact { background: var(--tinta); font-family: var(--f
   body[data-v2] .topo .btn-p { padding-inline: var(--s3); }
 }
 
-body[data-v2] .agenda-filtros { display: flex; flex-wrap: wrap; gap: var(--s2); margin-block: var(--s5); }
+body[data-v2] .secao.palco-cabecalho { padding-block: clamp(32px, 5vw, 64px) var(--s5); }
+body[data-v2] .programa .agenda-barra {
+  position: sticky;
+  top: var(--site-header-height, 65px);
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s2);
+  margin-block: var(--s2) var(--s4);
+  background: var(--papel);
+  border-bottom: 1px solid var(--linha);
+  transition: top 200ms var(--curva);
+}
+@media (min-width: 1024px) {
+  body[data-v2]:has(.topo[data-hidden]:not(:focus-within)) .programa .agenda-barra { top: 0; }
+}
+@media (width < 1024px) {
+  body[data-v2]:has(.topo[data-hidden]):not(:has(.topo :focus-visible,.topo .menu-m[open])) .programa .agenda-barra { top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-v2] .programa .agenda-barra { transition: none; }
+}
+body[data-v2] .programa #agenda { scroll-margin-top: 48px; }
+body[data-v2] .agenda-filtros { display: flex; overflow-x: auto; min-width: 0; scrollbar-width: thin; }
+body[data-v2] .agenda-barra a {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  min-width: 44px;
+  min-height: 44px;
+  padding-inline: clamp(8px, 1.4vw, 16px);
+  color: var(--texto-2);
+  font: 600 15px/1.2 var(--f-display);
+  text-decoration: none;
+  white-space: nowrap;
+}
+body[data-v2] .agenda-barra a:is(:hover,[aria-pressed="true"]) { color: var(--palco); }
+body[data-v2] .agenda-filtros a[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 8px 0;
+  border-bottom: 2px solid currentColor;
+}
+body[data-v2] .agenda-barra a:focus-visible { outline-offset: -3px; }
+@media (max-width: 480px) {
+  body[data-v2] .agenda-vista span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 body[data-v2] .agenda > li:has(> [hidden]) { display: none; }
 body[data-v2] .agenda [data-event-row][hidden] { display: none; }
 body[data-v2] .v2-faq .faq { margin-top: var(--s6); padding: 0; }

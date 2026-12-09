@@ -46,8 +46,6 @@ export function renderAgenda(html: string, events: StageEvent[], artists: Map<nu
   }).join('');
   return (html.slice(0, start) + groups + '</div></div>' + html.slice(end))
     .replace('<!--galeria-sopro-heading-->', renderGalleryHeading())
-    .replace('<h2 class="h2">Agenda</h2>', '<h2 class="h2" id="t-agenda">Agenda</h2>')
-    .replace('<a class="chip" href="/cardapiodigital/#part2">Ver em calendário</a>', '<a class="chip" data-agenda-view href="/cardapiodigital/#part2">Ver em calendário</a>')
     .replace('<div data-agenda="" id="agenda">', `<div data-agenda="" data-agenda-from="${today}" id="agenda"><div data-agenda-calendar hidden></div>`)
     .replace('data-filter-empty="" hidden=""', `data-filter-empty=""${groups ? ' hidden' : ''}`);
 }

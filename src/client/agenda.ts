@@ -1,7 +1,7 @@
 import { bhNow, isUpcoming, watchAgendaDay } from '../lib/agenda-date';
 
-type Category = 'all' | 'music' | 'jazz' | 'bossa' | 'dj' | 'piano' | 'choro' | 'mulheres' | 'books';
-const categories = new Set<Category>(['all', 'music', 'jazz', 'bossa', 'dj', 'piano', 'choro', 'mulheres', 'books']);
+type Category = 'all' | 'music' | 'dj' | 'books';
+const categories = new Set<Category>(['all', 'music', 'dj', 'books']);
 const monthName = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const dateName = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'full', timeZone: 'UTC' });
 
@@ -9,7 +9,8 @@ export function initAgenda() {
   const agenda = document.querySelector<HTMLElement>('[data-agenda]');
   const calendar = agenda?.querySelector<HTMLElement>('[data-agenda-calendar]');
   const view = document.querySelector<HTMLAnchorElement>('[data-agenda-view]');
-  if (!agenda || !calendar || !view) return;
+  const viewLabel = view?.querySelector('[data-agenda-view-label]');
+  if (!agenda || !calendar || !view || !viewLabel) return;
 
   const rows = [...agenda.querySelectorAll<HTMLElement>('[data-event-row]')];
   const groups = [...agenda.querySelectorAll<HTMLElement>('[data-agenda-month]')];
@@ -31,9 +32,8 @@ export function initAgenda() {
     const matching = rows.filter(row => {
       const date = row.dataset.eventDay ?? '';
       const kind = row.dataset.eventCategory;
-      const tags = (row.dataset.eventTags ?? '').split(/\s+/);
       const match = isUpcoming(date, today) && (category === 'all' || kind === category ||
-        tags.includes(category) || (category === 'music' && kind !== 'books'));
+        (category === 'music' && kind !== 'books' && kind !== 'dj'));
       if (match) days.set(date, (days.get(date) ?? 0) + 1);
       return match;
     });
@@ -79,21 +79,19 @@ export function initAgenda() {
     agenda!.dataset.activeFilter = category;
     for (const control of controls) {
       const active = control.dataset.agendaFilter === category;
-      control.classList.toggle('on', active);
       control.setAttribute('aria-pressed', String(active));
     }
   }
 
   switcher.setAttribute('role', 'button');
   switcher.setAttribute('aria-pressed', 'false');
-  function toggle(event: MouseEvent | KeyboardEvent) {
+  const toggle = (event: MouseEvent | KeyboardEvent) => {
     event.preventDefault();
     calendarMode = !calendarMode;
     switcher.setAttribute('aria-pressed', String(calendarMode));
-    switcher.classList.toggle('on', calendarMode);
-    switcher.textContent = calendarMode ? 'Ver em lista' : 'Ver em calendário';
+    viewLabel.textContent = calendarMode ? 'Ver em lista' : 'Ver em calendário';
     apply();
-  }
+  };
   switcher.addEventListener('click', toggle);
   switcher.addEventListener('keydown', event => { if (event.key === ' ') toggle(event); });
   toolbar.addEventListener('click', event => {
@@ -124,6 +122,7 @@ export function initAgenda() {
     const intent = sessionStorage.getItem('cafe-agenda-filter') as Category;
     sessionStorage.removeItem('cafe-agenda-filter');
     if (categories.has(intent)) category = intent;
+    else if (['jazz', 'bossa', 'piano', 'choro', 'mulheres'].includes(intent)) category = 'music';
   } catch {
     // Storage may be unavailable in private browsing.
   }

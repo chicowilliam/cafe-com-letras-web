@@ -69,9 +69,7 @@ for (const id of ['executivo', 'chef', 'cardapio', 'bar', 'vinhos']) {
  assert.ok(dining.includes(`id="${id}"`), `Âncora de Gastronomia ausente: ${id}`);
  assert.ok(dining.includes(`href="#${id}"`), `Link de seção ausente: ${id}`);
 }
-for (const category of ['all', 'dj', 'books']) {
- assert.ok(agenda.includes(`data-agenda-filter="${category}"`));
-}
+assert.deepEqual([...agenda.matchAll(/data-agenda-filter="([^"]+)"/g)].map(([, category]) => category), ['all', 'music', 'dj', 'books']);
 assert.ok(agenda.includes('id="agenda"'));
 assert.ok(casa.includes('id="visite"'));
 assert.doesNotMatch(casa, /data-visit-map|Carregar mapa|maps[^"]*output=embed/);
