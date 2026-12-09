@@ -25,7 +25,8 @@ const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
     </header>
     {mode !== 'catalog' && <article class="set-feature">
       <figure>{featured.photo
-        ? <img src={featured.photo} alt={featured.dj} width="640" height="480" loading="lazy" decoding="async" />
+        ? <><img src={featured.photo} alt={featured.dj} width="640" height="480" loading="lazy" decoding="async" />
+          {featured.photoCredit && <figcaption class="meta">Foto: {featured.photoCredit}</figcaption>}</>
         : <CafeSetCover set={featured} />}</figure>
       <div class="set-feature-copy">
         {mode === 'home' && <><p class="meta">{featured.featured ? 'Set em destaque' : 'Set mais recente'}</p><h3 class="h3">{featured.dj}</h3></>}
@@ -136,6 +137,7 @@ const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
 .sets-heading p:not(.rotulo) { margin-top:12px; }
 .set-feature { display:grid; gap:24px; align-items:start; padding-block:24px; border-block:1px solid var(--linha); }
 .set-feature figure { margin:0; min-width:0; font-size:clamp(20px,5vw,44px); }
+.set-feature figcaption { margin-top:8px; font-size:13px; }
 .set-feature figure img { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
 .set-feature-copy { min-width:0; display:grid; gap:8px; justify-items:start; }
 .set-title,.set-list-name strong { font:700 17px/1.3 var(--f-display); }

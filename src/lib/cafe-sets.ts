@@ -14,6 +14,7 @@ export interface CafeSetRecord {
   url: string;
   description: string;
   photo?: string;
+  photoCredit?: string;
   featured?: boolean;
 }
 
@@ -64,7 +65,8 @@ export const cafeSets = (records as CafeSetRecord[]).map(record => {
     || new Date(record.released).toJSON()?.slice(0, 10) !== record.released
     || ![record.id, record.dj, record.title, record.duration, record.description].every(value => value?.trim())
     || ids.has(record.id) || slugs.has(record.slug)
-    || (record.photo && !/^\/(?!\/)[\w./%-]+$/.test(record.photo))) {
+    || (record.photo && !/^\/(?!\/)[\w./%-]+$/.test(record.photo))
+    || (record.photoCredit !== undefined && (!record.photo || !record.photoCredit.trim()))) {
     throw new Error(`Cadastro inválido em cafe-sets.json: ${record.slug}`);
   }
   ids.add(record.id);

@@ -1,1 +1,30 @@
-[]
+[
+  {
+    "id": "jr-2026-paola-vigorito",
+    "slug": "paola-vigorito-collect-radio",
+    "dj": "Paola Vigorito",
+    "title": "Collect Radio · 19 de agosto de 2024",
+    "series": "jazz-remixed",
+    "edition": "Edição 2026",
+    "released": "2026-05-30",
+    "duration": "2h",
+    "platform": "SoundCloud",
+    "url": "https://soundcloud.com/paolavigorito/collect-radio-19-august-2024",
+    "description": "Residente do bar Casa Clube, na Bahia, e da festa Cio, em São Paulo, Paola Vigorito passeia por fusões de jazz, trip hop e house. Este set, gravado para a rádio Collect, em Lisboa, mostra a sua pesquisa favorita sobre o jazz."
+  },
+  {
+    "id": "jr-2026-tobeats",
+    "slug": "tobeats-set-jazz",
+    "dj": "Tobeats",
+    "title": "Set Jazz",
+    "series": "jazz-remixed",
+    "edition": "Edição 2026",
+    "released": "2026-05-29",
+    "duration": "56 min",
+    "platform": "SoundCloud",
+    "url": "https://soundcloud.com/pedro-tobias/set-jazz-tracklist-completa-na",
+    "description": "DJ e produtor de Goiânia, ativo desde 2014, Tobeats transita entre beats autorais e releituras e explora o jazz por meio da colagem sonora: samples, loops e texturas que fundem improviso, ritmo e experimentação.",
+    "photo": "/img/sets/tobeats-set-jazz-1280.webp",
+    "photoCredit": "David Lange"
+  }
+]
