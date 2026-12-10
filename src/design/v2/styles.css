@@ -451,7 +451,7 @@ body[data-v2] .topo .marca img { object-fit: contain; object-position: left; }
   body[data-v2] .menu-m .painel{padding-bottom:max(32px,env(safe-area-inset-bottom))}
 }
 body[data-v2] .no-palco .ev-nome a { text-decoration: none; }
-body[data-v2] .galeria-sopro {
+body[data-v2] :is(.galeria-sopro,.no-palco:has(.palco-sopro)) {
   --sopro-azul:#3D38AB;
   --sopro-creme:#F7F7ED;
   --sopro-amarelo:#F2E363;
@@ -478,7 +478,7 @@ body[data-v2] .galeria-sopro .sopro-marca {
   font-family:var(--f-display);
 }
 body[data-v2] .sopro-marca img { height:78px; width:auto; object-fit:contain; object-position:left; }
-.galeria-sopro .sopro-assinatura {
+.galeria-sopro .sopro-assinatura, .palco-sopro .sopro-assinatura {
   display:inline-flex;
   align-items:center;
   gap:6px;
@@ -487,13 +487,21 @@ body[data-v2] .sopro-marca img { height:78px; width:auto; object-fit:contain; ob
   font-weight:500;
   letter-spacing:.015em;
 }
-.galeria-sopro .sopro-assinatura::before, .galeria-sopro .sopro-estrelas span {
+.galeria-sopro .sopro-assinatura::before, .palco-sopro .sopro-assinatura::before, .galeria-sopro .sopro-estrelas span {
   display:block;
   aspect-ratio:1;
   background:var(--sopro-amarelo);
   mask:url('/brand/sopro-estrela.png') center / contain no-repeat;
 }
-.galeria-sopro .sopro-assinatura::before { content:''; width:13px; }
+.galeria-sopro .sopro-assinatura::before, .palco-sopro .sopro-assinatura::before { content:''; width:13px; }
+/* Exposição em destaque na abertura da home: mesma identidade da Galeria Sopro. */
+body[data-v2] .palco-sopro .sopro-cabeca { display:grid; justify-items:start; gap:10px; margin:0; }
+body[data-v2] .palco-sopro .sopro-rotulo { color:var(--sopro-amarelo); margin:0; }
+body[data-v2] .palco-sopro .sopro-marca { display:flex; flex-wrap:wrap; align-items:flex-end; gap:4px 14px; font-family:var(--f-display); }
+body[data-v2] .palco-sopro .sopro-marca img { height:64px; width:auto; }
+body[data-v2] .palco-sopro .sopro-assinatura { font-size:19px; margin-bottom:6px; }
+body[data-v2] .no-palco .palco-sopro :is(.credito,.meta:not(.sopro-rotulo)) { color:var(--sopro-creme); }
+body[data-v2] .palco-sopro .link:focus-visible { outline-color:var(--sopro-amarelo); }
 .galeria-sopro .sopro-apoio { font-family:var(--f-texto); }
 .galeria-sopro .sopro-estrelas { display:none; }
 .galeria-sopro .exposicao-home+.exposicao-home {

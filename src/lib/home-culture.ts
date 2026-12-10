@@ -3,13 +3,17 @@ import { esc } from './home-feature-media.ts';
 
 export const galleryVisitCopy = 'Na Galeria Sopro, nas paredes do Café, aberta todos os dias no horário da casa.';
 
+export function renderSoproMark() {
+  return `<span class="sr">Galeria Sopro, a galeria do Café</span>
+      <img src="/brand/sopro-creme.png" alt="" width="664" height="236" loading="lazy" decoding="async">
+      <span class="sopro-assinatura" aria-hidden="true">galeria do café</span>`;
+}
+
 export function renderGalleryHeading() {
   return `<header class="exposicoes-titulo">
     <p class="meta sopro-rotulo">Exposições · Artes visuais</p>
     <h2 class="sopro-marca" id="t-cartaz">
-      <span class="sr">Galeria Sopro</span>
-      <img src="/brand/sopro-creme.png" alt="" width="664" height="236" loading="lazy" decoding="async">
-      <span class="sopro-assinatura" aria-hidden="true">galeria</span>
+      ${renderSoproMark()}
     </h2>
     <p class="sopro-apoio">Para ver devagar.</p>
     <div class="sopro-estrelas" aria-hidden="true"><span></span><span></span></div>
