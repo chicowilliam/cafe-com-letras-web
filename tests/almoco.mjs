@@ -1,7 +1,7 @@
 // Almoço executivo: dados válidos e escolha do dia pela hora de Belo Horizonte.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {sugestaoVigente,renderSugestaoSecao,renderSugestaoHome,renderV2Sugestao,ORDEM} from '../src/lib/sugestao.ts';
+import {sugestoesVigentes,renderSugestaoSecao,renderSugestaoHome,renderV2Sugestao,ORDEM} from '../src/lib/sugestao.ts';
 import {agoraBH,pickAlmoco,almocoStatus,almocoHorario,renderAlmocoSemana,renderAlmocoHome,renderAlmocoMobile,renderV2Almoco} from '../src/lib/almoco.ts';
 
 const data=JSON.parse(await readFile(new URL('../src/data/almoco-executivo.json',import.meta.url),'utf8'));
@@ -90,34 +90,57 @@ for(const text of ['Menu do Dia','P0','R$ 60','X0','R$ 44','V0','R$ 49']) assert
 
 console.log(`almoco: ${data.dias.length} dia(s) de cardápio válidos; regras de horário, fim de semana e feriado ok`);
 
-// Sugestão do chef: dados válidos, etapas na ordem e validade por período.
-const sug=JSON.parse(await readFile(new URL('../src/data/sugestao-do-chef.json',import.meta.url),'utf8'));
-assert.ok(sug.nome?.trim(),'sugestão sem nome');
-assert.match(sug.inicio,/^\d{4}-\d{2}-\d{2}$/); assert.match(sug.fim,/^\d{4}-\d{2}-\d{2}$/); assert.ok(sug.inicio<=sug.fim);
-for(const key of Object.keys(sug.etapas)) assert.ok(ORDEM.some(([k])=>k===key),`etapa desconhecida: ${key}`);
+// Sugestões do chef: um ou mais conjuntos, dados válidos, etapas na ordem e validade por período.
+const sugData=JSON.parse(await readFile(new URL('../src/data/sugestao-do-chef.json',import.meta.url),'utf8'));
+assert.ok(Array.isArray(sugData.conjuntos)&&sugData.conjuntos.length,'sem conjuntos de sugestão do chef');
 const day=d=>d.replaceAll('-','');
-assert.equal(sugestaoVigente(sug,day(sug.inicio))?.nome,sug.nome);
-assert.equal(sugestaoVigente(sug,day(sug.fim))?.nome,sug.nome);
-const after=new Date(`${sug.fim}T12:00:00Z`); after.setUTCDate(after.getUTCDate()+1);
-const expired=sugestaoVigente(sug,day(after.toISOString().slice(0,10)));
-assert.equal(expired,undefined,'sugestão vencida continua no ar');
-assert.match(renderV2Sugestao(expired),/em breve/);
-assert.match(renderV2Sugestao(sug),/Sugestão do chef/);
-// Sem almoço do dia, a home mostra os pratos da sugestão (entrada, prato principal e sobremesa).
-for(const [k,label] of ORDEM.filter(([k])=>sug.etapas[k])){
- assert.ok(renderV2Sugestao(sug).includes(`<dt>${label}</dt>`),`home sem ${label} da sugestão`);
- assert.ok(renderSugestaoHome(sug,true).includes(label)&&renderSugestaoHome(sug).includes(label),`destaque sem ${label}`);
+for(const sug of sugData.conjuntos){
+ assert.ok(sug.nome?.trim(),'sugestão sem nome');
+ assert.match(sug.inicio,/^\d{4}-\d{2}-\d{2}$/);
+ if(sug.fim!==undefined){assert.match(sug.fim,/^\d{4}-\d{2}-\d{2}$/); assert.ok(sug.inicio<=sug.fim);}
+ for(const key of Object.keys(sug.etapas)) assert.ok(ORDEM.some(([k])=>k===key),`etapa desconhecida: ${key}`);
+ for(const extra of [sug.avulso,sug.petisco].filter(Boolean)){
+  assert.ok(extra.nome?.trim(),`${sug.nome}: avulso/petisco sem nome`);
+  assert.ok(typeof extra.preco==='number'&&extra.preco>0,`${sug.nome}: avulso/petisco sem preço`);
+ }
+ if(sug.avulso&&sug.preco) assert.ok(sug.avulso.preco<sug.preco,`${sug.nome}: prato avulso deve custar menos que o menu`);
+ const fotos=[...Object.entries(sug.fotos??{}),...[['avulso',sug.avulso?.foto],['petisco',sug.petisco?.foto]].filter(([,f])=>f)];
+ for(const [key,f] of fotos){
+  assert.ok(['menu','avulso','petisco'].includes(key)||ORDEM.some(([k])=>k===key),`foto de etapa desconhecida: ${key}`);
+  assert.ok(f.alt?.trim(),`foto ${key} sem texto alternativo`);
+  await readFile(new URL(`../public${f.src}`,import.meta.url));
+ }
+ const solo={conjuntos:[sug]};
+ assert.equal(sugestoesVigentes(solo,day(sug.inicio))[0]?.nome,sug.nome);
+ if(sug.fim){
+  assert.equal(sugestoesVigentes(solo,day(sug.fim))[0]?.nome,sug.nome);
+  const after=new Date(`${sug.fim}T12:00:00Z`); after.setUTCDate(after.getUTCDate()+1);
+  assert.equal(sugestoesVigentes(solo,day(after.toISOString().slice(0,10))).length,0,'sugestão vencida continua no ar');
+ }
+ const vig=sugestoesVigentes(solo,day(sug.inicio));
+ assert.match(renderV2Sugestao(vig),/Sugestão do chef/);
+ // Sem almoço do dia, a home mostra os pratos da sugestão (entrada, prato principal e sobremesa).
+ for(const [k,label] of ORDEM.filter(([k])=>sug.etapas[k])){
+  assert.ok(renderV2Sugestao(vig).includes(`<dt>${label}</dt>`),`home sem ${label} da sugestão`);
+  assert.ok(renderSugestaoHome(vig,true).includes(label)&&renderSugestaoHome(vig).includes(label),`destaque sem ${label}`);
+ }
+ if(sug.avulso) assert.ok(renderSugestaoSecao(vig).includes('Só o prato principal')&&renderSugestaoHome(vig).includes('Só o prato principal'),'avulso fora da seção ou da home');
+ if(sug.petisco) assert.ok(renderSugestaoSecao(vig).includes('Para petiscar')&&renderSugestaoHome(vig,true).includes('Para petiscar'),'petisco fora da seção ou da home');
 }
-assert.match(renderSugestaoSecao(expired),/em breve/); assert.equal(renderSugestaoHome(expired),'');
-const secao=renderSugestaoSecao(sugestaoVigente({nome:'T',inicio:'2026-01-01',fim:'2026-12-31',etapas:{sobremesa:'S',compartilhar:'C',principal:'P',entrada:'E'}},'20260601'));
+assert.match(renderV2Sugestao([]),/em breve/); assert.match(renderSugestaoSecao([]),/em breve/); assert.equal(renderSugestaoHome([]),'');
+// Sem "fim", o conjunto fica no ar indefinidamente; dois conjuntos aparecem juntos, na ordem do arquivo.
+const dois={conjuntos:[{nome:'A',inicio:'2026-01-01',etapas:{principal:'P'},preco:100,avulso:{nome:'P',preco:80},petisco:{nome:'X',preco:40}},{nome:'B',vegano:true,inicio:'2026-01-01',fim:'2026-06-30',etapas:{principal:'Q'},preco:70}]};
+assert.deepEqual(sugestoesVigentes(dois,'20300101').map(s=>s.nome),['A']);
+assert.deepEqual(sugestoesVigentes(dois,'20260601').map(s=>s.nome),['A','B']);
+const secaoDois=renderSugestaoSecao(sugestoesVigentes(dois,'20260601'));
+assert.match(secaoDois,/Sugestões do chef/); assert.equal((secaoDois.match(/data-chef-conjunto/g)??[]).length,2);
+assert.ok(secaoDois.indexOf('>A<')<secaoDois.indexOf('>B<'),'conjuntos fora de ordem');
+assert.ok(secaoDois.includes('R$ 80')&&secaoDois.includes('R$ 40')&&secaoDois.includes('o menu completo'),'preços de menu, avulso e petisco');
+assert.equal((renderV2Sugestao(sugestoesVigentes(dois,'20260601')).match(/<li /g)??[]).length,2);
+const secao=renderSugestaoSecao(sugestoesVigentes({conjuntos:[{nome:'T',inicio:'2026-01-01',fim:'2026-12-31',etapas:{sobremesa:'S',compartilhar:'C',principal:'P',entrada:'E'}}]},'20260601'));
 assert.ok(secao.indexOf('Para compartilhar')<secao.indexOf('>Entrada<')&&secao.indexOf('>Entrada<')<secao.indexOf('Prato principal')&&secao.indexOf('Prato principal')<secao.indexOf('>Sobremesa<'),'etapas fora de ordem');
 assert.match(secao,/class="grid4"/);
-for(const [key,f] of Object.entries(sug.fotos??{})){
- assert.ok(key==='menu'||ORDEM.some(([k])=>k===key),`foto de etapa desconhecida: ${key}`);
- assert.ok(f.alt?.trim(),`foto ${key} sem texto alternativo`);
- await readFile(new URL(`../public${f.src}`,import.meta.url));
-}
-const comFotos=renderSugestaoSecao(sugestaoVigente({nome:'T',inicio:'2026-01-01',fim:'2026-12-31',etapas:{entrada:'E',principal:'P',sobremesa:'S'},fotos:{menu:{src:'/m.jpg',alt:'M'},entrada:{src:'/e.jpg',alt:'E'}},creditoFotos:'Fotos: X'},'20260601'));
+const comFotos=renderSugestaoSecao(sugestoesVigentes({conjuntos:[{nome:'T',inicio:'2026-01-01',fim:'2026-12-31',etapas:{entrada:'E',principal:'P',sobremesa:'S'},fotos:{menu:{src:'/m.jpg',alt:'M'},entrada:{src:'/e.jpg',alt:'E'}},creditoFotos:'Fotos: X'}]},'20260601'));
 assert.ok(comFotos.indexOf('O menu completo')<comFotos.indexOf('>Entrada<'),'foto do menu deve vir antes das etapas');
 assert.match(comFotos,/class="grid4"/); assert.match(comFotos,/src="\/e\.jpg" alt="E"/); assert.match(comFotos,/Fotos: X/);
-console.log(`sugestao: "${sug.nome}" de ${sug.inicio} a ${sug.fim}; validade e ordem das etapas ok`);
+console.log(`sugestao: ${sugData.conjuntos.map(s=>`"${s.nome}" de ${s.inicio}${s.fim?` a ${s.fim}`:' (sem fim)'}`).join('; ')}; validade, ordem, avulso e petisco ok`);

@@ -50,15 +50,26 @@ suspender o executivo em uma dessas datas, o cadastro sem pratos reflete essa de
 
 Código: `src/lib/almoco.ts` (regras e HTML), `src/client/almoco.ts` (atualização no navegador e abas).
 
-# Sugestão do chef
+# Sugestões do chef
 
-Um menu por temporada, com até quatro etapas, sempre nesta ordem:
-**Para compartilhar → Entrada → Prato principal → Sobremesa** (normalmente as quatro).
+Formato fixo de cada sugestão do chef (um "conjunto"):
 
-- Dados: `src/data/sugestao-do-chef.json` (nome, contexto, descrição, vegano, preço, `inicio`, `fim`, `etapas`).
+1. **O menu completo**: até quatro etapas, sempre nesta ordem, **Para compartilhar → Entrada → Prato
+   principal → Sobremesa** (normalmente entrada, principal e sobremesa), por um preço fechado.
+2. **Só o prato principal** (`avulso`, opcional): o prato do menu vendido sozinho, com nome e preço.
+3. **Para petiscar** (`petisco`, opcional): um petisco do chef, com nome, descrição curta e preço.
+
+Pode haver mais de um conjunto ao mesmo tempo (ex.: o da casa e o do Circuito Vegano). A seção explica
+as formas de pedir uma vez só, no topo, e cada conjunto vira um bloco com cor própria
+(terracota; verde com selo Vegano quando `vegano: true`).
+
+- Dados: `src/data/sugestao-do-chef.json`, lista `conjuntos` (nome, contexto, descrição, vegano, preço,
+  `inicio`, `fim`, `etapas`, `fotos`, `creditoFotos`, `avulso`, `petisco`).
 - Aparece em `/gastronomia/#chef` e na home (computador e celular), abaixo do almoço executivo.
-- Só fica no ar entre `inicio` e `fim`. Depois disso a home deixa de mostrar a sugestão e a seção diz
+- Cada conjunto só fica no ar entre `inicio` e `fim`; sem `fim`, fica até ser retirado do arquivo.
+  Sem nenhum conjunto vigente, a home deixa de mostrar a sugestão e a seção diz
   "Nova sugestão do chef em breve" (recalculado também no navegador, sem novo deploy).
-- Para trocar: substitua o conteúdo do arquivo pela nova sugestão (etapas ausentes são simplesmente omitidas).
+- Para trocar: edite ou substitua o conjunto (etapas, avulso e petisco ausentes são simplesmente omitidos).
+  Nomes e preços vêm da casa (fichas técnicas / confirmação do Bruno); nunca inventar.
 - Não citar nomes de cozinheiros no texto (orientação do responsável).
 - Código: `src/lib/sugestao.ts`; testes em `tests/almoco.mjs`.

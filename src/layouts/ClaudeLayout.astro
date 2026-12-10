@@ -6,7 +6,7 @@ import {bhNow,pickHome,renderStage,renderWeek,renderMobileStage,renderMobileWeek
 import {pickAlmoco,showHomeLunch,almocoHorario,renderV2Almoco,almocoSignature,type AlmocoData} from '../lib/almoco';
 import lunchData from '../data/almoco-executivo.json';
 import almocoClient from '../client/almoco?worker&url';
-import {renderSugestaoHome,renderSugestaoSecao,renderV2Sugestao,sugestaoSignature,sugestaoVigente,type Sugestao} from '../lib/sugestao';
+import {renderSugestaoHome,renderSugestaoSecao,renderV2Sugestao,sugestaoSignature,sugestoesVigentes,type SugestoesData} from '../lib/sugestao';
 import sugestaoData from '../data/sugestao-do-chef.json';
 import {seoFor} from '../lib/seo';
 import SiteFooter from '../components/SiteFooter.astro';
@@ -45,7 +45,7 @@ const descriptions:Record<string,string>={index:'Café com Letras Savassi, em Be
 const homeArtists=new Map(publicData.artists.map(a=>[a.artist_id,a]));
 const now=process.env.CONTENT_DATE?{day:process.env.CONTENT_DATE,minutes:0}:bhNow();
 const homeState=pickHome(publicData.events,now,homeArtists);
-const sugestao=sugestaoVigente(sugestaoData as Sugestao,now.day);
+const sugestao=sugestoesVigentes(sugestaoData as SugestoesData,now.day);
 const lunch=pickAlmoco(lunchData as AlmocoData,now);
 const homeSlots:Record<string,()=>string>={stage:()=>renderStage(homeState,homeArtists),week:()=>renderWeek(homeState,homeArtists),mstage:()=>renderMobileStage(homeState,homeArtists),mweek:()=>renderMobileWeek(homeState,homeArtists),v2stage:()=>renderV2Stage(homeState,homeArtists),v2week:()=>renderV2Week(homeState,homeArtists)};
 const homeSig=homeSignature(homeState);
