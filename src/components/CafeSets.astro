@@ -18,7 +18,7 @@ const newest = cafeSets[0];
 const weekGroups = [
   ...(newest ? [{ items: [newest], fixed: true, label: 'Novidade' }] : []),
   ...(['30-anos', 'jazz-remixed'] as const).map(series => ({
-    items: cafeSets.filter(item => item.series === series && item !== newest)
+    items: cafeSets.filter(item => item.series === series && item.dj !== newest?.dj)
       .sort((a, b) => Number(!a.photo) - Number(!b.photo) || a.released.localeCompare(b.released) || a.slug.localeCompare(b.slug)),
     fixed: false, label: undefined as string | undefined,
   })),
