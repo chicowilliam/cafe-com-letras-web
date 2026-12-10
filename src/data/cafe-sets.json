@@ -1,5 +1,18 @@
 [
   {
+    "id": "30a-robinho",
+    "slug": "robinho-30-anos-cafe-com-letras",
+    "dj": "Robinho",
+    "title": "30 anos Café com Letras",
+    "series": "30-anos",
+    "released": "2026-12-10",
+    "duration": "1h37",
+    "platform": "Spotify",
+    "url": "https://open.spotify.com/playlist/1p2JP4K8ISnAwGkSEUHIMZ",
+    "description": "Robinho faz a história da cena eletrônica de Belo Horizonte desde os anos 90 e está ligado à raiz do crescimento dessa cena na cidade. Versátil e com feeling de pista, é um dos DJs mais amados e respeitados de BH. Influenciador e pioneiro, formou ouvintes de toda uma geração com seus sets.",
+    "photo": "/img/sets/robinho-30-anos-1080.webp"
+  },
+  {
     "id": "jr-2026-paola-vigorito",
     "slug": "paola-vigorito-collect-radio",
     "dj": "Paola Vigorito",
