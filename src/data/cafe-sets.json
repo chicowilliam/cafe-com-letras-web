@@ -1,5 +1,19 @@
 [
   {
+    "id": "30a-klang",
+    "slug": "dj-klang-30-anos-do-cafe-com-letras",
+    "dj": "DJ Klang",
+    "title": "DJ Klang - 30 anos do Café com Letras",
+    "series": "30-anos",
+    "released": "2026-12-10",
+    "duration": "3h15",
+    "platform": "Spotify",
+    "url": "https://open.spotify.com/playlist/4dqxVxJ93SqsbQsw0KOPJM",
+    "description": "Marcelo de Andrade tocou como Klang nas décadas de 1990 e 2000, na cena eletrônica de Belo Horizonte, em festas e espaços como A Obra, Café com Letras e Festa Fetiche, além do Festival Eletronika, onde abriu o show de Tom Zé com a banda Tortoise. No Café, chegou a apresentar um projeto de drum and bass e baixo. Seu som transita pelo downtempo, breakbeat, jungle, drum and bass, electro, house, jazz, soul, funk, bossa nova, rock alternativo e música brasileira underground.",
+    "photo": "/img/sets/klang-30-anos-960.webp",
+    "featured": true
+  },
+  {
     "id": "30a-leo-mille",
     "slug": "leo-mille-cafe-com-letras-tributo",
     "dj": "Léo Mille",
@@ -10,8 +24,7 @@
     "platform": "Spotify",
     "url": "https://open.spotify.com/playlist/6ujQjtuJGvnNWU1zQFySqZ",
     "description": "Uma playlist dedicada ao Café, onde Léo Mille toca desde os primeiros anos da casa. Pioneiro da cena eletrônica de Belo Horizonte, colecionador de música instrumental e ex-programador de rádio, ele faz uma viagem entre o jazz, o soul, os ritmos afro e a deep house, sua principal marca como DJ.",
-    "photo": "/img/sets/leo-mille-tributo-640.webp",
-    "featured": true
+    "photo": "/img/sets/leo-mille-tributo-640.webp"
   },
   {
     "id": "30a-marquinhos-free-time",
