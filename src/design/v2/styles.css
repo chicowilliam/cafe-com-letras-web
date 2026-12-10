@@ -172,6 +172,7 @@ body[data-v2] .menu-do-dia .tipo{grid-column:1}
 body[data-v2] .menu-cursos{grid-column:1/-1;display:grid;gap:6px;margin:4px 0 0}
 body[data-v2] .menu-cursos :is(dt,dd){display:inline;margin:0}
 body[data-v2] .menu-cursos dt{font:700 15px/1.4 var(--f-display);color:var(--papel)}
+body[data-v2] .menu-cursos .chef-extra-sep{margin-top:6px;padding-top:8px;border-top:1px dashed color-mix(in srgb, currentColor 45%, transparent)}
 body[data-v2] .menu-cursos dt::after{content:": "}
 body[data-v2] .na-mesa .rodape-bloco{margin-top:auto;display:flex;gap:var(--s4);flex-wrap:wrap;align-items:center}
 @media (min-width:1024px){
