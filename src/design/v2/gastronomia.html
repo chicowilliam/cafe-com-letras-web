@@ -17,6 +17,11 @@
 <button aria-controls="menu-items" aria-pressed="true" class="chip on" data-menu-filter="all" type="button">Tudo</button>
 <button aria-controls="menu-items" aria-pressed="false" class="chip" data-menu-filter="vegan" type="button">Só veganos</button>
 <button aria-controls="menu-items" aria-pressed="false" class="chip" data-menu-filter="share" type="button">Para dividir</button>
+</div><div class="dining-search" data-menu-search hidden role="search" aria-label="Buscar no cardápio">
+<label class="sr-only" for="menu-query">Buscar prato ou ingrediente</label>
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>
+<input id="menu-query" type="search" placeholder="Buscar prato ou ingrediente" aria-controls="menu-items">
+<button type="button" hidden aria-label="Limpar pesquisa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
 </div><p class="sr-only" id="menu-filter-status" role="status"></p><div class="acordeao" id="menu-items">
 <details data-menu-group="share">
 <summary><span class="menu-category-name">Para beliscar</span><span class="menu-category-count" data-menu-count="">12 itens</span></summary>

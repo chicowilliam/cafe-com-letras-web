@@ -605,9 +605,10 @@ body[data-v2] .agenda-filtros a[aria-pressed="true"]::after {
   inset: auto 8px 0;
   border-bottom: 2px solid currentColor;
 }
+body[data-v2] .agenda-vista svg[hidden] { display:none; }
 body[data-v2] .agenda-barra a:focus-visible { outline-offset: -3px; }
 @media (max-width: 480px) {
-  body[data-v2] .agenda-vista span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  body[data-v2] .agenda-barra .agenda-vista { gap: 5px; font-size: 13px; padding-inline: 8px; }
 }
 body[data-v2] .agenda > li:has(> [hidden]) { display: none; }
 body[data-v2] .agenda [data-event-row][hidden] { display: none; }

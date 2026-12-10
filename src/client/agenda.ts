@@ -89,7 +89,10 @@ export function initAgenda() {
     event.preventDefault();
     calendarMode = !calendarMode;
     switcher.setAttribute('aria-pressed', String(calendarMode));
-    viewLabel.textContent = calendarMode ? 'Ver em lista' : 'Ver em calendário';
+    viewLabel.textContent = calendarMode ? 'Lista' : 'Calendário';
+    for (const icon of switcher.querySelectorAll('[data-agenda-icon]')) {
+      icon.toggleAttribute('hidden', icon.getAttribute('data-agenda-icon') !== (calendarMode ? 'list' : 'calendar'));
+    }
     apply();
   };
   switcher.addEventListener('click', toggle);

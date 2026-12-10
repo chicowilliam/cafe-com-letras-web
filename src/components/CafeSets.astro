@@ -39,7 +39,7 @@ const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
           {featured.embed && <>
             <button type="button" class="btn" data-set-embed={featured.embed} data-platform={featured.platform} hidden>Carregar player do {featured.platform}</button>
             <p class="meta" data-set-privacy hidden>Ao carregar, você se conecta ao serviço externo.</p>
-            <div data-set-slot></div>
+            <div data-set-slot hidden><p class="set-loading meta" data-set-status role="status"></p></div>
             <button type="button" class="link" data-set-stop hidden>Fechar player</button>
           </>}
           <a class="link" href={featured.url} target="_blank" rel="noopener noreferrer">{sequence ? 'Ouvir em sequência' : 'Ouvir'} no {featured.platform}</a>
@@ -66,7 +66,7 @@ const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
           <a class="btn btn-2" href={item.embed ? urlFor(item) : item.url} data-set-embed={item.embed}
             data-platform={item.platform} aria-label={`Ouvir ${item.title}, de ${item.dj}, no ${item.platform}`}>Ouvir</a>
           {item.embed && <div class="set-player set-list-player" data-set-panel hidden>
-            <div data-set-slot></div>
+            <div data-set-slot hidden><p class="set-loading meta" data-set-status role="status"></p></div>
             <button type="button" class="link" data-set-stop>Fechar player</button>
             <a class="link" href={item.url} target="_blank" rel="noopener noreferrer">Ouvir no {item.platform}</a>
           </div>}
@@ -80,11 +80,14 @@ const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
   </div>
 </section>}
 <script>
-  let active: { trigger: HTMLElement; frame: HTMLIFrameElement; panel: HTMLElement | null; close: HTMLButtonElement } | undefined;
+  let active: { trigger: HTMLElement; frame: HTMLIFrameElement; slot: HTMLElement; timer: number; panel: HTMLElement | null; close: HTMLButtonElement } | undefined;
 
   function stopPlayer(restoreFocus = false) {
     if (!active) return;
-    const { trigger, frame, panel, close } = active;
+    const { trigger, frame, slot, timer, panel, close } = active;
+    window.clearTimeout(timer);
+    slot.hidden = true;
+    slot.removeAttribute('data-loading');
     frame.remove();
     if (panel) panel.hidden = true;
     close.hidden = true;
@@ -101,7 +104,9 @@ const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
     const close = player?.querySelector<HTMLButtonElement>('[data-set-stop]');
     const panel = player?.querySelector<HTMLElement>('[data-set-panel]') ?? null;
     const src = trigger.dataset.setEmbed;
-    if (!slot || !close || !src) continue;
+    const status = slot?.querySelector<HTMLElement>('[data-set-status]');
+    const direct = player?.querySelector<HTMLAnchorElement>('.set-player a[target], a[target]');
+    if (!slot || !status || !close || !src) continue;
 
     trigger.hidden = false;
     trigger.setAttribute('aria-expanded', 'false');
@@ -117,17 +122,35 @@ const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
       stopPlayer();
       const frame = document.createElement('iframe');
       frame.title = `Player oficial do ${trigger.dataset.platform}`;
-      frame.src = src;
       frame.referrerPolicy = 'strict-origin-when-cross-origin';
       frame.allowFullscreen = true;
       if (trigger.dataset.platform === 'Spotify') frame.allow = 'encrypted-media';
       if (panel) panel.hidden = false;
+      slot.hidden = false;
+      slot.dataset.platform = trigger.dataset.platform;
+      slot.dataset.loading = '';
+      status.hidden = false;
+      status.textContent = 'Carregando player…';
+      const finish = (failed: boolean) => {
+        if (active?.frame !== frame) return;
+        window.clearTimeout(active.timer);
+        slot.removeAttribute('data-loading');
+        status.hidden = !failed;
+        if (!failed) return;
+        frame.remove();
+        status.textContent = 'Player indisponível no momento.';
+        if (direct) status.append(' ', direct.cloneNode(true));
+      };
+      frame.addEventListener('load', () => finish(false), { once: true });
+      frame.addEventListener('error', () => finish(true), { once: true });
+      const timer = window.setTimeout(() => finish(true), 10_000);
+      active = { trigger, frame, slot, timer, panel, close };
+      frame.src = src;
       slot.append(frame);
-      active = { trigger, frame, panel, close };
       close.hidden = false;
       if (trigger instanceof HTMLButtonElement) trigger.hidden = true;
       trigger.setAttribute('aria-expanded', 'true');
-      frame.focus();
+      close.focus({preventScroll:true});
     });
   }
 </script>
@@ -147,10 +170,19 @@ const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
 .set-player button.link { border:0; background:none; color:inherit; cursor:pointer; }
 .set-list-player { grid-column:2 / -1; min-width:0; }
 .set-list-player .link + .link { margin-inline-start:12px; }
-.set-player :global(iframe) { display:block; width:100%; height:166px; border:0; margin-block:8px; }
-.set-player :global(iframe[title$="Spotify"]) { height:152px; }
-.set-player :global(iframe[title$="Mixcloud"]) { height:120px; }
-.set-player :global(iframe[title$="YouTube"]) { height:auto; aspect-ratio:16/9; }
+[data-set-slot] { position:relative; min-height:166px; margin-block:8px; }
+[data-set-slot][data-platform="Spotify"] { min-height:152px; }
+[data-set-slot][data-platform="Mixcloud"] { min-height:120px; }
+[data-set-slot][data-platform="YouTube"] { min-height:0; aspect-ratio:16/9; }
+.set-player :global(iframe) { position:absolute; inset:0; display:block; width:100%; height:100%; border:0; }
+[data-set-slot][data-loading] :global(iframe) { visibility:hidden; }
+.set-loading:not([hidden]) { position:absolute; inset:0; display:grid; place-content:center; text-align:center; padding:8px; background:var(--pedra); }
+[data-loading] .set-loading::before {
+  content:""; width:15px; height:15px; margin:0 auto 8px; border:1px solid currentColor;
+  border-right-color:transparent;border-radius:50%;animation:set-wait .8s linear infinite;
+}
+@keyframes set-wait { to { transform:rotate(1turn); } }
+@media (prefers-reduced-motion:reduce) { [data-loading] .set-loading::before { animation:none; } }
 .set-list-name { min-width:0; overflow-wrap:anywhere; }
 .set-list-name p a { text-underline-offset:.18em; text-decoration-color:var(--linha); }
 .set-list-name p a:hover { text-decoration-color:currentColor; }

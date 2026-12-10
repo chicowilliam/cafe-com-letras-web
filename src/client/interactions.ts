@@ -255,35 +255,65 @@ if(menuItems&&menuFilters){
   rows:Array.from(element.querySelectorAll<HTMLElement>('.row')),
  }));
  const status=document.querySelector('#menu-filter-status');
+ const search=document.querySelector<HTMLElement>('[data-menu-search]');
+ const input=search?.querySelector('input');
+ const clear=search?.querySelector('button');
+ const normalize=(value:string)=>value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
+ const index=new Map(groups.flatMap(({rows})=>rows.map(row=>[row,normalize(
+  Array.from(row.querySelectorAll('.n,.d,[data-ingredients]'),field=>
+   field.getAttribute('data-ingredients')??field.textContent??'').join(' ')
+ )] as const)));
  let activeFilter='all';
- let expanded=new Set<HTMLDetailsElement>();
+ let expanded=new Set(groups.filter(group=>group.element.open).map(group=>group.element));
+ let beforeSearch:Set<HTMLDetailsElement>|undefined;
+
+ function apply(){
+  const terms=normalize(input?.value.trim()??'').split(/\s+/).filter(Boolean);
+  if(terms.length&&!beforeSearch)beforeSearch=new Set(groups.filter(group=>group.element.open).map(group=>group.element));
+  let count=0;
+  for(const {element,count:label,rows} of groups){
+   let visible=0;
+   for(const row of rows){
+    const category=activeFilter==='vegan'?!row.querySelector('[data-vegan]'):activeFilter==='share'&&element.dataset.menuGroup!=='share';
+    row.hidden=category||!terms.every(term=>index.get(row)?.includes(term));
+    if(!row.hidden)visible++;
+   }
+   element.hidden=visible===0;
+   element.open=terms.length?visible>0:beforeSearch?beforeSearch.has(element):activeFilter==='all'?expanded.has(element):visible>0;
+   if(label)label.textContent=visible===1?'1 item':`${visible} itens`;
+   count+=visible;
+  }
+  if(!terms.length)beforeSearch=undefined;
+  if(clear)clear.hidden=!input?.value;
+  if(status){
+   status.textContent=!count?'Nenhum item encontrado':count===1?'1 item encontrado.':`${count} itens encontrados.`;
+   status.classList.toggle('sr-only',count!==0);
+  }
+ }
 
  menuFilters.hidden=false;
+ if(search)search.hidden=false;
+ input?.addEventListener('input',apply);
+ clear?.addEventListener('click',()=>{
+  if(!input)return;
+  input.value='';
+  apply();
+  input.focus();
+ });
  for(const button of filters){
   button.addEventListener('click',()=>{
    const filter=button.dataset.menuFilter;
    if(!filter||filter===activeFilter)return;
-   if(activeFilter==='all')expanded=new Set(groups.map(group=>group.element).filter(group=>group.open));
-
-   let count=0;
-   for(const {element,count:label,rows} of groups){
-    let visible=0;
-    for(const row of rows){
-     row.hidden=filter==='vegan' ? !row.querySelector('[data-vegan]')
-      : filter==='share' && element.dataset.menuGroup!=='share';
-     if(!row.hidden)visible++;
-    }
-    element.hidden=visible===0;
-    element.open=filter==='all'?expanded.has(element):visible>0;
-    if(label)label.textContent=visible===1?'1 item':`${visible} itens`;
-    count+=visible;
-   }
+   if(activeFilter==='all')expanded=beforeSearch??new Set(groups.filter(group=>group.element.open).map(group=>group.element));
+   if(beforeSearch)beforeSearch=filter==='all'?expanded:new Set(groups.filter(({element,rows})=>
+    filter==='share'?element.dataset.menuGroup==='share':rows.some(row=>row.querySelector('[data-vegan]'))
+   ).map(group=>group.element));
    for(const control of filters){
     control.classList.toggle('on',control===button);
     control.setAttribute('aria-pressed',String(control===button));
    }
    activeFilter=filter;
-   if(status)status.textContent=count===1?'1 item encontrado.':`${count} itens encontrados.`;
+   apply();
   });
  }
 }

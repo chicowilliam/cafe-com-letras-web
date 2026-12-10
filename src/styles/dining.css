@@ -174,3 +174,14 @@
 
 .veg-badge { background: transparent; color: var(--color-vegan); box-shadow: inset 0 0 0 1px var(--color-vegan); }
 .menu-note { margin-top: 18px; font-size: 14px; color: var(--color-text-muted); }
+
+.dining-search:not([hidden]) {
+  display:flex;align-items:center;gap:8px;width:min(100%, 25rem);min-height:44px;
+  margin-block:0 16px;padding-inline-start:12px;border:1px solid var(--linha);
+  border-radius:12px;color:var(--texto-2);background:var(--papel);
+}
+.dining-search input { flex:1;min-width:0;width:100%;min-height:44px;border:0;background:none;color:var(--tinta);font:inherit;font-size:16px; }
+.dining-search input::-webkit-search-cancel-button { display:none; }
+.dining-search button { display:grid;place-items:center;width:44px;height:44px;flex:none;cursor:pointer; }
+.dining-search button[hidden] { display:none; }
+#menu-filter-status:not(.sr-only) { margin-block:12px; }
