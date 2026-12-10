@@ -48,7 +48,9 @@ function extrasHome(s: Sugestao, size: number) {
   const linhas: [string, Extra][] = [];
   if (s.avulso) linhas.push(['Só o prato principal', s.avulso]);
   if (s.petisco) linhas.push(['Para petiscar', s.petisco]);
-  return linhas.map(([label, e]) => `<div class="flex justify-between gap-[12px]" style="padding:6px 0 0;font-size:${size}px;line-height:1.35"><span><span class="tag" style="display:block;opacity:.8;font-size:${Math.max(11, size - 4)}px">${label}</span><span style="font-weight:600">${esc(e.nome)}${e.descricao ? ` <span style="font-weight:400">(${esc(e.descricao)})</span>` : ''}</span></span><span class="mono" style="white-space:nowrap;align-self:end">${brl(e.preco)}</span></div>`).join('');
+  if (!linhas.length) return '';
+  // Separador sutil: avulso e petisco não fazem parte da sequência do menu.
+  return `<div class="chef-extras-home" style="margin-top:12px;padding-top:6px;border-top:1px dashed color-mix(in srgb, currentColor 45%, transparent)">` + linhas.map(([label, e]) => `<div class="flex justify-between gap-[12px]" style="padding:6px 0 0;font-size:${size}px;line-height:1.35"><span><span class="tag" style="display:block;opacity:.8;font-size:${Math.max(11, size - 4)}px">${label}</span><span style="font-weight:600">${esc(e.nome)}${e.descricao ? ` <span style="font-weight:400">(${esc(e.descricao)})</span>` : ''}</span></span><span class="mono" style="white-space:nowrap;align-self:end">${brl(e.preco)}</span></div>`).join('') + '</div>';
 }
 
 const corDe = (s: Sugestao) => s.vegano ? 'var(--color-vegan)' : 'var(--color-mesa)';
@@ -104,7 +106,7 @@ export function renderV2Sugestao(list: Sugestao[]) {
   // Mesmo desenho do Menu do Dia: nome, preço e os pratos (entrada, prato principal, sobremesa), mais avulso e petisco.
   return list.map((s) => {
     const pratos = ORDEM.filter(([k]) => s.etapas[k]?.trim()).map(([k, label]) => `<div><dt>${label}</dt><dd>${esc(s.etapas[k]!.trim())}</dd></div>`).join('');
-    const extras = [s.avulso ? `<div><dt>Só o prato principal</dt><dd>${esc(s.avulso.nome)} · ${brl(s.avulso.preco)}</dd></div>` : '', s.petisco ? `<div><dt>Para petiscar</dt><dd>${esc(s.petisco.nome)}${s.petisco.descricao ? ` (${esc(s.petisco.descricao)})` : ''} · ${brl(s.petisco.preco)}</dd></div>` : ''].join('');
+    const extras = [s.avulso ? `<div class="chef-extra-sep"><dt>Só o prato principal</dt><dd>${esc(s.avulso.nome)} · ${brl(s.avulso.preco)}</dd></div>` : '', s.petisco ? `<div${s.avulso ? '' : ' class="chef-extra-sep"'}><dt>Para petiscar</dt><dd>${esc(s.petisco.nome)}${s.petisco.descricao ? ` (${esc(s.petisco.descricao)})` : ''} · ${brl(s.petisco.preco)}</dd></div>` : ''].join('');
     return `<li class="opcao-almoco menu-do-dia sugestao-chef"><span class="tipo"><a href="/gastronomia/#chef">Sugestão do chef · ${esc(s.nome)}</a>${s.vegano ? vegan : ''}</span>${s.preco ? `<span class="preco">${brl(s.preco)}</span>` : ''}<dl class="prato menu-cursos">${pratos}${extras}</dl></li>`;
   }).join('');
 }
