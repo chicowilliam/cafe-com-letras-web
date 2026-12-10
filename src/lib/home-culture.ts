@@ -6,7 +6,7 @@ export const galleryVisitCopy = 'Na Galeria Sopro, nas paredes do Café, aberta 
 export function renderSoproMark() {
   return `<span class="sr">Galeria Sopro, a galeria do Café</span>
       <img src="/brand/sopro-creme.png" alt="" width="664" height="236" loading="lazy" decoding="async">
-      <span class="sopro-assinatura" aria-hidden="true">galeria do café</span>`;
+      <span class="sopro-assinatura" aria-hidden="true">a galeria do café</span>`;
 }
 
 export function renderGalleryHeading() {
