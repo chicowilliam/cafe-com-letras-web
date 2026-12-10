@@ -6,6 +6,7 @@ import profilesRaw from '../data/artist-profiles.json' with { type: 'json' };
 import highlightsRaw from '../data/home-highlights.json' with { type: 'json' };
 import { agendaPresentation, agendaSupplement, isPresentationType, presentationCopy } from './event-presentation.ts';
 import { coverCredit, currentExhibition, currentReparar } from './home-exhibitions.ts';
+import { renderSoproMark } from './home-culture.ts';
 import type { CalendarEvent } from './types';
 
 export type StageEvent = CalendarEvent;
@@ -250,7 +251,7 @@ function renderV2Exhibition(day: string) {
   const credit = current && coverCredit(current);
   const caption = solo ? esc(solo.credit) : credit ? `<cite>${esc(credit.title)}</cite>, de ${esc(credit.artist)}` : '';
   const { cover } = exhibition;
-  return `<div class="palco-editorial"><h2 class="titulo-bloco">Para ver devagar</h2>
+  return `<div class="palco-editorial palco-sopro"><h2 class="sopro-cabeca"><span class="meta sopro-rotulo">Exposições</span><span class="sopro-marca">${renderSoproMark()}</span></h2>
     <div class="palco-corpo">
      <figure><img src="${esc(cover.src)}" srcset="${esc(cover.small)} ${solo ? 640 : 440}w, ${esc(cover.src)} ${cover.width}w" sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 400px, 380px" width="${cover.width}" height="${cover.height}" alt="${esc(cover.alt)}" decoding="async">${caption ? `<figcaption class="credito">${caption}</figcaption>` : ''}</figure>
      <div class="pilha"><h1 class="ev-nome">${esc(exhibition.title)}</h1><p class="palco-artista">${esc(exhibition.artistsLine)}</p>

@@ -59,14 +59,14 @@ const afterMidnight=stateAt('2026-12-03T03:00:00Z');
 assert.notEqual(homeSignature(musicToday),homeSignature(afterMidnight));
 for(const day of [afterMidnight,stateAt('2026-12-02T00:00:00Z')]){
  const html=highlight(day);
- assert.match(html,/Para ver devagar/);
+ assert.match(html,/Exposições[\s\S]+sopro-creme\.png[\s\S]+galeria do café/);
  assert.match(html,/Re\(parar\)/);
  assert.match(html,/Foto: Vini Souza, série Peso/);
  assert.match(html,/\/artistas\/vini-souza\//);
 }
 const gap=highlight(stateAt('2027-01-19T16:00:00Z',[]));
 assert.match(gap,/Próximas atrações[\s\S]+href="\/programacao\/">Programação completa/);
-assert.doesNotMatch(gap,/Para ver devagar|Programação do Café/);
+assert.doesNotMatch(gap,/palco-sopro|Programação do Café/);
 const nextExhibition=highlight(stateAt('2027-01-21T16:00:00Z',[]));
 assert.match(nextExhibition,/Para eu Não Me Doer[\s\S]+Petchó Silveira e Luiza Azam/);
 assert.match(nextExhibition,/<cite>Abraço<\/cite>, de Luiza Azam/);
