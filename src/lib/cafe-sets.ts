@@ -72,7 +72,7 @@ export const cafeSets = (records as CafeSetRecord[]).map(record => {
   ids.add(record.id);
   slugs.add(record.slug);
   return { ...record, embed };
-}).sort((a, b) => b.released.localeCompare(a.released) || a.slug.localeCompare(b.slug));
+}).sort((a, b) => b.released.localeCompare(a.released));
 
 export type CafeSet = typeof cafeSets[number];
 export const setFrameOrigins = [...new Set(cafeSets.flatMap(set => set.embed ? [new URL(set.embed).origin] : []))];

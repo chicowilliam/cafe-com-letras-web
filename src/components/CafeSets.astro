@@ -4,15 +4,30 @@ import { cafeSets } from '../lib/cafe-sets';
 import CafeSetCover from './CafeSetCover.astro';
 interface Props { mode?: 'home' | 'catalog' | 'detail'; set?: CafeSet }
 const { mode = 'home', set } = Astro.props;
-const featured = set ?? cafeSets.find(item => item.featured) ?? cafeSets[0];
-const listing = mode === 'home' ? cafeSets.slice(0, 6) : cafeSets;
+const featured = mode === 'home' ? undefined : set ?? cafeSets[0];
+const listing = cafeSets;
 const seriesLabel = (item: CafeSet) => item.series === '30-anos' ? '30 anos do Café' : 'Jazz Remixed · Savassi Festival';
 const sequence = featured?.embed?.startsWith('https://open.spotify.com/embed/playlist/')
   || featured?.embed?.startsWith('https://www.youtube-nocookie.com/embed/videoseries?');
+// Destaques da semana: o set mais novo fica fixo até sair outro; ao lado, um dos 30 anos e um do
+// Jazz Remixed, trocando toda segunda-feira (horário de Brasília). Sets com foto entram primeiro no rodízio.
+// O build já escolhe a semana; o script da página corrige se o site não for reconstruído na virada.
+const weekStart = Date.parse('2026-01-05T03:00:00Z');
+const weekNumber = Math.floor((Date.now() - weekStart) / 604_800_000);
+const newest = cafeSets[0];
+const weekGroups = [
+  ...(newest ? [{ items: [newest], fixed: true, label: 'Novidade' }] : []),
+  ...(['30-anos', 'jazz-remixed'] as const).map(series => ({
+    items: cafeSets.filter(item => item.series === series && item !== newest)
+      .sort((a, b) => Number(!a.photo) - Number(!b.photo) || a.released.localeCompare(b.released) || a.slug.localeCompare(b.slug)),
+    fixed: false, label: undefined as string | undefined,
+  })),
+].filter(group => group.items.length)
+  .map(group => ({ ...group, pick: group.fixed ? 0 : weekNumber % group.items.length }));
 const festival = 'https://www.savassifestival.com.br/';
 const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
 ---
-{featured && <section class="secao cafe-sets" aria-labelledby="t-cafe-sets">
+{(mode === 'home' ? cafeSets.length > 0 : featured) && <section class="secao cafe-sets" aria-labelledby="t-cafe-sets">
   <div class="wrap">
     <header class="sets-heading">
       <div>
@@ -23,13 +38,12 @@ const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
       </div>
       {mode !== 'catalog' && <a class="link" href="/sets/">Todos os sets</a>}
     </header>
-    {mode !== 'catalog' && <article class="set-feature">
+    {mode === 'detail' && featured && <article class="set-feature">
       <figure>{featured.photo
         ? <><img src={featured.photo} alt={featured.dj} width="640" height="480" loading="lazy" decoding="async" />
           {featured.photoCredit && <figcaption class="meta">Foto: {featured.photoCredit}</figcaption>}</>
         : <CafeSetCover set={featured} />}</figure>
       <div class="set-feature-copy">
-        {mode === 'home' && <><p class="meta">{featured.featured ? 'Set em destaque' : 'Set mais recente'}</p><h3 class="h3">{featured.dj}</h3></>}
         <p class="set-title">{featured.title}</p>
         {featured.series === 'jazz-remixed' ? <a class="set-series" href={festival}>{seriesLabel(featured)}</a>
           : featured.series && <p class="set-series">{seriesLabel(featured)}</p>}
@@ -46,10 +60,28 @@ const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
         </div>
       </div>
     </article>}
-    {mode !== 'detail' && <>
-      {mode === 'home'
-        ? <h3 class="rotulo sets-list-title">Sets mais recentes</h3>
-        : <h2 class="rotulo sets-list-title">Do mais novo ao mais antigo</h2>}
+    {mode === 'home' && <>
+      <h3 class="rotulo sets-list-title">Destaques da semana</h3>
+      <div class="sets-week">
+        {weekGroups.map(group => <ul class="sets-week-group" data-week-group data-fixed={group.fixed ? '' : undefined}>
+          {group.items.map((item, index) => <li hidden={index !== group.pick}>
+            <a class="sets-week-card" href={urlFor(item)}>
+              <figure>{item.photo
+                ? <img src={item.photo} alt="" width="640" height="480" loading="lazy" decoding="async" />
+                : <CafeSetCover set={item} />}</figure>
+              <span class="set-series">{[group.label, item.series ? seriesLabel(item) : 'Sets do Café'].filter(Boolean).join(' · ')}</span>
+              <strong class="h3">{item.dj}</strong>
+              <span class="set-title">{item.title}</span>
+              <span class="meta">{[item.duration, item.platform].join(' · ')}</span>
+              <span class="sets-week-desc">{item.description}</span>
+              <span class="link">Ouvir o set</span>
+            </a>
+          </li>)}
+        </ul>)}
+      </div>
+    </>}
+    {mode === 'catalog' && <>
+      <h2 class="rotulo sets-list-title">Do mais novo ao mais antigo</h2>
       <ul class="sets-list">
         {listing.map(item => <li data-set-player>
           <CafeSetCover set={item} compact />
@@ -74,12 +106,20 @@ const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
       </ul>
     </>}
     <div class="sets-footer">
-      <p>Quer saber quando sai o próximo set? <a href={mode === 'home' ? '#t-news' : '/#t-news'}>Receba no seu e-mail.</a></p>
+      {mode === 'home'
+        ? <p>Tem {cafeSets.length} sets para ouvir, entre comemorações dos 30 anos, Jazz Remixed e outros. <a href="#t-news">Receba no seu e-mail</a> quando sair um novo.</p>
+        : <p>Quer saber quando sai o próximo set? <a href="/#t-news">Receba no seu e-mail.</a></p>}
       {mode === 'home' && <a class="btn" href="/sets/">Ver todos os sets</a>}
     </div>
   </div>
 </section>}
 <script>
+  const weekNumber = Math.floor((Date.now() - Date.parse('2026-01-05T03:00:00Z')) / 604_800_000);
+  for (const group of document.querySelectorAll<HTMLElement>('[data-week-group]:not([data-fixed])')) {
+    const items = [...group.children] as HTMLElement[];
+    const pick = Math.max(0, weekNumber) % items.length;
+    items.forEach((item, index) => { item.hidden = index !== pick; });
+  }
   let active: { trigger: HTMLElement; frame: HTMLIFrameElement; slot: HTMLElement; timer: number; panel: HTMLElement | null; close: HTMLButtonElement } | undefined;
 
   function stopPlayer(restoreFocus = false) {
@@ -196,7 +236,16 @@ a.set-series { color:var(--palco); }
 .sets-list li > .btn { grid-column:3; grid-row:1 / span 2; }
 .cafe-sets :is(.btn,button) { min-height:44px; border-radius:12px; padding-inline:14px; }
 .sets-footer { padding-top:22px; align-items:center; }
+.sets-week { display:grid; gap:24px; padding-top:16px; }
+.sets-week-group { margin:0; padding:0; list-style:none; }
+.sets-week-group li[hidden] { display:none; }
+.sets-week-card { display:grid; gap:6px; justify-items:start; color:inherit; text-decoration:none; }
+.sets-week-card figure { margin:0 0 8px; width:100%; font-size:clamp(18px,3vw,28px); }
+.sets-week-card img,.sets-week-card figure :global(.set-cover) { display:block; width:100%; aspect-ratio:4/3; object-fit:cover; }
+.sets-week-desc { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+.sets-week-card:hover .link,.sets-week-card:focus-visible .link { text-decoration-color:currentColor; }
 @media (min-width:768px) {
+  .sets-week { grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:32px; }
   .set-feature { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:32px; }
   .sets-list li { grid-template-columns:64px minmax(0,1fr) minmax(0,36%) auto; }
   .sets-list li > :global(.set-cover),.sets-list li > .btn { grid-row:auto; }

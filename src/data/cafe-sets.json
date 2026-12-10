@@ -10,13 +10,12 @@
     "platform": "Spotify",
     "url": "https://open.spotify.com/playlist/4dqxVxJ93SqsbQsw0KOPJM",
     "description": "Marcelo de Andrade tocou como Klang nas décadas de 1990 e 2000, na cena eletrônica de Belo Horizonte, em festas e espaços como A Obra, Café com Letras e Festa Fetiche, além do Festival Eletronika, onde abriu o show de Tom Zé com a banda Tortoise. No Café, chegou a apresentar um projeto de drum and bass e baixo. Seu som transita pelo downtempo, breakbeat, jungle, drum and bass, electro, house, jazz, soul, funk, bossa nova, rock alternativo e música brasileira underground.",
-    "photo": "/img/sets/klang-30-anos-960.webp",
-    "featured": true
+    "photo": "/img/sets/klang-30-anos-960.webp"
   },
   {
     "id": "30a-leo-mille",
     "slug": "leo-mille-cafe-com-letras-tributo",
-    "dj": "Léo Mille",
+    "dj": "DJ Léo Mille",
     "title": "Café com Letras - Tributo",
     "series": "30-anos",
     "released": "2026-12-10",
@@ -29,7 +28,7 @@
   {
     "id": "30a-marquinhos-free-time",
     "slug": "marquinhos-free-time-cafe-30",
-    "dj": "Marquinhos Free Time",
+    "dj": "DJ Marquinhos Free Time",
     "title": "Café 30 MC Freetime",
     "series": "30-anos",
     "released": "2026-12-10",
@@ -66,7 +65,7 @@
   {
     "id": "30a-jeff",
     "slug": "jeff-os-proximos-30",
-    "dj": "Jeff Santos",
+    "dj": "DJ Jeff Santos",
     "title": "Os próximos 30",
     "series": "30-anos",
     "released": "2026-12-10",
@@ -79,7 +78,7 @@
   {
     "id": "30a-seu-muniz-vol-2",
     "slug": "seu-muniz-cafe-com-letras-30-anos-vol-2",
-    "dj": "Seu Muniz",
+    "dj": "DJ Seu Muniz",
     "title": "Café com Letras 30 anos · Vol. 2",
     "series": "30-anos",
     "edition": "Vol. 2",
@@ -93,7 +92,7 @@
   {
     "id": "30a-seu-muniz-vol-1",
     "slug": "seu-muniz-cafe-com-letras-30-anos-vol-1",
-    "dj": "Seu Muniz",
+    "dj": "DJ Seu Muniz",
     "title": "Café com Letras 30 anos · Vol. 1",
     "series": "30-anos",
     "edition": "Vol. 1",
@@ -107,7 +106,7 @@
   {
     "id": "30a-ivan-monteiro",
     "slug": "ivan-monteiro-30-anos-de-jazz",
-    "dj": "Ivan Monteiro",
+    "dj": "DJ Ivan Monteiro",
     "title": "30 anos de Jazz do Café com Letras",
     "series": "30-anos",
     "released": "2026-12-10",
@@ -133,7 +132,7 @@
   {
     "id": "30a-fausto",
     "slug": "fausto-cafe-com-letras-30-anos",
-    "dj": "Fausto",
+    "dj": "DJ Fausto",
     "title": "Café com Letras 30 anos",
     "series": "30-anos",
     "released": "2026-12-10",
@@ -145,7 +144,7 @@
   {
     "id": "30a-robinho",
     "slug": "robinho-30-anos-cafe-com-letras",
-    "dj": "Robinho",
+    "dj": "DJ Robinho",
     "title": "30 anos Café com Letras",
     "series": "30-anos",
     "released": "2026-12-10",
@@ -158,7 +157,7 @@
   {
     "id": "jr-2026-paola-vigorito",
     "slug": "paola-vigorito-collect-radio",
-    "dj": "Paola Vigorito",
+    "dj": "DJ Paola Vigorito",
     "title": "Collect Radio · 19 de agosto de 2024",
     "series": "jazz-remixed",
     "edition": "Edição 2026",
@@ -171,7 +170,7 @@
   {
     "id": "jr-2026-tobeats",
     "slug": "tobeats-set-jazz",
-    "dj": "Tobeats",
+    "dj": "DJ Tobeats",
     "title": "Set Jazz",
     "series": "jazz-remixed",
     "edition": "Edição 2026",
