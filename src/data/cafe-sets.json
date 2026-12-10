@@ -1,5 +1,46 @@
 [
   {
+    "id": "30a-seu-muniz-vol-2",
+    "slug": "seu-muniz-cafe-com-letras-30-anos-vol-2",
+    "dj": "Seu Muniz",
+    "title": "Café com Letras 30 anos · Vol. 2",
+    "series": "30-anos",
+    "edition": "Vol. 2",
+    "released": "2026-12-10",
+    "duration": "1h04",
+    "platform": "Spotify",
+    "url": "https://open.spotify.com/playlist/30nnLdb25dNPOBG9GbuAyN",
+    "description": "Um dos DJs mais respeitados e ecléticos de Belo Horizonte, Seu Muniz transita entre pop, rock, nu jazz, soul, funk, samba, samba-rock, indie e clássicos dos anos 1980, 1990 e 2000. Toca no Café e em casas como A Obra, Savá Pub, Mi Corazón e Baixaria. Neste volume, reúne músicas mais recentes que discoteca no Café.",
+    "photo": "/img/sets/seu-muniz-30-anos-960.webp",
+    "featured": true
+  },
+  {
+    "id": "30a-ivan-monteiro",
+    "slug": "ivan-monteiro-30-anos-de-jazz",
+    "dj": "Ivan Monteiro",
+    "title": "30 anos de Jazz do Café com Letras",
+    "series": "30-anos",
+    "released": "2026-12-10",
+    "duration": "59 min",
+    "platform": "Spotify",
+    "url": "https://open.spotify.com/playlist/1ULKBdEGeaAG98ax63UieG",
+    "description": "Ivan Monteiro é curador do Savassi Festival desde a primeira edição e também curador do Clube de Jazz do Café. Foi apresentador e produtor do programa On The Jazz, na rádio Geraes FM. Colecionador, gosta de compartilhar a experiência de ouvir música com atenção e sensibilidade."
+  },
+  {
+    "id": "30a-palomita",
+    "slug": "palomita-dj-cafe-com-letras-30-anos",
+    "dj": "Palomita DJ",
+    "title": "Palomita Dj para Café com Letras - 30 anos",
+    "series": "30-anos",
+    "released": "2026-12-10",
+    "duration": "1h03",
+    "platform": "Spotify",
+    "url": "https://open.spotify.com/playlist/69OVDH0pCBoo508Y4T9Fhi",
+    "description": "Palomita é DJ, produtora cultural, curadora musical e comunicadora visual em Belo Horizonte. Pesquisou a cultura popular e de rua por mais de uma década e tem ampla pesquisa em música brasileira e paisagens sonoras. Gosta de privilegiar o público e busca provocar, com a música, um conforto que vai além dos corpos e ouvidos presentes.",
+    "photo": "/img/sets/palomita-30-anos-853.webp",
+    "photoCredit": "Carlos Hauck"
+  },
+  {
     "id": "30a-fausto",
     "slug": "fausto-cafe-com-letras-30-anos",
     "dj": "Fausto",
