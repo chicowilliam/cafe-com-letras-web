@@ -1,5 +1,19 @@
 [
   {
+    "id": "30a-leo-mille",
+    "slug": "leo-mille-cafe-com-letras-tributo",
+    "dj": "Léo Mille",
+    "title": "Café com Letras - Tributo",
+    "series": "30-anos",
+    "released": "2026-12-10",
+    "duration": "5h",
+    "platform": "Spotify",
+    "url": "https://open.spotify.com/playlist/6ujQjtuJGvnNWU1zQFySqZ",
+    "description": "Uma playlist dedicada ao Café, onde Léo Mille toca desde os primeiros anos da casa. Pioneiro da cena eletrônica de Belo Horizonte, colecionador de música instrumental e ex-programador de rádio, ele faz uma viagem entre o jazz, o soul, os ritmos afro e a deep house, sua principal marca como DJ.",
+    "photo": "/img/sets/leo-mille-tributo-640.webp",
+    "featured": true
+  },
+  {
     "id": "30a-marquinhos-free-time",
     "slug": "marquinhos-free-time-cafe-30",
     "dj": "Marquinhos Free Time",
@@ -10,8 +24,7 @@
     "platform": "Spotify",
     "url": "https://open.spotify.com/playlist/5duXRShIIpDrXkwtcTvUg2",
     "description": "Marcos Corrêa, o Marquinhos, foi o primeiro DJ a tocar no Café com Letras. Produtor e idealizador do programa Freetime, tem 20 anos de atuação no rádio em Belo Horizonte. No repertório, traz o synthpop e o pop rock do Reino Unido, passando também pelos Estados Unidos, França e Brasil, sempre pensando a música como uma forma de encontro e emoção.",
-    "photo": "/img/sets/marquinhos-free-time-30-anos-1170.webp",
-    "featured": true
+    "photo": "/img/sets/marquinhos-free-time-30-anos-1170.webp"
   },
   {
     "id": "30a-dj-cab",
@@ -40,14 +53,15 @@
   {
     "id": "30a-jeff",
     "slug": "jeff-os-proximos-30",
-    "dj": "Jeff",
+    "dj": "Jeff Santos",
     "title": "Os próximos 30",
     "series": "30-anos",
     "released": "2026-12-10",
     "duration": "1h02",
     "platform": "Spotify",
     "url": "https://open.spotify.com/playlist/5nsDRFE1gvVgQPiIxI5r21",
-    "description": "Uma seleção do DJ Jeff para os 30 anos do Café com Letras."
+    "description": "Jeff Santos passou mais de 15 anos animando a pista em casas noturnas, bares e eventos de BH e região, e também levou seu som a festas em Sydney, na Austrália. Foi sócio da Motor Music, loja e produtora musical. Depois de tantos anos na noite, deixou os toca-discos de lado para se dedicar à produção de eventos e a outra paixão: as caminhadas de longa distância.",
+    "photo": "/img/sets/jeff-santos-30-anos-900.webp"
   },
   {
     "id": "30a-seu-muniz-vol-2",
