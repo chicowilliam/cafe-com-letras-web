@@ -40,8 +40,8 @@ export function setEmbed(platform: CafeSetRecord['platform'], value: string) {
   if (platform === 'Spotify' && host === 'open.spotify.com' && /^\/(episode|track|playlist|album)\/[\da-z]+$/i.test(path)) {
     return `https://open.spotify.com/embed${path}`;
   }
-  if (platform === 'Mixcloud' && ['www.mixcloud.com','mixcloud.com'].includes(host) && /^\/[\w-]+\/[\w-]+$/.test(path)) {
-    return `https://www.mixcloud.com/widget/iframe/?${new URLSearchParams({feed:path+'/',hide_cover:'1'})}`;
+  if (platform === 'Mixcloud' && ['www.mixcloud.com','mixcloud.com'].includes(host) && /^\/[\w-]+\/[\w%-]+$/.test(path)) {
+    return `https://www.mixcloud.com/widget/iframe/?${new URLSearchParams({feed:decodeURIComponent(path)+'/',hide_cover:'1'})}`;
   }
   if (platform === 'SoundCloud' && ['soundcloud.com','www.soundcloud.com'].includes(host) && /^\/[\w%-]+\/(?:sets\/)?[\w%-]+$/.test(path)) {
     return `https://w.soundcloud.com/player/?${new URLSearchParams({url:'https://soundcloud.com'+path,auto_play:'false'})}`;
