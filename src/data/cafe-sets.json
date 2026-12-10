@@ -1,5 +1,20 @@
 [
   {
+    "id": "30a-anderson-noise",
+    "slug": "anderson-noise-cafe-com-letras-30-anos",
+    "dj": "Anderson Noise",
+    "title": "Café com Letras 30 Anos por Anderson Noise",
+    "series": "30-anos",
+    "released": "2026-12-10",
+    "duration": "2h30",
+    "platform": "Mixcloud",
+    "url": "https://www.mixcloud.com/cafecomletras/PENDENTE/",
+    "description": "Mineiro, Anderson Noise é figura central da música eletrônica brasileira desde o fim dos anos 1980. Segundo a Ilustrada, da Folha de S.Paulo, foi ele quem colocou o Brasil no mapa mundial do techno. Já tocou em mais de 33 países, esteve três anos seguidos no Top 100 da DJ Mag UK e criou a Noise Music, primeiro selo brasileiro de techno.",
+    "photo": "/img/sets/anderson-noise-30-anos-1280.webp",
+    "photoCredit": "Fabio Mergulhão",
+    "featured": true
+  },
+  {
     "id": "30a-leo-mille",
     "slug": "leo-mille-cafe-com-letras-tributo",
     "dj": "Léo Mille",
@@ -10,8 +25,7 @@
     "platform": "Spotify",
     "url": "https://open.spotify.com/playlist/6ujQjtuJGvnNWU1zQFySqZ",
     "description": "Uma playlist dedicada ao Café, onde Léo Mille toca desde os primeiros anos da casa. Pioneiro da cena eletrônica de Belo Horizonte, colecionador de música instrumental e ex-programador de rádio, ele faz uma viagem entre o jazz, o soul, os ritmos afro e a deep house, sua principal marca como DJ.",
-    "photo": "/img/sets/leo-mille-tributo-640.webp",
-    "featured": true
+    "photo": "/img/sets/leo-mille-tributo-640.webp"
   },
   {
     "id": "30a-marquinhos-free-time",
