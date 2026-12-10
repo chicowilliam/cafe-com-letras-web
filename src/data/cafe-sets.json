@@ -14,6 +14,18 @@
     "featured": true
   },
   {
+    "id": "30a-penelope",
+    "slug": "dj-penelope-cafe-com-letras-30-anos",
+    "dj": "DJ Penélope",
+    "title": "Café com Letras 30 anos: DJ Penélope",
+    "series": "30-anos",
+    "released": "2026-12-10",
+    "duration": "5h",
+    "platform": "Spotify",
+    "url": "https://open.spotify.com/playlist/6BFUXAMdjYdc7oZ7WXFIvR",
+    "description": "Uma seleção da DJ Penélope para os 30 anos do Café com Letras."
+  },
+  {
     "id": "30a-jeff",
     "slug": "jeff-os-proximos-30",
     "dj": "Jeff",
