@@ -14,6 +14,18 @@
     "featured": true
   },
   {
+    "id": "30a-dj-cab",
+    "slug": "dj-cab-cafe-com-letras-sessions",
+    "dj": "DJ Cab",
+    "title": "Dj Cab - Café Com Letras Sessions",
+    "series": "30-anos",
+    "released": "2026-12-10",
+    "duration": "2h45",
+    "platform": "Spotify",
+    "url": "https://open.spotify.com/playlist/2JPaVkUc4rH9hbAlWTi9yP",
+    "description": "Uma seleção do DJ Cab, Tiago Alves, para os 30 anos do Café com Letras."
+  },
+  {
     "id": "30a-penelope",
     "slug": "dj-penelope-cafe-com-letras-30-anos",
     "dj": "DJ Penélope",
