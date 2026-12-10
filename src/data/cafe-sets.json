@@ -2,7 +2,7 @@
   {
     "id": "30a-anderson-noise",
     "slug": "anderson-noise-30-anos-do-cafe-com-letras",
-    "dj": "Anderson Noise",
+    "dj": "DJ Anderson Noise",
     "title": "30 Anos do Café com Letras, por Anderson Noise",
     "series": "30-anos",
     "released": "2026-12-10",
@@ -13,6 +13,19 @@
     "photo": "/img/sets/anderson-noise-30-anos-1280.webp",
     "photoCredit": "Fabio Mergulhão",
     "featured": true
+  },
+  {
+    "id": "30a-klang",
+    "slug": "dj-klang-30-anos-do-cafe-com-letras",
+    "dj": "DJ Klang",
+    "title": "DJ Klang - 30 anos do Café com Letras",
+    "series": "30-anos",
+    "released": "2026-12-10",
+    "duration": "3h15",
+    "platform": "Spotify",
+    "url": "https://open.spotify.com/playlist/4dqxVxJ93SqsbQsw0KOPJM",
+    "description": "Marcelo de Andrade tocou como Klang nas décadas de 1990 e 2000, na cena eletrônica de Belo Horizonte, em festas e espaços como A Obra, Café com Letras e Festa Fetiche, além do Festival Eletronika, onde abriu o show de Tom Zé com a banda Tortoise. No Café, chegou a apresentar um projeto de drum and bass e baixo. Seu som transita pelo downtempo, breakbeat, jungle, drum and bass, electro, house, jazz, soul, funk, bossa nova, rock alternativo e música brasileira underground.",
+    "photo": "/img/sets/klang-30-anos-960.webp"
   },
   {
     "id": "30a-leo-mille",
