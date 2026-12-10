@@ -1,5 +1,17 @@
 [
   {
+    "id": "30a-fausto",
+    "slug": "fausto-cafe-com-letras-30-anos",
+    "dj": "Fausto",
+    "title": "Café com Letras 30 anos",
+    "series": "30-anos",
+    "released": "2026-12-10",
+    "duration": "3h30",
+    "platform": "Spotify",
+    "url": "https://open.spotify.com/playlist/3aXMkrOfgksrF0JLK70gdO",
+    "description": "Fausto discoteca na noite de Belo Horizonte e, desde 2010, forma com Sandrinha a dupla SaFa DJ. Apaixonado por pesquisa musical e pela cultura do vinil, toca com discos da própria coleção e transita pela música negra e suas vertentes, do soul, funk e hip-hop ao house, passando pela música brasileira."
+  },
+  {
     "id": "30a-robinho",
     "slug": "robinho-30-anos-cafe-com-letras",
     "dj": "Robinho",
