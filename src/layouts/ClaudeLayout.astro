@@ -132,7 +132,7 @@ const [booksBeforeUpcoming,booksBeforeClubs,booksAfterClubs,booksAfterRecent]=ad
   }
   {documentTitle?<main id="conteudo"><slot/></main>
    :custom?<>{custom.html ? <Fragment set:html={adapt(custom.html)} /> : <slot/>}</>
-   :v2Home?<><Fragment set:html={homeMain}/><CafeOpening state={homeState} artists={homeArtists}/><Fragment set:html={homeBeforeSets}/>{cafeSets.length > 0 && <CafeSets/>}<Fragment set:html={homeAfterSets}/><HomeExhibitions/><Fragment set:html={homeBeforeBooks}/><HomeBooks/><Fragment set:html={homeBeforeVisit}/><Visit v2/><Fragment set:html={homeAfterVisit}/></>
+   :v2Home?<><Fragment set:html={homeMain}/><CafeOpening/><Fragment set:html={homeBeforeSets}/>{cafeSets.length > 0 && <CafeSets/>}<Fragment set:html={homeAfterSets}/><HomeExhibitions/><Fragment set:html={homeBeforeBooks}/><HomeBooks/><Fragment set:html={homeBeforeVisit}/><Visit v2/><Fragment set:html={homeAfterVisit}/></>
    :v2Casa?<><Fragment set:html={casaBeforeVisit}/><Visit v2/><Fragment set:html={casaBeforeFAQ}/><FAQ v2/><Fragment set:html={casaAfterFAQ}/></>
    :v2Books?<><Fragment set:html={booksBeforeUpcoming}/><BookRecommendation book={bookRecommendation}/><BookLaunches group="upcoming"/><Fragment set:html={booksBeforeClubs}/><BookClubs/><Fragment set:html={booksAfterClubs}/><BookLaunches group="recent"/><Fragment set:html={booksAfterRecent}/></>
    :<Fragment set:html={adapt(content[name] ?? home)} />}

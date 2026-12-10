@@ -1,11 +1,10 @@
 const opening = document.querySelector<HTMLElement>('[data-cafe-opening]');
 const film = opening?.querySelector('.opening-film');
 const pauseButton = opening?.querySelector<HTMLButtonElement>('[data-pause]');
-const agenda = opening?.querySelector<HTMLElement>('[data-home="openingToday"]');
 
-if (opening && film && pauseButton && agenda) initOpening(opening, film, pauseButton, agenda);
+if (opening && film && pauseButton) initOpening(opening, film, pauseButton);
 
-function initOpening(opening: HTMLElement, film: Element, pauseButton: HTMLButtonElement, agenda: HTMLElement) {
+function initOpening(opening: HTMLElement, film: Element, pauseButton: HTMLButtonElement) {
   const photoCount = film.querySelectorAll('[data-photo]').length + 1;
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const interval = 23_000 / photoCount;
@@ -15,38 +14,6 @@ function initOpening(opening: HTMLElement, film: Element, pauseButton: HTMLButto
   let visible = true;
   let request = 0;
   let timer: number | undefined;
-  let agendaTimer: number | undefined;
-  let activeEvent: string | undefined;
-
-  function scheduleAgenda() {
-    clearTimeout(agendaTimer);
-    if (!ready || paused || !visible || document.hidden) return;
-
-    const entries = [...agenda.querySelectorAll<HTMLElement>('[data-opening-event]')];
-    if (entries.length < 2) return;
-    agendaTimer = window.setTimeout(() => {
-      if (!agenda.matches(':focus-within, :hover')) {
-        const currentIndex = entries.findIndex(entry => !entry.inert);
-        const next = entries[(currentIndex + 1) % entries.length];
-        if (next) setActiveEvent(entries, next);
-      }
-      scheduleAgenda();
-    }, 8500);
-  }
-
-  function setActiveEvent(entries: HTMLElement[], selected: HTMLElement) {
-    activeEvent = selected.dataset.openingEvent;
-    for (const entry of entries) entry.inert = entry !== selected;
-  }
-
-  function syncAgenda() {
-    const entries = [...agenda.querySelectorAll<HTMLElement>('[data-opening-event]')];
-    const selected = entries.find(entry => entry.dataset.openingEvent === activeEvent) ?? entries[0];
-    if (selected) setActiveEvent(entries, selected);
-    else activeEvent = undefined;
-    scheduleAgenda();
-  }
-
   function frameAt(index: number) {
     const existing = film.querySelector<HTMLElement>(`[data-frame="${index}"]`);
     if (existing) return existing;
@@ -102,7 +69,6 @@ function initOpening(opening: HTMLElement, film: Element, pauseButton: HTMLButto
     opening.toggleAttribute('data-paused', paused);
     pauseButton.textContent = paused ? 'Reproduzir animações da abertura' : 'Pausar animações da abertura';
     schedule();
-    scheduleAgenda();
   }
 
   const first = frameAt(0).querySelector('img')!;
@@ -113,15 +79,9 @@ function initOpening(opening: HTMLElement, film: Element, pauseButton: HTMLButto
   });
   pauseButton.addEventListener('click', () => setPaused(!paused));
   motion.addEventListener('change', () => setPaused(motion.matches));
-  document.addEventListener('visibilitychange', () => {
-    schedule();
-    scheduleAgenda();
-  });
-  new MutationObserver(syncAgenda).observe(agenda, {childList: true});
-  syncAgenda();
+  document.addEventListener('visibilitychange', schedule);
   new IntersectionObserver(([entry]) => {
     visible = entry?.isIntersecting ?? false;
     schedule();
-    scheduleAgenda();
   }).observe(opening);
 }

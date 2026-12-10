@@ -85,8 +85,8 @@ body[data-v2] .nav-d{display:none}
   body[data-v2] .topo .wrap{min-height:78px;gap:clamp(var(--s4),1.8vw,var(--s6))}
   body[data-v2] .topo .btn-p{padding-inline:var(--s5)}
   body[data-v2] .marca img{height:48px}
-  body[data-v2] .nav-d{display:flex;align-items:center;gap:clamp(var(--s3),2vw,var(--s6));margin-inline:auto}
-  body[data-v2] .nav-d a{font-family:var(--f-display);font-weight:600;font-size:16px;text-decoration:none;padding:12px 0;border-bottom:2px solid transparent;transition:border-color var(--t-rapida) var(--curva)}
+  body[data-v2] .nav-d{display:flex;align-items:center;gap:clamp(var(--s3),1.5vw,var(--s6));margin-inline:auto}
+  body[data-v2] .nav-d a{font-family:var(--f-display);font-weight:600;font-size:16px;white-space:nowrap;text-decoration:none;padding:12px 0;border-bottom:2px solid transparent;transition:border-color var(--t-rapida) var(--curva)}
   body[data-v2] .nav-d a:is(:hover,:focus-visible){border-bottom-color:var(--linha)}
   body[data-v2] .nav-d a:active{border-bottom-color:var(--tinta)}
   body[data-v2] .nav-d a[aria-current="page"]{border-bottom-color:var(--tinta)}

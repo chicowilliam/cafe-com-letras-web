@@ -2,7 +2,7 @@ import {renderGallerySection} from '../lib/home-culture';
 import { watchAgendaDay } from '../lib/agenda-date';
 // Atualiza "No palco" e "Esta semana" da home pela data de Belo Horizonte,
 // para a virada da meia-noite não depender de um novo deploy.
-import {addDays,bhNow,homeSignature,pickHome,renderMobileStage,renderMobileWeek,renderTodayAtCafe,renderV2Stage,renderV2Week,renderStage,renderWeek,type HomeState,type StageArtist,type StageEvent} from '../lib/home-stage';
+import {addDays,bhNow,homeSignature,pickHome,renderMobileStage,renderMobileWeek,renderV2Stage,renderV2Week,renderStage,renderWeek,type HomeState,type StageArtist,type StageEvent} from '../lib/home-stage';
 import monthIndex from '../data/calendar-months.json';
 
 interface Chunk {events:StageEvent[];artists:StageArtist[]}
@@ -17,7 +17,7 @@ function month(key:string){
  }
  return request;
 }
-const renderers:Record<string,(state:HomeState,artists:Map<number,StageArtist>, element:HTMLElement)=>string>={openingToday:renderTodayAtCafe,stage:renderStage,week:renderWeek,mstage:renderMobileStage,mweek:renderMobileWeek,v2stage:renderV2Stage,v2week:renderV2Week,gallerysection:(state, _artists, element)=>renderGallerySection(state.today, element.dataset.artistBio)};
+const renderers:Record<string,(state:HomeState,artists:Map<number,StageArtist>, element:HTMLElement)=>string>={stage:renderStage,week:renderWeek,mstage:renderMobileStage,mweek:renderMobileWeek,v2stage:renderV2Stage,v2week:renderV2Week,gallerysection:(state, _artists, element)=>renderGallerySection(state.today, element.dataset.artistBio)};
 
 async function refresh(){
  const now=bhNow();
@@ -45,9 +45,8 @@ async function refresh(){
  for(const element of document.querySelectorAll<HTMLElement>('[data-home]')){
   const render=renderers[element.dataset.home??''];
   const key=element.dataset.home;
-  const stamp=key==='openingToday'?state.today+':'+state.openingEvents.map(event=>event.calendar_id).join(','):key==='gallerysection'?state.today:sig;
+  const stamp=key==='gallerysection'?state.today:sig;
   if(!render||element.dataset.homeSig===stamp)continue;
-  if(key==='openingToday'&&element.contains(document.activeElement))continue;
   const next=render(state,artists,element);
   const active=document.activeElement;
   const href=active instanceof HTMLAnchorElement&&element.contains(active)?active.getAttribute('href'):null;

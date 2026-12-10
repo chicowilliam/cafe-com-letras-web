@@ -1,12 +1,4 @@
 ---
-import { renderTodayAtCafe, type HomeState, type StageArtist } from '../lib/home-stage';
-
-interface Props {
-  state: HomeState;
-  artists: Map<number, StageArtist>;
-}
-const { state, artists } = Astro.props;
-
 // The PDF identifies the façade, bassist, DJ, service and dog along the cycle.
 const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
 ---
@@ -37,12 +29,6 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
       </div>
     </div>
 
-    <aside class="opening-today" aria-labelledby="opening-today-label">
-      <div class="opening-today-heading">
-        <h2 class="opening-kicker" id="opening-today-label">Hoje no Café</h2>
-      </div>
-      <div data-home="openingToday" set:html={renderTodayAtCafe(state, artists)} />
-    </aside>
     <button type="button" class="opening-pause" data-pause hidden>Pausar animações da abertura</button>
   </div>
 </section>
@@ -54,7 +40,6 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
 <style>
   .cafe-opening {
     --opening-cream: #f8eedb;
-    --opening-amber: #efd0a1;
     --opening-line: rgb(248 238 219 / .45);
     --opening-gutter: max(var(--gutter), env(safe-area-inset-left), env(safe-area-inset-right));
     position: relative;
@@ -125,17 +110,11 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
   .opening-layout {
     width: 100%;
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(250px, 26%);
+
     align-items: end;
-    column-gap: clamp(28px, 5vw, 100px);
     padding: 112px var(--opening-gutter) max(44px, env(safe-area-inset-bottom));
   }
-  .cafe-opening .opening-kicker {
-    font: 700 11px/1.45 var(--f-display);
-    letter-spacing: .14em;
-    text-transform: uppercase;
-    color: var(--opening-amber);
-  }
+  .opening-copy { max-width: 68rem; }
   .cafe-opening h1 {
     margin: 0 0 .29em;
     font: italic 400 clamp(54px, 7vw, 132px)/.99 var(--f-texto);
@@ -178,59 +157,6 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
   }
   .opening-actions a:hover { border-color: #fff; text-decoration: underline; }
 
-  .opening-today { min-width: 0; }
-  .opening-today-heading { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .opening-today h2::before {
-    content: '';
-    display: inline-block;
-    width: 5px;
-    height: 5px;
-    margin: 0 9px 2px 0;
-    border-radius: 50%;
-    background: #e48683;
-  }
-  [data-home="openingToday"] { display: grid; }
-  .opening-today :global(.opening-today-entry) {
-    grid-area: 1 / 1;
-    align-self: start;
-    position: relative;
-    display: block;
-    width: fit-content;
-    max-width: 100%;
-    text-decoration: none;
-    transition: opacity 420ms ease, visibility 420ms;
-  }
-  .opening-today :global(.opening-today-entry[inert]) { visibility: hidden; opacity: 0; }
-  .opening-today :global(a.opening-today-entry) { padding-right: 31px; }
-  .opening-today :global(.opening-today-entry strong) {
-    display: -webkit-box;
-    overflow: hidden;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 3;
-    font: italic 400 clamp(25px, 2.2vw, 36px)/1.12 var(--f-texto);
-    overflow-wrap: anywhere;
-    text-wrap: pretty;
-  }
-  .opening-today :global(.opening-today-entry .opening-book-title) {
-    display: block;
-    overflow: visible;
-    font-size: clamp(23px, 1.95vw, 32px);
-  }
-  .opening-today :global(a:hover strong) { text-decoration: underline; text-underline-offset: .17em; }
-  .opening-today :global(.opening-today-entry small),
-  .opening-today :global(.opening-hours) {
-    display: block;
-    margin-top: 6px;
-    color: #f1e3cc;
-    font-size: 15px;
-    line-height: 1.4;
-    font-variant-numeric: tabular-nums;
-  }
-  .opening-today :global(.opening-today-entry svg) {
-    position: absolute;
-    right: 0;
-    top: .36em;
-  }
   .opening-pause {
     position: absolute;
     inset: auto auto 12px var(--opening-gutter);
@@ -253,20 +179,16 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
       background: linear-gradient(180deg, var(--opening-ink) env(safe-area-inset-top), rgb(19 16 14 / .38) 15%, transparent 30%, rgb(19 16 14 / .78) 75%, var(--opening-ink));
     }
     .opening-layout {
-      grid-template-columns: minmax(0, 1fr);
       padding-top: calc(env(safe-area-inset-top) + clamp(250px, 52svh, 500px));
       padding-bottom: max(28px, calc(env(safe-area-inset-bottom) + 16px), calc(100lvh - 100dvh + 16px));
     }
-    .cafe-opening .opening-kicker { font-size: clamp(9px, 2.6vw, 11px); letter-spacing: .095em; text-wrap: pretty; }
     .cafe-opening h1 { font-size: clamp(34px, 10.3vw, 66px); margin: 0 0 .31em; text-wrap: pretty; }
     .opening-description { display: none; }
     .opening-actions { margin-top: 17px; }
     .opening-actions a { flex: 1 1 0; padding-inline: 9px; }
-    .opening-today { margin-top: 13px; padding-right: 32px; }
-    .opening-today-heading { justify-content: flex-start; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .opening-frame, .opening-today :global(.opening-today-entry) { transition: none; }
+    .opening-frame { transition: none; }
     .opening-frame:is(.is-current, .is-previous) img { animation: none; }
   }
 </style>
