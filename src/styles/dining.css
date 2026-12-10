@@ -1,4 +1,26 @@
-.dining-hero, .dining-mobile { background: var(--color-mesa); color: #fff; }
+.dining-hero, .chef-head { margin-bottom: clamp(28px, 4vw, 48px); }
+.chef-como { list-style: none; margin: 24px 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 24px; counter-reset: como; }
+.chef-como li { border-top: 3px solid var(--color-ink); padding-top: 12px; counter-increment: como; font-size: 16px; line-height: 1.45; }
+.chef-como strong { display: block; font-family: var(--font-display); font-size: 18px; margin-bottom: 2px; }
+.chef-como strong::before { content: counter(como) ". "; }
+.chef-como span { color: var(--color-text-muted); }
+.chef-conjunto { padding-top: clamp(20px, 3vw, 32px); }
+.chef-conjunto + .chef-conjunto { margin-top: clamp(56px, 7vw, 96px); }
+.chef-preco { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; white-space: nowrap; }
+.chef-extras { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 24px; margin-top: 32px; }
+.chef-extra { display: flex; gap: 20px; align-items: center; background: var(--color-surface); padding: 16px; min-width: 0; }
+.chef-extra > div { min-width: 0; overflow-wrap: anywhere; }
+.chef-extra-foto { flex: none; width: 112px; }
+@media (min-width: 768px) {
+  .chef-como { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chef-extras { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chef-extra-foto { width: 136px; }
+}
+@media (max-width: 520px) {
+  .chef-preco { align-items: flex-start; }
+}
+
+.dining-mobile { background: var(--color-mesa); color: #fff; }
 .dining-intro { padding-block: clamp(32px, 5vw, 72px) clamp(22px, 3.8vw, 48px); }
 .dining-title { font-size: clamp(62px, 11vw, 150px); margin-top: 12px; }
 .dining-overview {

@@ -1,6 +1,6 @@
 import data from '../data/almoco-executivo.json';
 import sugestaoData from '../data/sugestao-do-chef.json';
-import {renderSugestaoHome,renderSugestaoSecao,renderV2Sugestao,sugestaoSignature,sugestaoVigente,type Sugestao} from '../lib/sugestao';
+import {renderSugestaoHome,renderSugestaoSecao,renderV2Sugestao,sugestaoSignature,sugestoesVigentes,type SugestoesData} from '../lib/sugestao';
 import {agoraBH,showHomeLunch,almocoHorario,almocoSignature,pickAlmoco,renderAlmocoMobile,renderAlmocoSemana,renderV2Almoco,type AlmocoData} from '../lib/almoco';
 
 let timer: number;
@@ -11,7 +11,7 @@ function refresh(){
  const now=agoraBH(date);
  const state=pickAlmoco(data as AlmocoData,now);
  const show=highlight?showHomeLunch(state):!!state.dia;
- const sugestao=sugestaoVigente(sugestaoData as Sugestao,now.day);
+ const sugestao=sugestoesVigentes(sugestaoData as SugestoesData,now.day);
  const focus=document.activeElement;
  const moveFocus=available!==show&&focus?.closest(show?'[data-chef-link], [data-almoco="v2home"] a':'[data-executivo], [data-almoco="v2home"] a, [data-almoco-option]');
  // Mantém a posição dos links e do conteúdo abaixo na troca ao vivo das 14h30.
