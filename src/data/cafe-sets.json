@@ -78,6 +78,20 @@
     "photo": "/img/sets/seu-muniz-30-anos-960.webp"
   },
   {
+    "id": "30a-seu-muniz-vol-1",
+    "slug": "seu-muniz-cafe-com-letras-30-anos-vol-1",
+    "dj": "Seu Muniz",
+    "title": "Café com Letras 30 anos · Vol. 1",
+    "series": "30-anos",
+    "edition": "Vol. 1",
+    "released": "2026-12-10",
+    "duration": "1h06",
+    "platform": "Spotify",
+    "url": "https://open.spotify.com/playlist/4deEMvbWuYyWwI9QmYQHjY",
+    "description": "Um dos DJs mais respeitados e ecléticos de Belo Horizonte, Seu Muniz transita entre pop, rock, nu jazz, soul, funk, samba, samba-rock, indie e clássicos dos anos 1980, 1990 e 2000. Toca no Café e em casas como A Obra, Savá Pub, Mi Corazón e Baixaria. Neste primeiro volume, reúne músicas das suas discotecagens antigas no Café.",
+    "photo": "/img/sets/seu-muniz-30-anos-960.webp"
+  },
+  {
     "id": "30a-ivan-monteiro",
     "slug": "ivan-monteiro-30-anos-de-jazz",
     "dj": "Ivan Monteiro",
