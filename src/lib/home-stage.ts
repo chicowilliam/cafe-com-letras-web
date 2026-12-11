@@ -7,6 +7,7 @@ import highlightsRaw from '../data/home-highlights.json' with { type: 'json' };
 import { agendaPresentation, agendaSupplement, isPresentationType, presentationCopy } from './event-presentation.ts';
 import { coverCredit, currentExhibition, currentReparar } from './home-exhibitions.ts';
 import { renderSoproMark } from './home-culture.ts';
+import { setsForArtist } from './artist-sets.ts';
 import type { CalendarEvent } from './types';
 
 export type StageEvent = CalendarEvent;
@@ -50,6 +51,15 @@ function category(event: StageEvent, name: string) {
 }
 const isBook = (name: string) => /^Lançamento/i.test(name);
 const link = (event: StageEvent) => { const p = profiles.get(event.calendar_artist); return p ? `/artistas/${p.slug}/` : '/programacao/#agenda'; };
+/** Link para o set mais novo da atração na seção Sets, quando houver (ver artist-sets.ts). */
+export function eventSet(event: StageEvent, artist?: StageArtist) {
+  return setsForArtist(artist?.artist_name, profiles.get(event.calendar_artist)?.kind)[0];
+}
+/** Link "Ouça o set" que acompanha a linha da agenda (fica fora do <a> da linha). */
+export function renderAgendaSet(event: StageEvent, artist?: StageArtist) {
+  const set = eventSet(event, artist);
+  return set ? `<a class="ev-set" href="${set.href}">Ouça o set de ${esc(artist?.artist_name.trim() ?? set.dj)}</a>` : '';
+}
 function summary(event: StageEvent, artist?: StageArtist) {
   const hl = highlights[String(event.calendar_artist)];
   if (hl?.summary) return hl.summary;
@@ -229,6 +239,7 @@ export function renderV2Stage(state: HomeState, artists: Map<number, StageArtist
   const { category: label, cta } = musicCopy(event, artist);
   const photo = profile?.photo;
   const href = link(event);
+  const set = eventSet(event, artist);
   const image = photo ? `<figure class="foto r45"><img src="${photo.src}" srcset="${photo.small} 440w, ${photo.src} ${photo.width}w" sizes="(max-width: 767px) 100vw, 280px" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}" decoding="async" style="object-position:${photo.position}"></figure>` : '';
   const price = hasPrice(event.calendar_price) ? `<p class="meta">${esc(couvert(event.calendar_price))}</p>` : '';
   return `<h2 class="titulo-bloco">No palco <span class="meta">${event.calendar_date === state.today ? 'Hoje' : dmy(event.calendar_date)}, ${hour(event.calendar_time)}</span></h2>
@@ -236,7 +247,8 @@ export function renderV2Stage(state: HomeState, artists: Map<number, StageArtist
     <p class="meta">${esc(label)}</p>
     <h1 class="ev-nome"><a href="${href}">${esc(name)}</a></h1>
     <p>${esc(summary(event, artist))}</p>${price}
-    <a class="link" href="${href}">${cta}</a>
+    <a class="link" href="${href}">${cta}</a>${set ? `
+    <a class="link" href="${set.href}">Ouça o set de ${esc(name)}</a>` : ''}
     ${state.musicHighlights.slice(1).map(other=>`<a class="link" href="${link(other)}">${hour(other.calendar_time)} · ${esc(displayName(artists.get(other.calendar_artist)?.artist_name??'Atração musical'))}</a>`).join('')}
    </div></div>`;
 }
@@ -269,6 +281,6 @@ export function renderV2Week(state: HomeState, artists: Map<number, StageArtist>
       <span class="dia"><b>${Number(event.calendar_date.slice(6))}</b><span>${shortWeekdays[weekday(event.calendar_date)]}</span></span>
       <span class="hora">${time}</span>${renderAgendaIdentity(details)}
       <span class="info couvert"><span class="hora-m">${time} </span>${details.price}</span>
-    </a></li>`;
+    </a>${renderAgendaSet(event, artists.get(event.calendar_artist))}</li>`;
   }).join('') || '<li>Sem programação confirmada nos próximos dias.</li>';
 }
