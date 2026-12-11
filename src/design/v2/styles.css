@@ -759,3 +759,25 @@ body[data-v2] .abertura .na-mesa .item .d{color:var(--tinta)!important}
 body[data-v2] .abertura .na-mesa .item .n{color:#6B5E45!important}
 body[data-v2] .abertura .na-mesa a:not(.vegan-badge){color:var(--tinta)!important}
 body[data-v2] .abertura .na-mesa .opcao-almoco .tipo a:hover{color:#6B5E45!important}
+
+/* Link para o set da atração na seção Sets (fora do <a> da linha da agenda). */
+body[data-v2] .agenda .ev-set {
+  display: inline-flex; align-items: center; min-height: 44px;
+  margin: calc(-1 * var(--s4)) 0 var(--s2) calc(3.5rem + var(--s4));
+  font-family: var(--f-display); font-weight: 600; font-size: 15px; color: var(--palco);
+  text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: .25em;
+}
+body[data-v2] .agenda .ev-set::before { content: "▶"; font-size: .7em; margin-right: .5em; text-decoration: none; }
+body[data-v2] .agenda .ev-set:hover { text-decoration-thickness: 3px; }
+@media (min-width: 768px) {
+  /* Mesmas colunas da linha: o link fica alinhado ao nome da atração. */
+  body[data-v2] .agenda > li:has(> .ev-set) {
+    display: grid;
+    grid-template-columns: 5.25rem 3.25rem minmax(6rem,.27fr) minmax(0,1fr) 7rem;
+    column-gap: clamp(.65rem, 1.6vw, 1.5rem);
+  }
+  body[data-v2] .agenda > li:has(> .ev-set) > .ev { grid-column: 1 / -1; }
+  body[data-v2] .agenda .ev-set { grid-column: 4; justify-self: start; margin-left: 0; }
+}
+body[data-v2] .artist-sets { display: grid; justify-items: start; gap: 0; }
+body[data-v2] .artist-sets .rotulo { margin: 0; }

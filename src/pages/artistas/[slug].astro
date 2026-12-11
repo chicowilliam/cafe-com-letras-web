@@ -5,6 +5,7 @@ import {publicData,contentDay} from '../../lib/data';
 import {artistProfiles,upcomingEvents,shortTime,type ArtistProfile} from '../../lib/artists';
 import {escapeHTML,weekday} from '../../lib/presentation';
 import {reservationUrl} from '../../config/visit';
+import {setsForArtist} from '../../lib/artist-sets';
 
 export function getStaticPaths(){return artistProfiles.map(profile=>({params:{slug:profile.slug},props:{profile}}));}
 interface Props {profile:ArtistProfile}
@@ -41,10 +42,15 @@ const more=events.length>1?`<section class="secao pedra"><div class="wrap">
  <ul class="itens">${events.map(e=>`<li class="item"><span class="n">${day(e.calendar_date)}, ${shortTime(e.calendar_time)}</span><span class="preco">${price(e.calendar_price)}</span></li>`).join('')}</ul>
 </div></section>`:'';
 const photoHTML=photo?`<figure class="foto r45"><img src="${photo.src}" srcset="${photo.small} 440w, ${photo.src} ${photo.width}w" sizes="(max-width:1023px) 100vw, 640px" width="${photo.width}" height="${photo.height}" alt="${escapeHTML(photo.alt)}" decoding="async" fetchpriority="high" style="object-position:${photo.position}"></figure>`:'';
+const sets=setsForArtist(artist.artist_name,profile.kind);
+const setsHTML=sets.length?`<div class="artist-sets"><p class="rotulo cor-palco">${sets.length>1?'Sets':'Set'} no site do Café</p>
+  ${sets.map(set=>`<a class="link" href="${set.href}">Ouça ${sets.length>1?`“${escapeHTML(set.title)}”`:`o set de ${name}`}</a>`).join('')}
+ </div>`:'';
 const defaultContent=`<p class="rotulo cor-palco">${escapeHTML(profile.kind)} · ${escapeHTML(profile.genres)}</p>
 <h1 class="d-l">${name}</h1>
 <p class="meta">Agenda consultada em ${day(contentDay)}.</p>
 ${when}
+${setsHTML}
 <hr class="divisor">
 <div class="artist-release"><h2 class="h3">Sobre</h2><div class="p">${artist.artist_release}</div></div>`;
 const bookLaunch = profile.slug === 'luciana-jurisdicao-constitucional'

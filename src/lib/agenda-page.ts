@@ -1,6 +1,6 @@
 import { renderGalleryHeading } from './home-culture';
 import { isUpcoming } from './agenda-date';
-import { agendaEvent, renderAgendaIdentity, SAVASSI, type StageArtist, type StageEvent } from './home-stage';
+import { agendaEvent, renderAgendaIdentity, renderAgendaSet, SAVASSI, type StageArtist, type StageEvent } from './home-stage';
 
 const monthFormat = new Intl.DateTimeFormat('pt-BR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const weekday = new Intl.DateTimeFormat('pt-BR', { weekday: 'short', timeZone: 'UTC' });
@@ -36,7 +36,7 @@ export function renderAgenda(html: string, events: StageEvent[], artists: Map<nu
       <time class="dia" datetime="${iso}"><b>${day.slice(6)}</b><span>${label}</span></time>
       <span class="hora">${details.time}</span>${renderAgendaIdentity(details, genre)}
       <span class="info couvert">${details.price}</span>
-    </${tag}></li>`;
+    </${tag}>${renderAgendaSet(event, artists.get(event.calendar_artist))}</li>`;
     if (!months.has(month)) months.set(month, []);
     months.get(month)!.push(row);
   }
