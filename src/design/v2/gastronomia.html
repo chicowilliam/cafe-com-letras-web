@@ -10,7 +10,7 @@
 <div><p class="lead" style="opacity:.92">Três opções a cada dia: o Menu do Dia, com entrada, prato principal e sobremesa; o prato executivo; e o executivo vegano.</p><p class="p" style="margin-top:12px;opacity:.8">Cardápio novo toda semana. Não servimos almoço executivo em feriados.</p></div>
 </div><div data-almoco="semana"><!--almoco:semana--><!--/almoco:semana--></div></div></section>
 <section aria-labelledby="t-chef" class="secao" id="chef"><div class="wrap" data-sugestao="secao"><!--sugestao:secao--><!--/sugestao:secao--></div></section>
-<section aria-labelledby="t-card" class="secao pedra" id="cardapio"><div class="wrap"><div class="dining-menu-heading">
+<section aria-labelledby="menu-title" class="secao pedra" id="cardapio"><div class="wrap"><div class="dining-menu-heading">
 <div class="tag">Todos os dias, das 12h ao fechamento</div>
 <h2 class="h2" id="menu-title">Cardápio</h2>
 </div><div aria-label="Filtrar pratos" class="dining-filters" data-menu-filters="" hidden="" role="group">
@@ -22,52 +22,226 @@
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 5 5"/></svg>
 <input id="menu-query" type="search" placeholder="Buscar prato ou ingrediente" aria-controls="menu-items">
 <button type="button" hidden aria-label="Limpar pesquisa"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
-</div><p class="sr-only" id="menu-filter-status" role="status"></p><div class="acordeao" id="menu-items">
-<details data-menu-group="share">
-<summary><span class="menu-category-name">Para beliscar</span><span class="menu-category-count" data-menu-count="">12 itens</span></summary>
-<div class="menu-category-content"><div class="row"><div><div class="n">Dupla de pão de queijo</div><div class="d">2 unidades</div></div><div class="pr">R$ 5,50</div></div><div class="row"><div><div class="n">Pães de queijo recheados</div><div class="d">com mussarela de búfala, tomate seco e manjericão fresco ou com queijo canastra e geleia de damasco · 8 unidades</div></div><div class="pr">R$ 37</div></div><div class="row"><div><div class="n">Bruschettas clássicas</div><div class="d">com mussarela de búfala e tomate italiano · 6 unidades</div></div><div class="pr">R$ 49</div></div><div class="row"><div><div class="n">Bruschettas de cogumelos</div><div class="d">creme de cogumelos-de-paris e parmesão · 6 unidades</div></div><div class="pr">R$ 58</div></div><div class="row"><div><div class="n">Carpaccio de carne clássico</div><div class="d">com molho de alcaparras, queijo parmesão e rúcula · acompanha baguete</div></div><div class="pr">R$ 59</div></div><div class="row"><div><div class="n">Fish and chips</div><div class="d">peixe do dia empanado na farinha panko · acompanha chips de batata e molho aioli</div></div><div class="pr">R$ 57</div></div><div class="row"><div><div class="n">Burrata</div><div class="d">ao pesto de manjericão com compota de tomate · acompanha pão rústico tostado</div></div><div class="pr">R$ 80</div></div><div class="row"><div><div class="n">Novo tartare de salmão</div><div class="d">com chips de batata</div></div><div class="pr">R$ 75</div></div><div class="row"><div><div class="n">Tábua Pub</div><div class="d">onion rings, batatas rústicas, muçarela sticks e frango empanado · molhos honey mustard, barbecue de goiabada e de queijo azul</div></div><div class="pr">R$ 88</div></div><div class="row"><div><div class="n">Carne de panela belga</div><div class="d">(ou Vlaamse Karbonade) patinho cozido na cerveja escura com ameixas pretas · acompanha pão</div></div><div class="pr">R$ 70</div></div><div class="row"><div><div class="n">Dadinhos de tapioca<span class="vegan-badge" data-vegan="">Vegano</span></div><div class="d">com tremoço, acompanhados por melaço de cana · 12 unidades</div></div><div class="pr">R$ 25</div></div><div class="row"><div><div class="n">Tábua Pub vegana<span class="vegan-badge" data-vegan="">Vegano</span></div><div class="d">mussarela de queijo de mandioca empanada, bolinhos de feijão-fradinho, onion rings e batatas finger · molhos cheddar vegano, barbecue de Jack Daniels e maionese</div></div><div class="pr">R$ 89</div></div></div>
-</details>
-<details data-menu-group="">
-<summary><span class="menu-category-name">Saladas</span><span class="menu-category-count" data-menu-count="">2 itens</span></summary>
-<div class="menu-category-content"><div class="row"><div><div class="n">Salada de pera e gorgonzola<span class="vegan-badge veg-badge">Vegetariano</span></div><div class="d">mix de folhas, pera caramelizada, queijo azul e castanha de caju</div></div><div class="pr">R$ 48</div></div><div class="row"><div><div class="n">Salada Caesar</div><div class="d">alface americana, tiras de peito de frango grelhado e o molho caesar do Café</div></div><div class="pr">R$ 63</div></div></div>
-</details>
-<details data-menu-group="">
-<summary><span class="menu-category-name">Sanduíches e crepes</span><span class="menu-category-count" data-menu-count="">6 itens</span></summary>
-<div class="menu-category-content"><div class="row"><div><div class="n">Sanduíche caprese<span class="vegan-badge veg-badge">Vegetariano</span></div><div class="d">mussarela de búfala, tomate seco, rúcula e pesto de manjericão na baguete</div></div><div class="pr">R$ 58</div></div><div class="row"><div><div class="n">Hambúrguer Mineirices</div><div class="d">hambúrguer homemade de 200 g, queijo do Serro meia cura, bacon caramelizado no melaço de cana, crispy de couve e barbecue de goiabada no pão de brioche · acompanha fritas ou mix de folhas e tomate</div></div><div class="pr">R$ 55</div></div><div class="row"><div><div class="n">Crepe de cogumelos<span class="vegan-badge veg-badge">Vegetariano</span></div><div class="d">com shitake, shimeji, champignon, abobrinha e queijo catupiry em molho de mostarda Dijon · acompanha mix de folhas</div></div><div class="pr">R$ 60</div></div><div class="row"><div><div class="n">Crepe de salmão</div><div class="d">com alho-poró e molho de maracujá · acompanha mix de folhas</div></div><div class="pr">R$ 85</div></div><div class="row"><div><div class="n">Veg Crispy<span class="vegan-badge" data-vegan="">Vegano</span></div><div class="d">panhoca, hambúrguer de soja empanado, tomate italiano, alface americana, maionese vegana e bacon de cenoura · acompanha chips de batata</div></div><div class="pr">R$ 53</div></div><div class="row"><div><div class="n">Veg Cheddar<span class="vegan-badge" data-vegan="">Vegano</span></div><div class="d">panhoca, hambúrguer de soja grelhado, tomate italiano, alface americana, cheddar vegano e cebola caramelizada · acompanha chips de batata</div></div><div class="pr">R$ 65</div></div></div>
-</details>
-<details data-menu-group="">
-<summary><span class="menu-category-name">Massas e risotos</span><span class="menu-category-count" data-menu-count="">8 itens</span></summary>
-<div class="menu-category-content"><div class="row"><div><div class="n">Ravioli de mussarela de búfala<span class="vegan-badge veg-badge">Vegetariano</span></div><div class="d">com molho de pomodoro e basílico manjericão</div></div><div class="pr">R$ 57</div></div><div class="row"><div><div class="n">Fettuccine trifolati<span class="vegan-badge veg-badge">Vegetariano</span></div><div class="d">massa artesanal ao molho branco trufado de cogumelos shitake, shimeji e paris</div></div><div class="pr">R$ 59</div></div><div class="row"><div><div class="n">Pappardelle com iscas de filé</div><div class="d">ao molho pomodoro com mussarela de búfala, tomate confit e rúcula</div></div><div class="pr">R$ 114</div></div><div class="row"><div><div class="n">Fettuccine al limone</div><div class="d">massa artesanal ao molho branco de limão-siciliano com camarões VM</div></div><div class="pr">R$ 105</div></div><div class="row"><div><div class="n">Risoto de parmesão e filé</div><div class="d">em cubos, molho de vinho e cogumelos-de-paris</div></div><div class="pr">R$ 92</div></div><div class="row"><div><div class="n">Risoto de camarões</div><div class="d">ao molho pomodoro com azeitonas pretas</div></div><div class="pr">R$ 118</div></div><div class="row"><div><div class="n">Ravioli de queijo de castanha<span class="vegan-badge" data-vegan="">Vegano</span></div><div class="d">ao creme de cenoura, com funghi e espinafre refogado</div></div><div class="pr">R$ 48</div></div><div class="row"><div><div class="n">Risoto de palmito pupunha<span class="vegan-badge" data-vegan="">Vegano</span></div><div class="d">e cogumelos assados no azeite de ervas</div></div><div class="pr">R$ 57</div></div></div>
-</details>
-<details data-menu-group="">
-<summary><span class="menu-category-name">Carnes, peixes e pratos veganos</span><span class="menu-category-count" data-menu-count="">11 itens</span></summary>
-<div class="menu-category-content"><div class="row"><div><div class="n">Filé com fritas do Café</div><div class="d">filé mignon de 200 g sobre molho de queijo azul · acompanha batatas fritas</div></div><div class="pr">R$ 90</div></div><div class="row"><div><div class="n">PF do Café</div><div class="d">filé mignon de 200 g a cavalo, arroz, feijão, couve e farofa de cebola roxa e bacon · acompanha salada ou batatas fritas</div></div><div class="pr">R$ 97</div></div><div class="row"><div><div class="n">Filé à parmegiana</div><div class="d">filé mignon servido com fettuccine fresco na manteiga e sálvia</div></div><div class="pr">R$ 98</div></div><div class="row"><div><div class="n">Escalope de filé e risoto de funghi</div><div class="d">com fonduta de requeijão de raspa trufado</div></div><div class="pr">R$ 114</div></div><div class="row"><div><div class="n">Tornedor de filé ao molho de jabuticaba</div><div class="d">com purê de batatas e mix de folhas</div></div><div class="pr">R$ 114</div></div><div class="row"><div><div class="n">Tilápia grelhada com ravioli de mussarela de búfala</div><div class="d">ao creme de alcaparras com manteiga de limão, espinafre e amêndoas</div></div><div class="pr">R$ 81</div></div><div class="row"><div><div class="n">Bobó de camarão</div><div class="d">acompanhado de arroz de coco</div></div><div class="pr">R$ 96</div></div><div class="row"><div><div class="n">Salmão ao molho shimeji</div><div class="d">com risoto de agrião e bacon</div></div><div class="pr">R$ 125</div></div><div class="row"><div><div class="n">PF vegano<span class="vegan-badge" data-vegan="">Vegano</span></div><div class="d">bifinho de grãos (quinoa e triguilho, com cogumelos, castanha de caju e nozes); arroz, feijão, couve, banana frita e molho picante</div></div><div class="pr">R$ 55</div></div><div class="row"><div><div class="n">Moqueca de banana-da-terra<span class="vegan-badge" data-vegan="">Vegano</span></div><div class="d">com arroz de coco e farofa de dendê</div></div><div class="pr">R$ 44</div></div><div class="row"><div><div class="n">Paella<span class="vegan-badge" data-vegan="">Vegano</span></div><div class="d">com arroz integral, legumes (cenoura, abobrinha, pimentão, couve-flor, brócolis, cogumelos-de-paris), finalizada com castanha de caju, algas, tempero paellero e páprica picante defumada</div></div><div class="pr">R$ 68</div></div></div>
-</details>
-<details data-menu-group="">
-<summary><span class="menu-category-name">Sobremesas</span><span class="menu-category-count" data-menu-count="">8 itens</span></summary>
-<div class="menu-category-content"><div class="row"><div><div class="n">Brownie mix</div><div class="d">com gotas de chocolate branco, meio amargo e nozes · acompanha sorvete de creme</div></div><div class="pr">R$ 37</div></div><div class="row"><div><div class="n">Petit gâteau de chocolate</div><div class="d">com creme inglês e sorvete de creme</div></div><div class="pr">R$ 39</div></div><div class="row"><div><div class="n">Pudim da Vovó</div><div class="d">pudim de leite condensado com leite de coco</div></div><div class="pr">R$ 17</div></div><div class="row"><div><div class="n">Tiramisù</div><div class="d">sobremesa clássica italiana, com creme de mascarpone, café, licor Amaretto e biscoito champagne</div></div><div class="pr">R$ 37</div></div><div class="row"><div><div class="n">Torta de limão</div><div class="d">com merengue</div></div><div class="pr">R$ 20</div></div><div class="row"><div><div class="n">Brownie vegano<span class="vegan-badge" data-vegan="">Vegano</span></div><div class="d">com sorbet do dia</div></div><div class="pr">R$ 35</div></div><div class="row"><div><div class="n">Tiramisù de frutas vermelhas<span class="vegan-badge" data-vegan="">Vegano</span></div><div class="d">com licor amaretto e creme de castanha</div></div><div class="pr">R$ 35</div></div><div class="row"><div><div class="n">Tortinha de banana<span class="vegan-badge" data-vegan="">Vegano</span></div><div class="d">com sorbet de tangerina e creme de coco</div></div><div class="pr">R$ 28</div></div></div>
-</details>
-<details data-menu-group="">
-<summary><span class="menu-category-name">Cardápio infantil</span><span class="menu-category-count" data-menu-count="">3 itens</span></summary>
-<div class="menu-category-content"><div class="row"><div><div class="n">PF infantil</div><div class="d">arroz, feijão, cubinhos de filé, batatas fritas e salada de tomate</div></div><div class="pr">R$ 57</div></div><div class="row"><div><div class="n">Fettuccine ao pomodoro<span class="vegan-badge veg-badge">Vegetariano</span></div><div class="d">massa artesanal ao molho pomodoro rústico</div></div><div class="pr">R$ 40</div></div><div class="row"><div><div class="n">Bola de sorvete com calda de chocolate</div><div class="d">consulte os sabores de sorvete disponíveis</div></div><div class="pr">R$ 16</div></div></div>
-</details>
-<details data-menu-group="">
-<summary><span class="menu-category-name">Cafés e bebidas quentes</span><span class="menu-category-count" data-menu-count="">17 itens</span></summary>
-<div class="menu-category-content"><div class="row"><div><div class="n">Café espresso gourmet do dia</div><div class="d">também pode ser curto ou carioca</div></div><div class="pr">R$ 8</div></div><div class="row"><div><div class="n">Café espresso duplo</div></div><div class="pr">R$ 13</div></div><div class="row"><div><div class="n">Café macchiato</div><div class="d">espresso com leite vaporizado</div></div><div class="pr">R$ 8,30</div></div><div class="row"><div><div class="n">Café coado V60 200 ml</div></div><div class="pr">R$ 12</div></div><div class="row"><div><div class="n">Café com leite<span class="vegan-badge" data-vegan="">Vegano</span></div><div class="d">tradicional ou vegano</div></div><div class="pr">R$ 10,50</div></div><div class="row"><div><div class="n">Latte<span class="vegan-badge" data-vegan="">Vegano</span></div><div class="d">leite vaporizado com um toque de espresso · tradicional ou vegano</div></div><div class="pr">R$ 12</div></div><div class="row"><div><div class="n">Cappuccino<span class="vegan-badge" data-vegan="">Vegano</span></div><div class="d">espresso e leite vaporizado (chocolate em pó e canela opcionais) · tradicional ou vegano</div></div><div class="pr">R$ 11,50</div></div><div class="row"><div><div class="n">Cappuccino em sachê</div><div class="d">tradicional ou light · com leite ou água</div></div><div class="pr">R$ 11,20</div></div><div class="row"><div><div class="n">Café mocha</div><div class="d">espresso, leite vaporizado e calda de chocolate</div></div><div class="pr">R$ 18</div></div><div class="row"><div><div class="n">Café vienense</div><div class="d">espresso, leite vaporizado, chocolate meio amargo e chantilly</div></div><div class="pr">R$ 18</div></div><div class="row"><div><div class="n">Café foam</div><div class="d">espresso, leite vaporizado, chocolate branco e calda de chocolate</div></div><div class="pr">R$ 18</div></div><div class="row"><div><div class="n">Chocolate quente</div><div class="d">com chantilly</div></div><div class="pr">R$ 14,50</div></div><div class="row"><div><div class="n">Choconhaque</div><div class="d">chocolate meio amargo, leite vaporizado e conhaque</div></div><div class="pr">R$ 18</div></div><div class="row"><div><div class="n">Chás e infusões em sachê</div><div class="d">pergunte ao garçom as opções disponíveis</div></div><div class="pr">R$ 6,60</div></div><div class="row"><div><div class="n">Chá de hortelã</div></div><div class="pr">R$ 7,50</div></div><div class="row"><div><div class="n">Chá de gengibre, limão e mel</div></div><div class="pr">R$ 8,50</div></div><div class="row"><div><div class="n">Acréscimo de chantilly</div></div><div class="pr">R$ 3,90</div></div></div>
-</details>
-<details data-menu-group="">
-<summary><span class="menu-category-name">Bebidas geladas</span><span class="menu-category-count" data-menu-count="">15 itens</span></summary>
-<div class="menu-category-content"><div class="row"><div><div class="n">Água mineral 300 ml</div><div class="d">natural ou gasosa</div></div><div class="pr">R$ 8</div></div><div class="row"><div><div class="n">Água tônica lata 350 ml</div></div><div class="pr">R$ 10,90</div></div><div class="row"><div><div class="n">Refrigerante lata 350 ml</div><div class="d">Coca-Cola, Coca-Cola Zero, Guaraná Antarctica e Guaraná Antarctica Zero</div></div><div class="pr">R$ 10,90</div></div><div class="row"><div><div class="n">Schweppes Citrus lata 350 ml</div></div><div class="pr">R$ 11,90</div></div><div class="row"><div><div class="n">Café gelado 300 ml</div><div class="d">espresso, leite vaporizado, xarope de baunilha e chantilly</div></div><div class="pr">R$ 16,90</div></div><div class="row"><div><div class="n">Milkshake 300 ml</div><div class="d">de café ou chocolate com calda de chocolate</div></div><div class="pr">R$ 25</div></div><div class="row"><div><div class="n">Suco do dia 300 ml</div><div class="d">pergunte ao garçom as opções disponíveis</div></div><div class="pr">R$ 17,50</div></div><div class="row"><div><div class="n">Suco detox do dia 300 ml</div><div class="d">pergunte ao garçom as opções disponíveis</div></div><div class="pr">R$ 19,50</div></div><div class="row"><div><div class="n">Suco de laranja 300 ml</div></div><div class="pr">R$ 18,20</div></div><div class="row"><div><div class="n">Suco de framboesa com amora e laranja 300 ml</div></div><div class="pr">R$ 27</div></div><div class="row"><div><div class="n">Limonada suíça 300 ml</div></div><div class="pr">R$ 10,90</div></div><div class="row"><div><div class="n">Suco integral de uva 300 ml</div></div><div class="pr">R$ 22</div></div><div class="row"><div><div class="n">Mate gelado 300 ml</div><div class="d">com limão e xarope de hortelã</div></div><div class="pr">R$ 12,90</div></div><div class="row"><div><div class="n">Energético regular 250 ml</div></div><div class="pr">R$ 25</div></div><div class="row"><div><div class="n">Soda italiana 300 ml</div><div class="d">pergunte ao garçom os sabores disponíveis</div></div><div class="pr">R$ 14,90</div></div></div>
-</details>
-</div><p class="p menu-note">Cobramos taxa de serviço de 12%. Para alimentos ou bebidas trazidos de fora, cobramos taxa de rolha de R$ 70 por produto (exceto bolo de aniversário).</p></div></section>
-<section class="secao v2-bar" id="bar">
-<div class="wrap">
-<div class="grid2" style="gap:64px;margin-bottom:56px;align-items:end"><div><div class="tag" style="color:var(--color-text-on-dark)">Bar</div><h2 class="h2" style="margin-top:12px">Bar e drinks</h2></div><p class="lead" style="color:#D6D3CB">Coquetéis clássicos, drinks da casa, cervejas e chopes, destilados e opções sem álcool.</p></div>
-
-<div class="acordeao"><details><summary>Drinks e coquetéis</summary></details><details><summary>Destilados · dose 50 ml</summary><div class="conteudo"><div style="--x:1"><div class="row"><div><div class="n">Mojito</div><div class="d">rum, limão, hortelã, gelo, açúcar e água com gás</div></div><div class="pr">R$ 25</div></div><div class="row"><div><div class="n">Cosmopolitan do Café</div><div class="d">vodka, cherry brandy e triple sec · seco ou suave</div></div><div class="pr">R$ 25</div></div><div class="row"><div><div class="n">Margarita</div><div class="d">tequila, limão, cointreau e sal</div></div><div class="pr">R$ 43</div></div><div class="row"><div><div class="n">Drink de Verão</div><div class="d">cerveja, limão e sal</div></div><div class="pr">R$ 22</div></div><div class="row"><div><div class="n">Aperol Spritz</div><div class="d">Aperol, espumante, laranja e água com gás</div></div><div class="pr">R$ 35</div></div><div class="row"><div><div class="n">Kir Royale</div><div class="d">espumante e licor de cassis</div></div><div class="pr">R$ 33</div></div><div class="row"><div><div class="n">Caipirinha</div><div class="d">cachaça, limão e açúcar</div></div><div class="pr">R$ 19</div></div><div class="row"><div><div class="n">Caipiroska</div><div class="d">vodka, fruta do dia e açúcar (pergunte à equipe as frutas disponíveis)</div></div><div class="pr">R$ 29</div></div><div class="row"><div><div class="n">Negroni</div><div class="d">Campari, vermute e gin</div></div><div class="pr">R$ 27</div></div><div class="row"><div><div class="n">Fitzgerald</div><div class="d">gin, suco de limão, xarope de açúcar, angostura aromatic e gelo</div></div><div class="pr">R$ 31</div></div><div class="row"><div><div class="n">Capitão Bala</div><div class="d">cachaça, xarope de amêndoas, suco de limão-taiti, Nib bitter e refrigerante de gengibre</div></div><div class="pr">R$ 26</div></div></div><div class="row"><div><div class="n">Jack Daniel's Old No. 7</div></div><div class="pr">R$ 25</div></div><div class="row"><div><div class="n">Johnnie Walker Red Label</div><div class="d">8 anos</div></div><div class="pr">R$ 22</div></div><div class="row"><div><div class="n">Johnnie Walker Black Label</div><div class="d">12 anos</div></div><div class="pr">R$ 31</div></div><div class="row"><div><div class="n">Vodka Absolut</div></div><div class="pr">R$ 22</div></div><div class="row"><div><div class="n">Gin Beefeater</div></div><div class="pr">R$ 23</div></div><div class="row"><div><div class="n">Tequila José Cuervo</div></div><div class="pr">R$ 30</div></div><div class="row"><div><div class="n">Cachaça Vale Verde</div></div><div class="pr">R$ 19</div></div></div></details><details><summary>Sem álcool</summary></details><details><summary>Cervejas e chopes</summary></details><details><summary>Licores · dose 50 ml</summary><div class="conteudo"><div class="row"><div><div class="n">Moramora</div><div class="d">amora, morango, xarope de gengibre gaseificado e xarope de morango</div></div><div class="pr">R$ 27</div></div><div class="row"><div><div class="n">Rabicó</div><div class="d">xarope de rapadura, suco de limão-taiti e refrigerante de gengibre</div></div><div class="pr">R$ 19</div></div><div class="row"><div><div class="n">Chope Pilsen 300 ml</div></div><div class="pr">R$ 15</div></div><div class="row"><div><div class="n">Chope Pilsen 480 ml</div></div><div class="pr">R$ 22</div></div><div class="row"><div><div class="n">Heineken 330 ml</div><div class="d">pale lager · ABV 5% · IBU 19</div></div><div class="pr">R$ 20</div></div><div class="row"><div><div class="n">Heineken Zero 330 ml</div><div class="d">pale lager · ABV &lt;0,03% · IBU 19</div></div><div class="pr">R$ 20</div></div><div class="row"><div><div class="n">Heineken Ultimate 330 ml</div><div class="d">pale lager sem glúten · ABV 3,5% · IBU 19</div></div><div class="pr">R$ 20</div></div><div class="row"><div><div class="n">Praya 355 ml</div><div class="d">lager premium · ABV 4,8% · IBU 12</div></div><div class="pr">R$ 20</div></div><div class="row"><div><div class="n">Lagunitas 355 ml</div><div class="d">IPA · ABV 6,2% · IBU 51,5</div></div><div class="pr">R$ 29,50</div></div><div class="row"><div><div class="n">Blue Moon 355 ml</div><div class="d">witbeer · ABV 5,4% · IBU 9</div></div><div class="pr">R$ 29,50</div></div><div class="row"><div><div class="n">Limoncello</div><div class="d">licor de limão</div></div><div class="pr">R$ 37</div></div><div class="row"><div><div class="n">Licor 43</div><div class="d">licor de marula</div></div><div class="pr">R$ 37</div></div>
-<div class="mt-[48px]" id="vinhos" style="border:1.5px solid var(--color-paper);padding:28px"><div class="tag" style="color:var(--color-text-on-dark)">Carta de vinhos</div><div class="h3" style="margin-top:10px">Tintos, brancos, rosés e espumantes, em taça e garrafa</div><p class="p" style="margin-top:10px;color:var(--color-text-on-dark)">Rótulos do Chile, de Portugal, da Espanha, da França, da Itália e de Minas Gerais, além do vinho da casa em decanter e opções em taça.</p><a class="btn w" href="/carta-de-vinhos/" style="margin-top:20px">Ver a carta de vinhos</a></div>
-</div></details></div></div>
+</div>
+<div class="menu-navigation" data-menu-navigation>
+<div class="menu-tabs" role="tablist" aria-label="Cardápio" hidden>
+<button type="button" id="aba-cozinha" role="tab" aria-controls="cozinha" aria-selected="true" data-menu-tab="cozinha">Cozinha</button>
+<button type="button" id="aba-bar" role="tab" aria-controls="bar" aria-selected="false" data-menu-tab="bar" tabindex="-1">Bar</button>
+</div>
+<nav class="menu-index" aria-label="Categorias de Cozinha" data-menu-index="cozinha">
+<a href="#para-beliscar">Para beliscar</a>
+<a href="#saladas">Saladas</a>
+<a href="#sanduiches-e-crepes">Sanduíches e crepes</a>
+<a href="#massas-e-risotos">Massas e risotos</a>
+<a href="#carnes-peixes-e-pratos-veganos">Pratos principais</a>
+<a href="#sobremesas">Sobremesas</a>
+<a href="#cardapio-infantil">Cardápio infantil</a>
+</nav>
+<nav class="menu-index" aria-label="Categorias de Bar" data-menu-index="bar">
+<a href="#drinks-e-coqueteis">Drinks e coquetéis</a>
+<a href="#destilados" aria-label="Destilados · dose 50 ml">Destilados</a>
+<a href="#sem-alcool">Sem álcool</a>
+<a href="#cervejas-e-chopes">Cervejas e chopes</a>
+<a href="#licores" aria-label="Licores · dose 50 ml">Licores</a>
+<a href="#cafes-e-bebidas-quentes">Cafés e bebidas quentes</a>
+<a href="#bebidas-geladas">Bebidas geladas</a>
+<a href="#vinhos">Carta de vinhos</a>
+</nav>
+</div>
+<p class="sr-only" id="menu-filter-status" role="status"></p>
+<div id="menu-items">
+<div class="menu-panel" id="cozinha" data-menu-panel="cozinha">
+<section class="menu-category" id="para-beliscar" aria-labelledby="titulo-para-beliscar" data-menu-group="share">
+<h3 class="menu-category-name" id="titulo-para-beliscar">Para beliscar</h3>
+<ul class="menu-product-grid" role="list">
+<li class="row"><div class="menu-product-line"><span class="n">Dupla de pão de queijo</span><span class="pr">R$ 5,50</span></div><div class="d">2 unidades</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Pães de queijo recheados</span><span class="pr">R$ 37</span></div><div class="d">com mussarela de búfala, tomate seco e manjericão fresco ou com queijo canastra e geleia de damasco · 8 unidades</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Bruschettas clássicas</span><span class="pr">R$ 49</span></div><div class="d">com mussarela de búfala e tomate italiano · 6 unidades</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Bruschettas de cogumelos</span><span class="pr">R$ 58</span></div><div class="d">creme de cogumelos-de-paris e parmesão · 6 unidades</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Carpaccio de carne clássico</span><span class="pr">R$ 59</span></div><div class="d">com molho de alcaparras, queijo parmesão e rúcula · acompanha baguete</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Fish and chips</span><span class="pr">R$ 57</span></div><div class="d">peixe do dia empanado na farinha panko · acompanha chips de batata e molho aioli</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Burrata</span><span class="pr">R$ 80</span></div><div class="d">ao pesto de manjericão com compota de tomate · acompanha pão rústico tostado</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Novo tartare de salmão</span><span class="pr">R$ 75</span></div><div class="d">com chips de batata</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Tábua Pub</span><span class="pr">R$ 88</span></div><div class="d">onion rings, batatas rústicas, muçarela sticks e frango empanado · molhos honey mustard, barbecue de goiabada e de queijo azul</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Carne de panela belga</span><span class="pr">R$ 70</span></div><div class="d">(ou Vlaamse Karbonade) patinho cozido na cerveja escura com ameixas pretas · acompanha pão</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Dadinhos de tapioca</span><span class="pr">R$ 25</span></div><div class="d">com tremoço, acompanhados por melaço de cana · 12 unidades</div><div class="menu-product-labels"><span class="vegan-badge" data-vegan="">Vegano</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Tábua Pub vegana</span><span class="pr">R$ 89</span></div><div class="d">mussarela de queijo de mandioca empanada, bolinhos de feijão-fradinho, onion rings e batatas finger · molhos cheddar vegano, barbecue de Jack Daniels e maionese</div><div class="menu-product-labels"><span class="vegan-badge" data-vegan="">Vegano</span></div></li>
+</ul>
 </section>
-<section aria-labelledby="t-vinho" class="secao inv" id="vinhos"><div class="wrap g-2"><div class="pilha"><h2 class="h2">Carta de vinhos</h2><a class="link" href="/carta-de-vinhos/">Consultar a carta de vinhos</a></div></div></section>
+<section class="menu-category" id="saladas" aria-labelledby="titulo-saladas" data-menu-group="">
+<h3 class="menu-category-name" id="titulo-saladas">Saladas</h3>
+<ul class="menu-product-grid" role="list">
+<li class="row"><div class="menu-product-line"><span class="n">Salada de pera e gorgonzola</span><span class="pr">R$ 48</span></div><div class="d">mix de folhas, pera caramelizada, queijo azul e castanha de caju</div><div class="menu-product-labels"><span class="vegan-badge veg-badge">Vegetariano</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Salada Caesar</span><span class="pr">R$ 63</span></div><div class="d">alface americana, tiras de peito de frango grelhado e o molho caesar do Café</div></li>
+</ul>
+</section>
+<section class="menu-category" id="sanduiches-e-crepes" aria-labelledby="titulo-sanduiches-e-crepes" data-menu-group="">
+<h3 class="menu-category-name" id="titulo-sanduiches-e-crepes">Sanduíches e crepes</h3>
+<ul class="menu-product-grid" role="list">
+<li class="row"><div class="menu-product-line"><span class="n">Sanduíche caprese</span><span class="pr">R$ 58</span></div><div class="d">mussarela de búfala, tomate seco, rúcula e pesto de manjericão na baguete</div><div class="menu-product-labels"><span class="vegan-badge veg-badge">Vegetariano</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Hambúrguer Mineirices</span><span class="pr">R$ 55</span></div><div class="d">hambúrguer homemade de 200 g, queijo do Serro meia cura, bacon caramelizado no melaço de cana, crispy de couve e barbecue de goiabada no pão de brioche · acompanha fritas ou mix de folhas e tomate</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Crepe de cogumelos</span><span class="pr">R$ 60</span></div><div class="d">com shitake, shimeji, champignon, abobrinha e queijo catupiry em molho de mostarda Dijon · acompanha mix de folhas</div><div class="menu-product-labels"><span class="vegan-badge veg-badge">Vegetariano</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Crepe de salmão</span><span class="pr">R$ 85</span></div><div class="d">com alho-poró e molho de maracujá · acompanha mix de folhas</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Veg Crispy</span><span class="pr">R$ 53</span></div><div class="d">panhoca, hambúrguer de soja empanado, tomate italiano, alface americana, maionese vegana e bacon de cenoura · acompanha chips de batata</div><div class="menu-product-labels"><span class="vegan-badge" data-vegan="">Vegano</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Veg Cheddar</span><span class="pr">R$ 65</span></div><div class="d">panhoca, hambúrguer de soja grelhado, tomate italiano, alface americana, cheddar vegano e cebola caramelizada · acompanha chips de batata</div><div class="menu-product-labels"><span class="vegan-badge" data-vegan="">Vegano</span></div></li>
+</ul>
+</section>
+<section class="menu-category" id="massas-e-risotos" aria-labelledby="titulo-massas-e-risotos" data-menu-group="">
+<h3 class="menu-category-name" id="titulo-massas-e-risotos">Massas e risotos</h3>
+<ul class="menu-product-grid" role="list">
+<li class="row"><div class="menu-product-line"><span class="n">Ravioli de mussarela de búfala</span><span class="pr">R$ 57</span></div><div class="d">com molho de pomodoro e basílico manjericão</div><div class="menu-product-labels"><span class="vegan-badge veg-badge">Vegetariano</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Fettuccine trifolati</span><span class="pr">R$ 59</span></div><div class="d">massa artesanal ao molho branco trufado de cogumelos shitake, shimeji e paris</div><div class="menu-product-labels"><span class="vegan-badge veg-badge">Vegetariano</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Pappardelle com iscas de filé</span><span class="pr">R$ 114</span></div><div class="d">ao molho pomodoro com mussarela de búfala, tomate confit e rúcula</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Fettuccine al limone</span><span class="pr">R$ 105</span></div><div class="d">massa artesanal ao molho branco de limão-siciliano com camarões VM</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Risoto de parmesão e filé</span><span class="pr">R$ 92</span></div><div class="d">em cubos, molho de vinho e cogumelos-de-paris</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Risoto de camarões</span><span class="pr">R$ 118</span></div><div class="d">ao molho pomodoro com azeitonas pretas</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Ravioli de queijo de castanha</span><span class="pr">R$ 48</span></div><div class="d">ao creme de cenoura, com funghi e espinafre refogado</div><div class="menu-product-labels"><span class="vegan-badge" data-vegan="">Vegano</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Risoto de palmito pupunha</span><span class="pr">R$ 57</span></div><div class="d">e cogumelos assados no azeite de ervas</div><div class="menu-product-labels"><span class="vegan-badge" data-vegan="">Vegano</span></div></li>
+</ul>
+</section>
+<section class="menu-category" id="carnes-peixes-e-pratos-veganos" aria-labelledby="titulo-carnes-peixes-e-pratos-veganos" data-menu-group="">
+<h3 class="menu-category-name" id="titulo-carnes-peixes-e-pratos-veganos">Carnes, peixes e pratos veganos</h3>
+<ul class="menu-product-grid" role="list">
+<li class="row"><div class="menu-product-line"><span class="n">Filé com fritas do Café</span><span class="pr">R$ 90</span></div><div class="d">filé mignon de 200 g sobre molho de queijo azul · acompanha batatas fritas</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">PF do Café</span><span class="pr">R$ 97</span></div><div class="d">filé mignon de 200 g a cavalo, arroz, feijão, couve e farofa de cebola roxa e bacon · acompanha salada ou batatas fritas</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Filé à parmegiana</span><span class="pr">R$ 98</span></div><div class="d">filé mignon servido com fettuccine fresco na manteiga e sálvia</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Escalope de filé e risoto de funghi</span><span class="pr">R$ 114</span></div><div class="d">com fonduta de requeijão de raspa trufado</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Tornedor de filé ao molho de jabuticaba</span><span class="pr">R$ 114</span></div><div class="d">com purê de batatas e mix de folhas</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Tilápia grelhada com ravioli de mussarela de búfala</span><span class="pr">R$ 81</span></div><div class="d">ao creme de alcaparras com manteiga de limão, espinafre e amêndoas</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Bobó de camarão</span><span class="pr">R$ 96</span></div><div class="d">acompanhado de arroz de coco</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Salmão ao molho shimeji</span><span class="pr">R$ 125</span></div><div class="d">com risoto de agrião e bacon</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">PF vegano</span><span class="pr">R$ 55</span></div><div class="d">bifinho de grãos (quinoa e triguilho, com cogumelos, castanha de caju e nozes); arroz, feijão, couve, banana frita e molho picante</div><div class="menu-product-labels"><span class="vegan-badge" data-vegan="">Vegano</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Moqueca de banana-da-terra</span><span class="pr">R$ 44</span></div><div class="d">com arroz de coco e farofa de dendê</div><div class="menu-product-labels"><span class="vegan-badge" data-vegan="">Vegano</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Paella</span><span class="pr">R$ 68</span></div><div class="d">com arroz integral, legumes (cenoura, abobrinha, pimentão, couve-flor, brócolis, cogumelos-de-paris), finalizada com castanha de caju, algas, tempero paellero e páprica picante defumada</div><div class="menu-product-labels"><span class="vegan-badge" data-vegan="">Vegano</span></div></li>
+</ul>
+</section>
+<section class="menu-category" id="sobremesas" aria-labelledby="titulo-sobremesas" data-menu-group="">
+<h3 class="menu-category-name" id="titulo-sobremesas">Sobremesas</h3>
+<ul class="menu-product-grid" role="list">
+<li class="row"><div class="menu-product-line"><span class="n">Brownie mix</span><span class="pr">R$ 37</span></div><div class="d">com gotas de chocolate branco, meio amargo e nozes · acompanha sorvete de creme</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Petit gâteau de chocolate</span><span class="pr">R$ 39</span></div><div class="d">com creme inglês e sorvete de creme</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Pudim da Vovó</span><span class="pr">R$ 17</span></div><div class="d">pudim de leite condensado com leite de coco</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Tiramisù</span><span class="pr">R$ 37</span></div><div class="d">sobremesa clássica italiana, com creme de mascarpone, café, licor Amaretto e biscoito champagne</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Torta de limão</span><span class="pr">R$ 20</span></div><div class="d">com merengue</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Brownie vegano</span><span class="pr">R$ 35</span></div><div class="d">com sorbet do dia</div><div class="menu-product-labels"><span class="vegan-badge" data-vegan="">Vegano</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Tiramisù de frutas vermelhas</span><span class="pr">R$ 35</span></div><div class="d">com licor amaretto e creme de castanha</div><div class="menu-product-labels"><span class="vegan-badge" data-vegan="">Vegano</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Tortinha de banana</span><span class="pr">R$ 28</span></div><div class="d">com sorbet de tangerina e creme de coco</div><div class="menu-product-labels"><span class="vegan-badge" data-vegan="">Vegano</span></div></li>
+</ul>
+</section>
+<section class="menu-category" id="cardapio-infantil" aria-labelledby="titulo-cardapio-infantil" data-menu-group="">
+<h3 class="menu-category-name" id="titulo-cardapio-infantil">Cardápio infantil</h3>
+<ul class="menu-product-grid" role="list">
+<li class="row"><div class="menu-product-line"><span class="n">PF infantil</span><span class="pr">R$ 57</span></div><div class="d">arroz, feijão, cubinhos de filé, batatas fritas e salada de tomate</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Fettuccine ao pomodoro</span><span class="pr">R$ 40</span></div><div class="d">massa artesanal ao molho pomodoro rústico</div><div class="menu-product-labels"><span class="vegan-badge veg-badge">Vegetariano</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Bola de sorvete com calda de chocolate</span><span class="pr">R$ 16</span></div><div class="d">consulte os sabores de sorvete disponíveis</div></li>
+</ul>
+</section>
+</div>
+<div class="menu-panel" id="bar" data-menu-panel="bar">
+<div class="menu-bar-intro"><h3 class="h3">Bar e drinks</h3><p class="p">Coquetéis clássicos, drinks da casa, cervejas e chopes, destilados e opções sem álcool.</p></div>
+<section class="menu-category" id="drinks-e-coqueteis" aria-labelledby="titulo-drinks-e-coqueteis" data-menu-group="">
+<h3 class="menu-category-name" id="titulo-drinks-e-coqueteis">Drinks e coquetéis</h3>
+<ul class="menu-product-grid" role="list">
+<li class="row"><div class="menu-product-line"><span class="n">Mojito</span><span class="pr">R$ 25</span></div><div class="d">rum, limão, hortelã, gelo, açúcar e água com gás</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Cosmopolitan do Café</span><span class="pr">R$ 25</span></div><div class="d">vodka, cherry brandy e triple sec · seco ou suave</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Margarita</span><span class="pr">R$ 43</span></div><div class="d">tequila, limão, cointreau e sal</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Drink de Verão</span><span class="pr">R$ 22</span></div><div class="d">cerveja, limão e sal</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Aperol Spritz</span><span class="pr">R$ 35</span></div><div class="d">Aperol, espumante, laranja e água com gás</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Kir Royale</span><span class="pr">R$ 33</span></div><div class="d">espumante e licor de cassis</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Caipirinha</span><span class="pr">R$ 19</span></div><div class="d">cachaça, limão e açúcar</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Caipiroska</span><span class="pr">R$ 29</span></div><div class="d">vodka, fruta do dia e açúcar (pergunte à equipe as frutas disponíveis)</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Negroni</span><span class="pr">R$ 27</span></div><div class="d">Campari, vermute e gin</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Fitzgerald</span><span class="pr">R$ 31</span></div><div class="d">gin, suco de limão, xarope de açúcar, angostura aromatic e gelo</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Capitão Bala</span><span class="pr">R$ 26</span></div><div class="d">cachaça, xarope de amêndoas, suco de limão-taiti, Nib bitter e refrigerante de gengibre</div></li>
+</ul>
+</section>
+<section class="menu-category" id="destilados" aria-labelledby="titulo-destilados" data-menu-group="">
+<h3 class="menu-category-name" id="titulo-destilados">Destilados · dose 50 ml</h3>
+<ul class="menu-product-grid" role="list">
+<li class="row"><div class="menu-product-line"><span class="n">Jack Daniel's Old No. 7</span><span class="pr">R$ 25</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Johnnie Walker Red Label</span><span class="pr">R$ 22</span></div><div class="d">8 anos</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Johnnie Walker Black Label</span><span class="pr">R$ 31</span></div><div class="d">12 anos</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Vodka Absolut</span><span class="pr">R$ 22</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Gin Beefeater</span><span class="pr">R$ 23</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Tequila José Cuervo</span><span class="pr">R$ 30</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Cachaça Vale Verde</span><span class="pr">R$ 19</span></div></li>
+</ul>
+</section>
+<section class="menu-category" id="sem-alcool" aria-labelledby="titulo-sem-alcool" data-menu-group="">
+<h3 class="menu-category-name" id="titulo-sem-alcool">Sem álcool</h3>
+<ul class="menu-product-grid" role="list">
+<li class="row"><div class="menu-product-line"><span class="n">Moramora</span><span class="pr">R$ 27</span></div><div class="d">amora, morango, xarope de gengibre gaseificado e xarope de morango</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Rabicó</span><span class="pr">R$ 19</span></div><div class="d">xarope de rapadura, suco de limão-taiti e refrigerante de gengibre</div></li>
+</ul>
+</section>
+<section class="menu-category" id="cervejas-e-chopes" aria-labelledby="titulo-cervejas-e-chopes" data-menu-group="">
+<h3 class="menu-category-name" id="titulo-cervejas-e-chopes">Cervejas e chopes</h3>
+<ul class="menu-product-grid" role="list">
+<li class="row"><div class="menu-product-line"><span class="n">Chope Pilsen 300 ml</span><span class="pr">R$ 15</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Chope Pilsen 480 ml</span><span class="pr">R$ 22</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Heineken 330 ml</span><span class="pr">R$ 20</span></div><div class="d">pale lager · ABV 5% · IBU 19</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Heineken Zero 330 ml</span><span class="pr">R$ 20</span></div><div class="d">pale lager · ABV &lt;0,03% · IBU 19</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Heineken Ultimate 330 ml</span><span class="pr">R$ 20</span></div><div class="d">pale lager sem glúten · ABV 3,5% · IBU 19</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Praya 355 ml</span><span class="pr">R$ 20</span></div><div class="d">lager premium · ABV 4,8% · IBU 12</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Lagunitas 355 ml</span><span class="pr">R$ 29,50</span></div><div class="d">IPA · ABV 6,2% · IBU 51,5</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Blue Moon 355 ml</span><span class="pr">R$ 29,50</span></div><div class="d">witbeer · ABV 5,4% · IBU 9</div></li>
+</ul>
+</section>
+<section class="menu-category" id="licores" aria-labelledby="titulo-licores" data-menu-group="">
+<h3 class="menu-category-name" id="titulo-licores">Licores · dose 50 ml</h3>
+<ul class="menu-product-grid" role="list">
+<li class="row"><div class="menu-product-line"><span class="n">Limoncello</span><span class="pr">R$ 37</span></div><div class="d">licor de limão</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Licor 43</span><span class="pr">R$ 37</span></div><div class="d">licor de marula</div></li>
+</ul>
+</section>
+<section class="menu-category" id="cafes-e-bebidas-quentes" aria-labelledby="titulo-cafes-e-bebidas-quentes" data-menu-group="">
+<h3 class="menu-category-name" id="titulo-cafes-e-bebidas-quentes">Cafés e bebidas quentes</h3>
+<ul class="menu-product-grid" role="list">
+<li class="row"><div class="menu-product-line"><span class="n">Café espresso gourmet do dia</span><span class="pr">R$ 8</span></div><div class="d">também pode ser curto ou carioca</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Café espresso duplo</span><span class="pr">R$ 13</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Café macchiato</span><span class="pr">R$ 8,30</span></div><div class="d">espresso com leite vaporizado</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Café coado V60 200 ml</span><span class="pr">R$ 12</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Café com leite</span><span class="pr">R$ 10,50</span></div><div class="d">tradicional ou vegano</div><div class="menu-product-labels"><span class="vegan-badge" data-vegan="">Vegano</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Latte</span><span class="pr">R$ 12</span></div><div class="d">leite vaporizado com um toque de espresso · tradicional ou vegano</div><div class="menu-product-labels"><span class="vegan-badge" data-vegan="">Vegano</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Cappuccino</span><span class="pr">R$ 11,50</span></div><div class="d">espresso e leite vaporizado (chocolate em pó e canela opcionais) · tradicional ou vegano</div><div class="menu-product-labels"><span class="vegan-badge" data-vegan="">Vegano</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Cappuccino em sachê</span><span class="pr">R$ 11,20</span></div><div class="d">tradicional ou light · com leite ou água</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Café mocha</span><span class="pr">R$ 18</span></div><div class="d">espresso, leite vaporizado e calda de chocolate</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Café vienense</span><span class="pr">R$ 18</span></div><div class="d">espresso, leite vaporizado, chocolate meio amargo e chantilly</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Café foam</span><span class="pr">R$ 18</span></div><div class="d">espresso, leite vaporizado, chocolate branco e calda de chocolate</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Chocolate quente</span><span class="pr">R$ 14,50</span></div><div class="d">com chantilly</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Choconhaque</span><span class="pr">R$ 18</span></div><div class="d">chocolate meio amargo, leite vaporizado e conhaque</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Chás e infusões em sachê</span><span class="pr">R$ 6,60</span></div><div class="d">pergunte ao garçom as opções disponíveis</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Chá de hortelã</span><span class="pr">R$ 7,50</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Chá de gengibre, limão e mel</span><span class="pr">R$ 8,50</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Acréscimo de chantilly</span><span class="pr">R$ 3,90</span></div></li>
+</ul>
+</section>
+<section class="menu-category" id="bebidas-geladas" aria-labelledby="titulo-bebidas-geladas" data-menu-group="">
+<h3 class="menu-category-name" id="titulo-bebidas-geladas">Bebidas geladas</h3>
+<ul class="menu-product-grid" role="list">
+<li class="row"><div class="menu-product-line"><span class="n">Água mineral 300 ml</span><span class="pr">R$ 8</span></div><div class="d">natural ou gasosa</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Água tônica lata 350 ml</span><span class="pr">R$ 10,90</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Refrigerante lata 350 ml</span><span class="pr">R$ 10,90</span></div><div class="d">Coca-Cola, Coca-Cola Zero, Guaraná Antarctica e Guaraná Antarctica Zero</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Schweppes Citrus lata 350 ml</span><span class="pr">R$ 11,90</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Café gelado 300 ml</span><span class="pr">R$ 16,90</span></div><div class="d">espresso, leite vaporizado, xarope de baunilha e chantilly</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Milkshake 300 ml</span><span class="pr">R$ 25</span></div><div class="d">de café ou chocolate com calda de chocolate</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Suco do dia 300 ml</span><span class="pr">R$ 17,50</span></div><div class="d">pergunte ao garçom as opções disponíveis</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Suco detox do dia 300 ml</span><span class="pr">R$ 19,50</span></div><div class="d">pergunte ao garçom as opções disponíveis</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Suco de laranja 300 ml</span><span class="pr">R$ 18,20</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Suco de framboesa com amora e laranja 300 ml</span><span class="pr">R$ 27</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Limonada suíça 300 ml</span><span class="pr">R$ 10,90</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Suco integral de uva 300 ml</span><span class="pr">R$ 22</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Mate gelado 300 ml</span><span class="pr">R$ 12,90</span></div><div class="d">com limão e xarope de hortelã</div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Energético regular 250 ml</span><span class="pr">R$ 25</span></div></li>
+<li class="row"><div class="menu-product-line"><span class="n">Soda italiana 300 ml</span><span class="pr">R$ 14,90</span></div><div class="d">pergunte ao garçom os sabores disponíveis</div></li>
+</ul>
+</section>
+<section class="menu-category" id="vinhos" aria-labelledby="titulo-vinhos" data-menu-group="">
+<h3 class="menu-category-name" id="titulo-vinhos">Carta de vinhos</h3>
+<p class="menu-wine-types">Tintos, brancos, rosés e espumantes, em taça e garrafa</p><p class="p">Rótulos do Chile, de Portugal, da Espanha, da França, da Itália e de Minas Gerais, além do vinho da casa em decanter e opções em taça.</p><a class="link" href="/carta-de-vinhos/">Ver a carta de vinhos</a>
+</section>
+</div>
+</div><p class="p menu-note">Cobramos taxa de serviço de 12%. Para alimentos ou bebidas trazidos de fora, cobramos taxa de rolha de R$ 70 por produto (exceto bolo de aniversário).</p></div></section>
+<section aria-labelledby="t-vinho" class="secao inv" id="carta-de-vinhos"><div class="wrap g-2"><div class="pilha"><h2 class="h2" id="t-vinho">Carta de vinhos</h2><a class="link" href="/carta-de-vinhos/">Consultar a carta de vinhos</a></div></div></section>
 <section aria-label="Delivery e eventos" class="secao"><div class="wrap g-2"><a class="no-underline block" href="https://www.ifood.com.br/delivery/belo-horizonte-mg/cafe-com-letras-savassi/b53324c0-32a8-4278-b229-4b362b7847cc" rel="noopener noreferrer" style="background:var(--color-mesa);color:#fff;padding:64px 40px" target="_blank"><div class="tag" style="opacity:.85">Delivery</div><div class="h2" style="margin-top:12px;font-size:52px">O Café em casa</div><p class="p" style="margin-top:14px;opacity:.9">Delivery, todos os dias, das 11h às 21h30.</p></a><a class="no-underline block" href="/casa/#eventos-privados" style="background:var(--color-surface);padding:64px 40px"><div class="tag">Grupos e celebrações</div><div class="h2" style="margin-top:12px;font-size:52px">Eventos privados</div><p class="p" style="margin-top:14px;color:var(--color-text-muted)">Aniversários, lançamentos e encontros de empresa, com cardápio sob medida.</p></a></div></section>
 </main>

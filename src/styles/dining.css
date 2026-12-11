@@ -104,57 +104,97 @@
 .dining-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 16px 20px; }
 .dining-filters .chip { padding-inline: 12px; }
 .dining-menu [hidden] { display: none !important; }
-#menu-items { margin-top: 16px; border-top: 2px solid var(--color-mesa); }
-#menu-items details { border-bottom: 1px solid var(--color-photo); }
-#menu-items summary {
+.menu-navigation {
+  margin-block: 16px 24px;
+  background: var(--pedra);
+  border-bottom: 1px solid var(--linha);
+}
+.menu-navigation[data-ready] {
+  position: sticky;
+  z-index: 20;
+  top: var(--site-header-height, 65px);
+}
+@media (min-width: 1024px) {
+  body[data-v2]:has(.topo[data-hidden]:not(:focus-within)) .menu-navigation[data-ready] { top: 0; }
+}
+@media (width < 1024px) {
+  body[data-v2]:has(.topo[data-hidden]):not(:has(.topo :focus-visible, .topo .menu-m[open])) .menu-navigation[data-ready] { top: 0; }
+}
+.menu-tabs:not([hidden]) {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto 12px;
-  align-items: center;
-  gap: 10px;
-  min-height: 54px;
-  padding: 10px 12px;
-  list-style: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--linha);
+}
+#cardapio .menu-tabs button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--texto-2);
+  font: 700 clamp(18px, 2vw, 23px)/1.15 var(--f-display);
   cursor: pointer;
 }
-#menu-items summary::-webkit-details-marker { display: none; }
-#menu-items summary::after {
-  content: '';
-  width: 8px;
-  height: 8px;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  transform: translateY(-2px) rotate(45deg);
+#cardapio .menu-tabs button[aria-selected='true'] { border-color: var(--mesa); color: var(--tinta); }
+.menu-index:not([hidden]) {
+  display: flex;
+  gap: clamp(16px, 2.5vw, 28px);
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding-inline: 2px;
 }
-#menu-items [open] > summary { background: var(--color-mesa-soft); color: var(--color-ink); }
-#menu-items [open] > summary::after { transform: translateY(2px) rotate(225deg); }
-.menu-category-name { font: 700 clamp(19px, 2.6vw, 26px)/1.15 var(--font-display); }
-.menu-category-count { font: 400 12px/1.25 var(--font-mono); color: var(--color-text-muted); white-space: nowrap; }
-.menu-category-content { padding: 2px 12px 10px; }
-.menu-category-content > .p { font-size: 14px; }
-#menu-items .row { display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 6px 14px; padding-block: 10px; }
-#menu-items .row:last-child { border-bottom: 0; }
+.menu-index a:not([hidden]) {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-height: 44px;
+  border-bottom: 2px solid transparent;
+  color: var(--texto-2);
+  font: 600 14px/1.3 var(--f-display);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.menu-index a[aria-current] { border-color: var(--mesa); color: var(--mesa); }
+.menu-tabs button:focus-visible, .menu-index a:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+#menu-items :is(.menu-panel, .menu-category) { scroll-margin-top: var(--menu-navigation-height, 0px); }
+.menu-panel + .menu-panel, .menu-category:not([hidden]) ~ .menu-category { margin-block-start: clamp(24px, 5vw, 48px); }
+.menu-navigation[data-ready] ~ #menu-items .menu-panel { margin-block-start: 0; }
+.menu-category { border-top: 1px solid var(--linha); padding-block-start: 12px; }
+#menu-items .menu-category-name { margin: 0 0 4px; font: 700 clamp(21px, 2.5vw, 30px)/1.15 var(--f-display); }
+.menu-product-grid { display: grid; column-gap: clamp(24px, 4vw, 60px); list-style: none; margin: 0; padding: 0; }
+@media (min-width: 768px) {
+  .menu-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+#menu-items .row { display: block; min-width: 0; padding-block: 10px 12px; }
+#menu-items .row[hidden] { display: none; }
+.menu-product-line { display: flex; align-items: baseline; gap: 8px; }
+.menu-product-line::after {
+  content: '';
+  order: 1;
+  flex: 1 0 10px;
+  border-bottom: 1px dotted var(--texto-2);
+}
 #menu-items .row .n { font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
 #menu-items .row .d { font-size: 14px; line-height: 1.45; overflow-wrap: anywhere; }
-#menu-items .row .pr { font-size: 14px; font-variant-numeric: tabular-nums; text-align: end; }
+#menu-items .row .pr { order: 2; font-size: 14px; font-variant-numeric: tabular-nums; text-align: end; }
+.menu-product-labels .vegan-badge { margin-inline-start: 0; }
+.menu-bar-intro { margin-block-end: 24px; }
+.menu-wine-types { font-weight: 600; }
 
-:is(.dining-filters .chip, .dining-actions .btn, .dining-section-nav .chip, #menu-items summary) { touch-action: manipulation; }
-:is(.dining-filters .chip, .dining-actions .btn, .dining-section-nav .chip, #menu-items summary):focus-visible {
+:is(.dining-filters .chip, .dining-actions .btn, .dining-section-nav .chip) { touch-action: manipulation; }
+:is(.dining-filters .chip, .dining-actions .btn, .dining-section-nav .chip):focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
-#menu-items summary:focus-visible { outline-offset: -3px; }
-.dining-filters .chip:active, #menu-items summary:active { background: var(--color-mesa-soft); color: var(--color-ink); }
-
+.dining-filters .chip:active { background: var(--color-mesa-soft); color: var(--color-ink); }
 @media (hover: hover) and (pointer: fine) {
-  .dining-filters .chip:not(.on):hover, #menu-items details:not([open]) summary:hover { background: var(--color-surface); }
+  .dining-filters .chip:not(.on):hover, #cardapio .menu-tabs button:hover { background: var(--color-surface); }
+  .menu-index a:hover { color: var(--mesa); }
   .dining-section-nav .chip:hover { text-decoration: underline; text-underline-offset: 3px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .dining-filters .chip, #menu-items summary { transition: background-color var(--motion-feedback); }
-  #menu-items summary::after { transition: transform var(--motion-feedback) var(--ease-ui); }
-  body:not([data-input='keyboard']) #menu-items details[open] > .menu-category-content {
-    animation: disclosure-enter var(--motion-feedback) ease-out;
-  }
+  .dining-filters .chip { transition: background-color var(--motion-feedback); }
+  .menu-navigation[data-ready] { transition: top 200ms var(--curva); }
 }
 @media (max-width: 900px) {
   .dining-overview { grid-template-columns: minmax(0, 1fr); }
@@ -169,7 +209,6 @@
   .dining-section-nav .chip { padding-inline: 10px; }
   .dining-filters { gap: 6px; }
   .dining-filters .chip { padding-inline: 10px; font-size: 13px; }
-  #menu-items summary, .menu-category-content { padding-inline: 8px; }
 }
 
 .veg-badge { background: transparent; color: var(--color-vegan); box-shadow: inset 0 0 0 1px var(--color-vegan); }

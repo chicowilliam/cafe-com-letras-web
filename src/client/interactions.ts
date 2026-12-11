@@ -245,77 +245,170 @@ if(visitTitle&&'IntersectionObserver' in window&&!reducedMotion.matches&&!locati
  });
  observer.observe(visitTitle);
 }
-const menuItems=document.querySelector('#menu-items');
-const menuFilters=document.querySelector<HTMLElement>('[data-menu-filters]');
-if(menuItems&&menuFilters){
- const filters=menuFilters.querySelectorAll<HTMLButtonElement>('[data-menu-filter]');
- const groups=Array.from(menuItems.querySelectorAll<HTMLDetailsElement>('[data-menu-group]'),element=>({
-  element,
-  count:element.querySelector('[data-menu-count]'),
-  rows:Array.from(element.querySelectorAll<HTMLElement>('.row')),
- }));
- const status=document.querySelector('#menu-filter-status');
- const search=document.querySelector<HTMLElement>('[data-menu-search]');
- const input=search?.querySelector('input');
- const clear=search?.querySelector('button');
+const menuItems=document.querySelector<HTMLElement>('#menu-items');
+const menuNavigation=document.querySelector<HTMLElement>('[data-menu-navigation]');
+if(menuItems&&menuNavigation){
+ const navigation=menuNavigation;
+ const items=menuItems;
+ const tablist=navigation.querySelector<HTMLElement>('[role="tablist"]')!;
+ const tabs=Array.from(tablist.querySelectorAll<HTMLButtonElement>('[data-menu-tab]'));
+ const panels=Array.from(menuItems.querySelectorAll<HTMLElement>('[data-menu-panel]'));
+ const indices=Array.from(navigation.querySelectorAll<HTMLElement>('[data-menu-index]'));
+ const menuFilters=document.querySelector<HTMLElement>('[data-menu-filters]')!;
+ const filters=Array.from(menuFilters.querySelectorAll<HTMLButtonElement>('[data-menu-filter]'));
+ const status=document.querySelector<HTMLElement>('#menu-filter-status')!;
+ const search=document.querySelector<HTMLElement>('[data-menu-search]')!;
+ const input=search.querySelector('input')!;
+ const clear=search.querySelector('button')!;
  const normalize=(value:string)=>value.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
- const index=new Map(groups.flatMap(({rows})=>rows.map(row=>[row,normalize(
-  Array.from(row.querySelectorAll('.n,.d,[data-ingredients]'),field=>
-   field.getAttribute('data-ingredients')??field.textContent??'').join(' ')
- )] as const)));
+ const groups=indices.flatMap(index=>Array.from(index.querySelectorAll<HTMLAnchorElement>('a'),link=>{
+  const element=document.getElementById(link.hash.slice(1))!;
+  return {
+   element,link,key:index.dataset.menuIndex!,
+   rows:Array.from(element.querySelectorAll<HTMLElement>('.row'),row=>({
+    row,vegan:!!row.querySelector('[data-vegan]'),
+    text:normalize(Array.from(row.querySelectorAll('.n,.d,[data-ingredients]'),field=>
+     field.getAttribute('data-ingredients')??field.textContent??'').join(' ')),
+   })),
+  };
+ }));
+ let activeTab='cozinha';
  let activeFilter='all';
- let expanded=new Set(groups.filter(group=>group.element.open).map(group=>group.element));
- let beforeSearch:Set<HTMLDetailsElement>|undefined;
+ let beforeSearch:string|undefined;
+ let current:HTMLAnchorElement|undefined;
+ let frame=0;
 
- function apply(){
-  const terms=normalize(input?.value.trim()??'').split(/\s+/).filter(Boolean);
-  if(terms.length&&!beforeSearch)beforeSearch=new Set(groups.filter(group=>group.element.open).map(group=>group.element));
-  let count=0;
-  for(const {element,count:label,rows} of groups){
-   let visible=0;
-   for(const row of rows){
-    const category=activeFilter==='vegan'?!row.querySelector('[data-vegan]'):activeFilter==='share'&&element.dataset.menuGroup!=='share';
-    row.hidden=category||!terms.every(term=>index.get(row)?.includes(term));
-    if(!row.hidden)visible++;
+ function highlight(){
+  frame=0;
+  const line=navigation.getBoundingClientRect().bottom+16;
+  const visible=groups.filter(group=>group.key===activeTab&&!group.element.hidden);
+  let active=visible[0]?.link;
+  for(const {element,link} of visible){
+   if(element.getBoundingClientRect().top<=line)active=link;
+  }
+  if(active===current)return;
+  current?.removeAttribute('aria-current');
+  current=active;
+  if(!active)return;
+  active.setAttribute('aria-current','location');
+  const index=active.parentElement!;
+  const bounds=index.getBoundingClientRect();
+  const item=active.getBoundingClientRect();
+  if(item.left<bounds.left)index.scrollLeft+=item.left-bounds.left;
+  else if(item.right>bounds.right)index.scrollLeft+=item.right-bounds.right;
+ }
+ function scheduleHighlight(){
+  if(!frame)frame=requestAnimationFrame(highlight);
+ }
+ function measureNavigation(){
+  items.style.setProperty('--menu-navigation-height',`${navigation.offsetHeight}px`);
+  scheduleHighlight();
+ }
+ function apply(chooseMatchingTab=false){
+  const terms=normalize(input.value.trim()).split(/\s+/).filter(Boolean);
+  const counts:Record<string,number>={};
+  for(const {element,link,key,rows} of groups){
+   for(const {row,vegan,text} of rows){
+    row.hidden=(activeFilter==='vegan'&&!vegan)||
+     (activeFilter==='share'&&element.dataset.menuGroup!=='share')||
+     !terms.every(term=>text.includes(term));
+    if(!row.hidden)counts[key]=(counts[key]??0)+1;
    }
-   element.hidden=visible===0;
-   element.open=terms.length?visible>0:beforeSearch?beforeSearch.has(element):activeFilter==='all'?expanded.has(element):visible>0;
-   if(label)label.textContent=visible===1?'1 item':`${visible} itens`;
-   count+=visible;
+   element.hidden=rows.length?rows.every(({row})=>row.hidden):!!terms.length||activeFilter!=='all';
+   link.hidden=element.hidden;
   }
-  if(!terms.length)beforeSearch=undefined;
-  if(clear)clear.hidden=!input?.value;
-  if(status){
-   status.textContent=!count?'Nenhum item encontrado':count===1?'1 item encontrado.':`${count} itens encontrados.`;
-   status.classList.toggle('sr-only',count!==0);
+  if(chooseMatchingTab&&terms.length&&!counts[activeTab]){
+   activeTab=panels.find(panel=>counts[panel.id])?.id??activeTab;
   }
+  for(const tab of tabs){
+   const selected=tab.dataset.menuTab===activeTab;
+   tab.setAttribute('aria-selected',String(selected));
+   tab.tabIndex=selected?0:-1;
+  }
+  for(const panel of panels)panel.hidden=panel.id!==activeTab;
+  for(const index of indices)index.hidden=index.dataset.menuIndex!==activeTab||!index.querySelector('a:not([hidden])');
+  for(const filter of filters){
+   const selected=filter.dataset.menuFilter===activeFilter;
+   filter.classList.toggle('on',selected);
+   filter.setAttribute('aria-pressed',String(selected));
+  }
+  clear.hidden=!input.value;
+  const count=counts[activeTab]??0;
+  status.textContent=!count?'Nenhum item encontrado':count===1?'1 item encontrado.':`${count} itens encontrados.`;
+  status.classList.toggle('sr-only',count!==0);
+  measureNavigation();
+ }
+ function searchMenu(){
+  if(input.value.trim())beforeSearch??=activeTab;
+  else if(beforeSearch){
+   activeTab=beforeSearch;
+   beforeSearch=undefined;
+  }
+  apply(true);
+ }
+ function selectTab(tab:HTMLButtonElement){
+  const key=tab.dataset.menuTab!;
+  if(activeTab===key)return;
+  const stuck=navigation.getBoundingClientRect().top<=parseFloat(getComputedStyle(navigation).top)+1;
+  activeTab=key;
+  if(beforeSearch)beforeSearch=key;
+  apply();
+  history.replaceState(history.state,'','#'+key);
+  if(stuck)document.getElementById(key)?.scrollIntoView({behavior:'instant'});
+ }
+ function selectFromHash(initial=false){
+  const target=document.getElementById(location.hash.slice(1));
+  const panel=target?.closest<HTMLElement>('[data-menu-panel]');
+  if(!target||!panel){if(initial)apply();return;}
+  const changed=activeTab!==panel.id;
+  activeTab=panel.id;
+  apply();
+  if(target.closest<HTMLElement>('[data-menu-group]')?.hidden){
+   input.value='';
+   beforeSearch=undefined;
+   activeFilter='all';
+   apply();
+  }
+  if(changed||initial)target.scrollIntoView({behavior:'instant'});
  }
 
+ tablist.hidden=false;
  menuFilters.hidden=false;
- if(search)search.hidden=false;
- input?.addEventListener('input',apply);
- clear?.addEventListener('click',()=>{
-  if(!input)return;
+ search.hidden=false;
+ for(const panel of panels){
+  panel.setAttribute('role','tabpanel');
+  panel.setAttribute('aria-labelledby','aba-'+panel.id);
+  panel.tabIndex=0;
+ }
+ new ResizeObserver(measureNavigation).observe(navigation);
+ navigation.dataset.ready='';
+ input.addEventListener('input',searchMenu);
+ clear.addEventListener('click',()=>{
   input.value='';
-  apply();
+  searchMenu();
   input.focus();
  });
- for(const button of filters){
-  button.addEventListener('click',()=>{
-   const filter=button.dataset.menuFilter;
-   if(!filter||filter===activeFilter)return;
-   if(activeFilter==='all')expanded=beforeSearch??new Set(groups.filter(group=>group.element.open).map(group=>group.element));
-   if(beforeSearch)beforeSearch=filter==='all'?expanded:new Set(groups.filter(({element,rows})=>
-    filter==='share'?element.dataset.menuGroup==='share':rows.some(row=>row.querySelector('[data-vegan]'))
-   ).map(group=>group.element));
-   for(const control of filters){
-    control.classList.toggle('on',control===button);
-    control.setAttribute('aria-pressed',String(control===button));
-   }
-   activeFilter=filter;
-   apply();
+ for(const button of filters)button.addEventListener('click',()=>{
+  activeFilter=button.dataset.menuFilter!;
+  apply();
+ });
+ for(const [index,tab] of tabs.entries()){
+  tab.addEventListener('click',()=>selectTab(tab));
+  tab.addEventListener('keydown',event=>{
+   const next=event.key==='Home'?0:event.key==='End'?tabs.length-1:
+    event.key==='ArrowRight'||event.key==='ArrowLeft'?(index+(event.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length:-1;
+   const nextTab=tabs[next];
+   if(!nextTab)return;
+   event.preventDefault();
+   selectTab(nextTab);
+   nextTab.focus({preventScroll:true});
   });
  }
+ addEventListener('scroll',scheduleHighlight,{passive:true});
+ addEventListener('resize',scheduleHighlight);
+ navigation.addEventListener('transitionend',scheduleHighlight);
+ addEventListener('hashchange',()=>selectFromHash());
+ selectFromHash(true);
 }
 if(document.querySelector('[data-home]'))void import('./home').then(module=>module.initHome());
 if(document.querySelector('[data-agenda]'))import('./agenda').then(module=>module.initAgenda());
