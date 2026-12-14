@@ -7,8 +7,6 @@ const { mode = 'home', set } = Astro.props;
 const featured = mode === 'home' ? undefined : set ?? cafeSets[0];
 const listing = cafeSets;
 const seriesLabel = (item: CafeSet) => item.series === '30-anos' ? '30 anos do Café' : 'Jazz Remixed · Savassi Festival';
-const sequence = featured?.embed?.startsWith('https://open.spotify.com/embed/playlist/')
-  || featured?.embed?.startsWith('https://www.youtube-nocookie.com/embed/videoseries?');
 // Destaques da semana: o set mais novo fica fixo até sair outro; ao lado, um dos 30 anos e um do
 // Jazz Remixed, trocando toda segunda-feira (horário de Brasília). Sets com foto entram primeiro no rodízio.
 // O build já escolhe a semana; o script da página corrige se o site não for reconstruído na virada.
@@ -26,6 +24,12 @@ const weekGroups = [
   .map(group => ({ ...group, pick: group.fixed ? 0 : weekNumber % group.items.length }));
 const festival = 'https://www.savassifestival.com.br/';
 const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
+// Link que abre direto o app do Spotify instalado no computador (no celular, o link https já abre o app).
+const spotifyApp = (item: CafeSet) => {
+  if (item.platform !== 'Spotify') return undefined;
+  const match = item.url.match(/^https:\/\/open\.spotify\.com\/(playlist|album|track|show|episode)\/([A-Za-z0-9]+)/);
+  return match ? `spotify:${match[1]}:${match[2]}` : undefined;
+};
 ---
 {(mode === 'home' ? cafeSets.length > 0 : featured) && <section class="secao cafe-sets" aria-labelledby="t-cafe-sets">
   <div class="wrap">
@@ -56,7 +60,8 @@ const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
             <div data-set-slot hidden><p class="set-loading meta" data-set-status role="status"></p></div>
             <button type="button" class="link" data-set-stop hidden>Fechar player</button>
           </>}
-          <a class="link" href={featured.url} target="_blank" rel="noopener noreferrer">{sequence ? 'Ouvir em sequência' : 'Ouvir'} no {featured.platform}</a>
+          <a class="link" href={featured.url} target="_blank" rel="noopener noreferrer">Ouvir no {featured.platform}</a>
+          {spotifyApp(featured) && <a class="link set-app-link" href={spotifyApp(featured)}>Abrir no app do Spotify</a>}
         </div>
       </div>
     </article>}
@@ -101,6 +106,7 @@ const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
             <div data-set-slot hidden><p class="set-loading meta" data-set-status role="status"></p></div>
             <button type="button" class="link" data-set-stop>Fechar player</button>
             <a class="link" href={item.url} target="_blank" rel="noopener noreferrer">Ouvir no {item.platform}</a>
+            {spotifyApp(item) && <a class="link set-app-link" href={spotifyApp(item)}>Abrir no app</a>}
           </div>}
         </li>)}
       </ul>
@@ -210,6 +216,8 @@ const urlFor = (item: CafeSet) => `/sets/${item.slug}/`;
 .set-player button.link { border:0; background:none; color:inherit; cursor:pointer; }
 .set-list-player { grid-column:2 / -1; min-width:0; }
 .set-list-player .link + .link { margin-inline-start:12px; }
+.link.set-app-link { display:none; }
+@media (hover:hover) and (pointer:fine) { .link.set-app-link { display:inline-flex; margin-inline-start:16px; } }
 [data-set-slot] { position:relative; min-height:166px; margin-block:8px; }
 [data-set-slot][data-platform="Spotify"] { min-height:152px; }
 [data-set-slot][data-platform="Mixcloud"] { min-height:120px; }
