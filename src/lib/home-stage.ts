@@ -249,10 +249,8 @@ export function renderV2Stage(state: HomeState, artists: Map<number, StageArtist
     <p class="meta">${esc(label)}</p>
     <h1 class="ev-nome"><a href="${href}">${esc(name)}</a></h1>
     <p>${esc(summary(event, artist))}</p>${price}
-    <a class="link" href="${href}">${cta}</a>${set ? `
-    <a class="link" href="${set.href}">Ouça o set de ${esc(name)}</a>` : ''}
-    ${state.musicHighlights.slice(1).map(other=>`<a class="link" href="${link(other)}">${hour(other.calendar_time)} · ${esc(displayName(artists.get(other.calendar_artist)?.artist_name??'Atração musical'))}</a>`).join('')}
-   </div></div>`;
+   </div></div>
+   <div class="rodape-bloco"><a class="link" href="${href}">${cta}</a>${set ? `<a class="link" href="${set.href}">Ouça o set de ${esc(name)}</a>` : ''}${state.musicHighlights.slice(1).map(other=>`<a class="link" href="${link(other)}">${hour(other.calendar_time)} · ${esc(displayName(artists.get(other.calendar_artist)?.artist_name??'Atração musical'))}</a>`).join('')}</div>`;
 }
 
 function renderV2Exhibition(day: string) {
@@ -260,8 +258,8 @@ function renderV2Exhibition(day: string) {
   const solo = current ? undefined : currentReparar(day);
   const exhibition = current ? { ...current, href: `/exposicoes/${current.slug}/` } : solo;
   if (!exhibition) return `<div class="palco-editorial"><h2 class="titulo-bloco">Programação</h2>
-    <div class="pilha"><h1 class="ev-nome">Próximas atrações</h1><p>Hoje, sem programação musical. Confira as próximas atrações e atividades do Café.</p>
-    <a class="link" href="/programacao/">Programação completa</a></div></div>`;
+    <div class="pilha"><h1 class="ev-nome">Próximas atrações</h1><p>Hoje, sem programação musical. Confira as próximas atrações e atividades do Café.</p></div>
+    <div class="rodape-bloco"><a class="link" href="/programacao/">Programação completa</a></div></div>`;
   const credit = current && coverCredit(current);
   const caption = solo ? esc(solo.credit) : credit ? `<cite>${esc(credit.title)}</cite>, de ${esc(credit.artist)}` : '';
   const { cover } = exhibition;
@@ -269,9 +267,9 @@ function renderV2Exhibition(day: string) {
     <div class="palco-corpo">
      <figure><img src="${esc(cover.src)}" srcset="${esc(cover.small)} ${solo ? 640 : 440}w, ${esc(cover.src)} ${cover.width}w" sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 1023px) 400px, 380px" width="${cover.width}" height="${cover.height}" alt="${esc(cover.alt)}" decoding="async">${caption ? `<figcaption class="credito">${caption}</figcaption>` : ''}</figure>
      <div class="pilha"><h1 class="ev-nome">${esc(exhibition.title)}</h1><p class="palco-artista">${esc(exhibition.artistsLine)}</p>
-      <p class="meta">${esc(exhibition.period)}</p><p>${esc(exhibition.intro)}</p>
-      <a class="link" href="${esc(exhibition.href)}">Conheça a exposição</a></div>
-    </div></div>`;
+      <p class="meta">${esc(exhibition.period)}</p><p>${esc(exhibition.intro)}</p></div>
+    </div>
+    <div class="rodape-bloco"><a class="link" href="${esc(exhibition.href)}">Conheça a exposição</a></div></div>`;
 }
 
 export function renderV2Week(state: HomeState, artists: Map<number, StageArtist>) {

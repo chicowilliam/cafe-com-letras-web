@@ -174,7 +174,8 @@ body[data-v2] .menu-cursos :is(dt,dd){display:inline;margin:0}
 body[data-v2] .menu-cursos dt{font:700 15px/1.4 var(--f-display);color:var(--papel)}
 body[data-v2] .menu-cursos .chef-extra-sep{margin-top:6px;padding-top:8px;border-top:1px dashed color-mix(in srgb, currentColor 45%, transparent)}
 body[data-v2] .menu-cursos dt::after{content:": "}
-body[data-v2] .na-mesa .rodape-bloco{margin-top:auto;display:flex;gap:var(--s4);flex-wrap:wrap;align-items:center}
+/* Links de ação no rodapé dos dois blocos da abertura: sempre na mesma linha, qualquer que seja o tamanho do texto. */
+body[data-v2] .abertura .rodape-bloco{margin-top:auto;display:flex;gap:var(--s3) var(--s4);flex-wrap:wrap;align-items:center}
 @media (min-width:1024px){
   body[data-v2] .abertura{
     grid-template-columns:repeat(2,minmax(0,1fr));
@@ -194,13 +195,12 @@ body[data-v2] .na-mesa .rodape-bloco{margin-top:auto;display:flex;gap:var(--s4);
     min-width:0;
   }
   body[data-v2] .abertura .palco-corpo{align-items:center}
-  body[data-v2] .abertura .na-mesa .rodape-bloco,
-  body[data-v2] .abertura > .no-palco::after{
+  body[data-v2] .abertura .rodape-bloco{
     grid-row:3;
+    align-self:start;
     min-height:44px;
     margin:0;
   }
-  body[data-v2] .abertura > .no-palco::after{content:""}
   body[data-v2] .abertura .no-palco .ev-nome{font-size:clamp(36px,3.4vw,52px);overflow-wrap:anywhere}
 }
 
