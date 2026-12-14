@@ -480,5 +480,19 @@
     "slug": "clube-de-leitura-mulherio-a-arvore-mais-sozinha-do-mundo",
     "kind": "Livro",
     "genres": "clube de leitura · “A árvore mais sozinha do mundo”"
+  },
+  {
+    "artistId": 1116,
+    "slug": "vito-live-act",
+    "kind": "DJ",
+    "genres": "live act · sax, flauta, gaita e voz",
+    "photo": {
+      "src": "/img/destaques/vito-live-act-800.webp",
+      "small": "/img/destaques/vito-live-act-440.webp",
+      "width": 800,
+      "height": 1000,
+      "alt": "Vito tocando saxofone",
+      "position": "50% 25%"
+    }
   }
 ]
