@@ -41,7 +41,7 @@ const more=events.length>1?`<section class="secao pedra"><div class="wrap">
  <div class="cab"><h2 class="h2">Próximas datas</h2><a class="link" href="/programacao/">Programação completa</a></div>
  <ul class="itens">${events.map(e=>`<li class="item"><span class="n">${day(e.calendar_date)}, ${shortTime(e.calendar_time)}</span><span class="preco">${price(e.calendar_price)}</span></li>`).join('')}</ul>
 </div></section>`:'';
-const photoHTML=photo?`<figure class="foto r45"><img src="${photo.src}" srcset="${photo.small} 440w, ${photo.src} ${photo.width}w" sizes="(max-width:1023px) 100vw, 640px" width="${photo.width}" height="${photo.height}" alt="${escapeHTML(photo.alt)}" decoding="async" fetchpriority="high" style="object-position:${photo.position}"></figure>`:'';
+const photoHTML=photo?`<figure class="foto ${photo.ratio??'r45'}"><img src="${photo.src}" srcset="${photo.small} 440w, ${photo.src} ${photo.width}w" sizes="(max-width:1023px) 100vw, 640px" width="${photo.width}" height="${photo.height}" alt="${escapeHTML(photo.alt)}" decoding="async" fetchpriority="high" style="object-position:${photo.position}"></figure>`:'';
 const sets=setsForArtist(artist.artist_name,profile.kind);
 const setsHTML=sets.length?`<div class="artist-sets"><p class="rotulo cor-palco">${sets.length>1?'Sets':'Set'} no site do Café</p>
   ${sets.map(set=>`<a class="link" href="${set.href}">Ouça ${sets.length>1?`“${escapeHTML(set.title)}”`:`o set de ${name}`}</a>`).join('')}

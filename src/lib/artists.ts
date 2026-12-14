@@ -9,7 +9,7 @@ export interface ArtistProfile {
   slug: string;
   kind: string;
   genres: string;
-  photo?: { src: string; small: string; width: number; height: number; alt: string; position: string };
+  photo?: { src: string; small: string; width: number; height: number; alt: string; position: string; ratio?: 'r32' };
   /** Exposição nas paredes do Café: some da página depois de `end` (AAAAMMDD). */
   exhibition?: { title: string; start: string; end: string };
 }

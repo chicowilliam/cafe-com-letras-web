@@ -12,7 +12,7 @@ import type { CalendarEvent } from './types';
 
 export type StageEvent = CalendarEvent;
 export interface StageArtist { artist_id: number; artist_name: string; artist_release: string }
-interface Photo { src: string; small: string; width: number; height: number; alt: string; position: string }
+interface Photo { src: string; small: string; width: number; height: number; alt: string; position: string; ratio?: 'r32' }
 interface Profile { artistId: number; slug: string; kind: string; genres: string; photo?: Photo }
 interface Highlight { summary?: string; tags?: string; genres?: string }
 
@@ -240,10 +240,12 @@ export function renderV2Stage(state: HomeState, artists: Map<number, StageArtist
   const photo = profile?.photo;
   const href = link(event);
   const set = eventSet(event, artist);
-  const image = photo ? `<figure class="foto r45"><img src="${photo.src}" srcset="${photo.small} 440w, ${photo.src} ${photo.width}w" sizes="(max-width: 767px) 100vw, 280px" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}" decoding="async" style="object-position:${photo.position}"></figure>` : '';
+  // Foto de grupo (ratio r32) ocupa a largura do bloco, para caber o grupo inteiro.
+  const wide = photo?.ratio === 'r32';
+  const image = photo ? `<figure class="foto ${photo.ratio ?? 'r45'}"><img src="${photo.src}" srcset="${photo.small} 440w, ${photo.src} ${photo.width}w" sizes="(max-width: 767px) 100vw, ${wide ? 620 : 280}px" width="${photo.width}" height="${photo.height}" alt="${esc(photo.alt)}" decoding="async" style="object-position:${photo.position}"></figure>` : '';
   const price = hasPrice(event.calendar_price) ? `<p class="meta">${esc(couvert(event.calendar_price))}</p>` : '';
   return `<h2 class="titulo-bloco">No palco <span class="meta">${event.calendar_date === state.today ? 'Hoje' : dmy(event.calendar_date)}, ${hour(event.calendar_time)}</span></h2>
-   <div class="palco-corpo${image ? '' : ' palco-sem-foto'}">${image}<div class="pilha">
+   <div class="palco-corpo${image ? (wide ? ' palco-grupo' : '') : ' palco-sem-foto'}">${image}<div class="pilha">
     <p class="meta">${esc(label)}</p>
     <h1 class="ev-nome"><a href="${href}">${esc(name)}</a></h1>
     <p>${esc(summary(event, artist))}</p>${price}

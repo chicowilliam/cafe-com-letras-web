@@ -426,12 +426,13 @@
     "kind": "Show",
     "genres": "chorinho e jazz brasileiro",
     "photo": {
-      "src": "/img/destaques/choro-amoroso-684.webp",
+      "src": "/img/destaques/choro-amoroso-1180.webp",
       "small": "/img/destaques/choro-amoroso-440.webp",
-      "width": 684,
-      "height": 855,
-      "alt": "Os quatro integrantes do Choro Amoroso com pandeiro, flauta e violão, diante de uma cortina escura",
-      "position": "50% 35%"
+      "width": 1180,
+      "height": 787,
+      "alt": "Os quatro integrantes do Choro Amoroso lado a lado com cavaquinho, pandeiro, flauta e violão, diante de uma cortina escura",
+      "position": "50% 30%",
+      "ratio": "r32"
     }
   },
   {
