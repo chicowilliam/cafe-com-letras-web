@@ -60,8 +60,10 @@ const spotifyApp = (item: CafeSet) => {
             <div data-set-slot hidden><p class="set-loading meta" data-set-status role="status"></p></div>
             <button type="button" class="link" data-set-stop hidden>Fechar player</button>
           </>}
-          <a class="link" href={featured.url} target="_blank" rel="noopener noreferrer">Ouvir no {featured.platform}</a>
-          {spotifyApp(featured) && <a class="link set-app-link" href={spotifyApp(featured)}>Abrir no app do Spotify</a>}
+          {spotifyApp(featured)
+            ? <><a class="link set-app-touch" href={featured.url} target="_blank" rel="noopener noreferrer">Abrir no app do Spotify</a>
+              <a class="link set-app-link" href={spotifyApp(featured)}>Abrir no app do Spotify</a></>
+            : <a class="link" href={featured.url} target="_blank" rel="noopener noreferrer">Ouvir no {featured.platform}</a>}
         </div>
       </div>
     </article>}
@@ -105,8 +107,10 @@ const spotifyApp = (item: CafeSet) => {
           {item.embed && <div class="set-player set-list-player" data-set-panel hidden>
             <div data-set-slot hidden><p class="set-loading meta" data-set-status role="status"></p></div>
             <button type="button" class="link" data-set-stop>Fechar player</button>
-            <a class="link" href={item.url} target="_blank" rel="noopener noreferrer">Ouvir no {item.platform}</a>
-            {spotifyApp(item) && <a class="link set-app-link" href={spotifyApp(item)}>Abrir no app</a>}
+            {spotifyApp(item)
+              ? <><a class="link set-app-touch" href={item.url} target="_blank" rel="noopener noreferrer">Abrir no app do Spotify</a>
+                <a class="link set-app-link" href={spotifyApp(item)}>Abrir no app do Spotify</a></>
+              : <a class="link" href={item.url} target="_blank" rel="noopener noreferrer">Ouvir no {item.platform}</a>}
           </div>}
         </li>)}
       </ul>
@@ -185,7 +189,12 @@ const spotifyApp = (item: CafeSet) => {
         if (!failed) return;
         frame.remove();
         status.textContent = 'Player indisponível no momento.';
-        if (direct) status.append(' ', direct.cloneNode(true));
+        if (direct) {
+          const fallback = direct.cloneNode(true) as HTMLAnchorElement;
+          fallback.classList.remove('set-app-touch');
+          fallback.textContent = `Ouvir no ${trigger.dataset.platform}`;
+          status.append(' ', fallback);
+        }
       };
       frame.addEventListener('load', () => finish(false), { once: true });
       frame.addEventListener('error', () => finish(true), { once: true });
@@ -216,8 +225,9 @@ const spotifyApp = (item: CafeSet) => {
 .set-player button.link { border:0; background:none; color:inherit; cursor:pointer; }
 .set-list-player { grid-column:2 / -1; min-width:0; }
 .set-list-player .link + .link { margin-inline-start:12px; }
+/* Spotify: um só link "Abrir no app". No computador usa spotify: (app instalado); no celular, o link https já abre o app. */
 .link.set-app-link { display:none; }
-@media (hover:hover) and (pointer:fine) { .link.set-app-link { display:inline-flex; margin-inline-start:16px; } }
+@media (hover:hover) and (pointer:fine) { .link.set-app-link { display:inline-flex; } .link.set-app-touch { display:none; } }
 [data-set-slot] { position:relative; min-height:166px; margin-block:8px; }
 [data-set-slot][data-platform="Spotify"] { min-height:152px; }
 [data-set-slot][data-platform="Mixcloud"] { min-height:120px; }
