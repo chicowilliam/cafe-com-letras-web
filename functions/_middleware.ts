@@ -1,6 +1,7 @@
 // Pages Functions: URL compatibility and newsletter.
 import {legalReview} from '../src/config/institutional.ts';
 import {contentSecurityPolicy} from '../shared/security-policy.ts';
+import { isIndexablePath, legacyRedirect, currentMenu } from '../shared/indexing.mjs';
 import { robotsResponse } from '../shared/robots.ts';
 import { handleNewsletter } from './_newsletter.mjs';
 interface Context { request:Request;env?:{DEPLOY_ENV?:string;EGOI_API_KEY?:string;GA4_MEASUREMENT_ID?:string};next:()=>Promise<Response> }
@@ -21,7 +22,7 @@ export async function onRequest(context:Context):Promise<Response>{
   .replace("img-src 'self'","img-src 'self' https://*.google-analytics.com"):contentSecurityPolicy;
  headers.set('Content-Security-Policy',policy);headers.set('X-Content-Type-Options','nosniff');headers.set('X-Frame-Options','DENY');headers.set('Referrer-Policy','strict-origin-when-cross-origin');
  headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
- const indexable=official&&response.status===200&&!['/404.html','/celular/','/evento/','/politica-de-privacidade/','/politica-de-cookies/','/termos-de-uso/'].includes(url.pathname);
+ const indexable=official&&response.status===200&&isIndexablePath(url.pathname);
  if(indexable)headers.delete('X-Robots-Tag');else headers.set('X-Robots-Tag','noindex, nofollow');
  let body:BodyInit|null=response.body;
  const isHtml = headers.get('Content-Type')?.includes('text/html');
@@ -49,6 +50,15 @@ async function handle(context:Context):Promise<Response>{
  if(/[\u0000-\u001f\\]/.test(decoded)||decoded.split('/').some(x=>x==='..'))return response('Endereço inválido.',400);
  if(/^\/(admin|system|novostalentos|concurso-[^/]+)(\/|$)/i.test(decoded)||/\.(sql|ini|config|bak|ps1)$/i.test(decoded)){headers.set('X-Robots-Tag','noindex');return response('Não encontrado.',404);}
  if(url.hostname==='cafecomletras.com.br'&&!legalReview.approved&&/^\/(politica-de-privacidade|politica-de-cookies|termos-de-uso)(?:\/|\.html|$)/i.test(decoded))return response('Documento em revisão; publicação ainda não autorizada.',404);
+ if(['GET','HEAD'].includes(request.method)){
+  const target=legacyRedirect(p);
+  if(target){
+   const destination=new URL(target,CANONICAL);
+   destination.search=url.search;
+   return redirect(destination.pathname+destination.search+destination.hash);
+  }
+  if(/^\/evento\/?$/.test(p))return response('Evento não encontrado. Consulte /programacao/.',404);
+ }
  if(p==='/api/newsletter')return handleNewsletter(request,context.env?.EGOI_API_KEY);
  if(!['GET','HEAD'].includes(request.method))return response('Este envio depende de um serviço ainda não habilitado.',503);
  const cookie=/(?:^|;\s*)unity=(Savassi|Liberdade)(?:;|$)/.exec(request.headers.get('cookie')||'')?.[1];
@@ -71,6 +81,7 @@ async function handle(context:Context):Promise<Response>{
  if(p.endsWith('/cardapiodigital/index.asp'))return redirect(base+'cardapiodigital/',301,unit);
  const legacy=['/','/index.asp','/m','/m/','/m/index.asp','/m/liberdade/','/liberdade/'].includes(p);
  if(legacy){
+  if(section==='menu'&&unit==='Savassi'&&subsection!=='wine')return redirect(subsection==='dessert'?'/gastronomia/#sobremesas':currentMenu,301,unit);
   if(section==='menu')return redirect((unit==='Liberdade'?'/liberdade':'')+({all:'/cardapio/',wine:'/carta-de-vinhos/',dessert:'/sobremesas/'}[subsection]||'/cardapio/'),301,unit);
   if(unit==='Savassi'&&p.startsWith('/m')&&!section)return redirect('/'+url.hash,301,unit);
   const isMobile=p.startsWith('/m');const target=isMobile?mobileBase:base;

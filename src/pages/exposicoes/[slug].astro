@@ -23,7 +23,7 @@ const {exhibition:ex}=Astro.props;
 const start=template.indexOf('<main>');const end=template.indexOf('</main>');
 if(start<0||end<0)throw new Error('Modelo evento.html sem <main>.');
 
-const img=(i:Image,style:string,sizes='(max-width:900px) 100vw, 600px')=>`<img src="${i.src}" srcset="${i.small} 440w, ${i.src} ${i.width}w" sizes="${sizes}" width="${i.width}" height="${i.height}" alt="${escapeHTML(i.alt)}" loading="lazy" decoding="async" style="display:block;width:100%;${style};object-position:${i.position};background:var(--color-photo)">`;
+const img=(i:Image,style:string,sizes='(max-width:900px) 100vw, 600px', priority=false)=>`<img src="${i.src}" srcset="${i.small} 440w, ${i.src} ${i.width}w" sizes="${sizes}" width="${i.width}" height="${i.height}" alt="${escapeHTML(i.alt)}" ${priority?'loading="eager" fetchpriority="high"':'loading="lazy"'} decoding="async" style="display:block;width:100%;${style};object-position:${i.position};background:var(--color-photo)">`;
 
 const artists=ex.artists.map(a=>`<section style="margin-top:72px;border-top:1.5px solid var(--color-ink);padding-top:40px">
  <div style="display:grid;gap:clamp(28px,4.5vw,56px);align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)" data-responsive-grid>
@@ -51,7 +51,7 @@ const main=`<main>
    <p class="p" style="margin-top:18px;max-width:640px;color:var(--color-text-muted)">${escapeHTML(ex.intro)}</p>
    <p class="p" style="margin-top:18px;color:var(--color-text-muted)">${galleryVisitCopy} Entrada livre.</p>
   </div>
-  ${img(ex.cover,'height:auto;aspect-ratio:1/1;object-fit:cover')}
+  ${img(ex.cover,'height:auto;aspect-ratio:1/1;object-fit:cover','(max-width:900px) 100vw, 600px',true)}
  </div>
  ${artists}
  <div class="acts" style="margin-top:56px"><a class="btn" href="/programacao/">Ver toda a programação</a></div>
@@ -60,4 +60,4 @@ const main=`<main>
 const html=template.slice(0,start)+main+template.slice(end+'</main>'.length);
 const description=`Exposição “${ex.title}”, de ${ex.artistsLine}, no Café com Letras Savassi, de ${ex.period}. Por ${ex.gallery}, curadoria de ${ex.curator}. Entrada livre.`;
 ---
-<ClaudeLayout custom={{key:'exposicao',seoTitle:'Galeria Sopro · Exposições · Café com Letras',title:`Exposição “${ex.title}”`,description,path:`/exposicoes/${ex.slug}/`,html}} />
+<ClaudeLayout custom={{key:'exposicao',seoTitle:`${ex.title} · Galeria Sopro · Café com Letras`,image:ex.cover.src,title:`Exposição “${ex.title}”`,description,path:`/exposicoes/${ex.slug}/`,html}} />

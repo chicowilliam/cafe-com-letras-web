@@ -36,17 +36,19 @@ export function initAnalytics(dialog: HTMLDialogElement) {
   const host = referrer ? cleanHost(referrer) : '';
   const tagged = aiDomains.get(current.searchParams.get('utm_source')?.toLowerCase() ?? '');
   const ai = tagged ?? aiDomains.get(host);
+  const medium = current.searchParams.get('utm_medium');
   const referredSource = aiDomains.get(host) ?? (/^google\.(?:com|com\.br|[a-z]{2})$/.test(host) ? 'google' : socials.get(host));
   const source = ai ?? referredSource;
   if (ai) {
     page.searchParams.set('utm_source', ai);
-    page.searchParams.set('utm_medium', 'referral');
+    page.searchParams.set('utm_medium', medium === 'organic' ? 'organic' : 'referral');
   }
   const context = {
     page_location: page.href,
     page_referrer: referrer && referredSource ? referrer.origin + '/' : '',
     page_title: 'Café com Letras',
     ...(source && { traffic_source: source }),
+    ...(ai && { ai_source: ai }),
   };
 
   function tag(..._args: unknown[]) { layer.push(arguments); }

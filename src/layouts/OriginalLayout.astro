@@ -4,7 +4,8 @@ import InstitutionalSupport from '../components/InstitutionalSupport.astro';
 import WhatsAppContact from '../components/WhatsAppContact.astro';
 import {bodyFor,getUnitId,contentDay,production,publicData} from '../lib/data';
 import {seoFor} from '../lib/seo';
-import {unitPath} from '../lib/routes';
+import {isIndexablePath} from '../../shared/indexing.mjs';
+import {pagePath} from '../lib/routes';
 import imageManifest from '../data/image-manifest.json';
 interface Props { page:PageSnapshot }
 const {page}=Astro.props;const seo=seoFor(page);const body=bodyFor(page);const unitId=getUnitId(page.unit);
@@ -19,9 +20,8 @@ const gallery=publicData.photos.filter(p=>p.photo_unity===unitId).sort((a,b)=>b.
  <head>
   <meta charset="utf-8" /><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>{seo.title}</title><meta name="description" content={seo.description} />
-  <meta name="robots" content={production?'index, follow, max-image-preview:large':'noindex, nofollow'} />
+  <meta name="robots" content={production&&isIndexablePath(pagePath(page.key))?'index, follow, max-image-preview:large':'noindex, nofollow'} />
   <link rel="canonical" href={seo.canonical} />
-  {page.kind==='desktop'&&<link rel="alternate" media="only screen and (max-width: 640px)" href={'https://cafecomletras.com.br'+unitPath(page.unit,true)} />}
   <meta property="og:type" content="website" /><meta property="og:locale" content="pt_BR" /><meta property="og:site_name" content="Café com Letras" />
   <meta property="og:title" content={seo.title} /><meta property="og:description" content={seo.description} /><meta property="og:url" content={seo.canonical} /><meta property="og:image" content="https://cafecomletras.com.br/img/share/cafe-com-letras.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
