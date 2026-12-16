@@ -13,7 +13,7 @@ export async function subscribeNewsletter(email, key) {
       signal,
     });
     void response.body?.cancel().catch(() => {});
-    if (response.status === 201) return 200;
+    if (response.status === 201) return 201;
     if (response.status === 409) {
       const query = new URLSearchParams({ email, limit: '10' });
       const lookup = await fetch(contacts + '?' + query, { headers, redirect: 'manual', signal });
@@ -36,8 +36,8 @@ export async function subscribeNewsletter(email, key) {
   return 502;
 }
 
-function json(status, message) {
-  return Response.json({ ok: status === 200, message }, {
+function json(status, message, created = false) {
+  return Response.json({ ok: status === 200, message, ...(created && { created }) }, {
     status,
     headers: { 'Cache-Control': 'no-store', ...(status === 405 ? { Allow: 'POST' } : {}) },
   });
@@ -81,6 +81,7 @@ export async function handleNewsletter(request, key) {
   if (data.consent !== true) return json(400, 'Marque a opção de consentimento para se inscrever.');
 
   const status = await subscribeNewsletter(email, key);
+  if (status === 201) return json(200, success, true);
   if (status === 200) return json(200, success);
   if (status === 409) return json(409, 'Não foi possível inscrever este e-mail. Se você cancelou uma inscrição anterior, entre em contato com o Café.');
   return json(status, 'Não foi possível concluir a inscrição agora. Tente novamente mais tarde.');
