@@ -4,7 +4,8 @@ import {contentSecurityPolicy} from '../shared/security-policy.ts';
 import { isIndexablePath, legacyRedirect, currentMenu } from '../shared/indexing.mjs';
 import { robotsResponse } from '../shared/robots.ts';
 import { handleNewsletter } from './_newsletter.mjs';
-interface Context { request:Request;env?:{DEPLOY_ENV?:string;EGOI_API_KEY?:string;GA4_MEASUREMENT_ID?:string};next:()=>Promise<Response> }
+interface Context { request:Request;env?:{DEPLOY_ENV?:string;EGOI_API_KEY?:string;GA4_MEASUREMENT_ID?:string;CF_WEB_ANALYTICS_TOKEN?:string};next:()=>Promise<Response> }
+const excludedRumCountries = new Set('AT BE BG HR CY CZ DK EE FI FR DE GR HU IS IE IT LV LI LT LU MT NL NO PL PT RO SK SI ES SE CH GB'.split(' '));
 const CANONICAL='https://cafecomletras.com.br';
 const units=['Savassi','Liberdade'];
 export async function onRequest(context:Context):Promise<Response>{
@@ -16,19 +17,32 @@ export async function onRequest(context:Context):Promise<Response>{
  if(['/','/liberdade/','/index.asp'].includes(new URL(context.request.url).pathname))headers.append('Vary','User-Agent');
  const candidate=context.env?.GA4_MEASUREMENT_ID?.trim()??'';
  const analyticsId=official&&/^G-[A-Z0-9]+$/.test(candidate)?candidate:'';
- const policy=analyticsId?contentSecurityPolicy
+ const token=context.env?.CF_WEB_ANALYTICS_TOKEN?.trim()??'';
+ const rumEnabled=official&&/^[a-f0-9]{32}$/i.test(token);
+ if(url.pathname==='/api/web-analytics'){
+  const country=(context.request as Request & {cf?:{country?:string}}).cf?.country;
+  const allowed=rumEnabled&&country&&/^[A-Z]{2}$/.test(country)&&country!=='XX'&&!excludedRumCountries.has(country)&&context.request.headers.get('Sec-GPC')!=='1';
+  const headers={'Cache-Control':'private, no-store','X-Robots-Tag':'noindex'};
+  return context.request.method==='GET'&&allowed ? Response.json({token},{headers}) : new Response(null,{status:204,headers});
+ }
+ let policy=analyticsId?contentSecurityPolicy
   .replace("script-src 'self'","script-src 'self' https://www.googletagmanager.com")
   .replace("connect-src 'self'","connect-src 'self' https://*.google-analytics.com https://www.googletagmanager.com")
   .replace("img-src 'self'","img-src 'self' https://*.google-analytics.com"):contentSecurityPolicy;
+ if(rumEnabled)policy=policy
+  .replace("script-src 'self'","script-src 'self' https://static.cloudflareinsights.com/beacon.min.js")
+  .replace("connect-src 'self'","connect-src 'self' https://cloudflareinsights.com/cdn-cgi/rum");
  headers.set('Content-Security-Policy',policy);headers.set('X-Content-Type-Options','nosniff');headers.set('X-Frame-Options','DENY');headers.set('Referrer-Policy','strict-origin-when-cross-origin');
  headers.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
  const indexable=official&&response.status===200&&isIndexablePath(url.pathname);
  if(indexable)headers.delete('X-Robots-Tag');else headers.set('X-Robots-Tag','noindex, nofollow');
  let body:BodyInit|null=response.body;
  const isHtml = headers.get('Content-Type')?.includes('text/html');
+ if (isHtml && rumEnabled) headers.append('Cache-Control','no-transform');
  if (isHtml) headers.set('Content-Security-Policy-Report-Only', policy.replace("object-src 'self'", "object-src 'none'"));
  if(isHtml&&context.request.method!=='HEAD'){
   body=(await response.text()).replace(/(<meta\s+name="robots"\s+content=")[^"]*(")/i,`$1${indexable?'index, follow, max-image-preview:large':'noindex, nofollow'}$2`)
+   .replace('data-web-analytics=""',`data-web-analytics="${rumEnabled?'enabled':''}"`)
    .replace('data-ga4=""',`data-ga4="${analyticsId}"`)
    .replace(/data-production="(?:true|false)"/,`data-production="${official?'true':'false'}"`);
   headers.delete('Content-Length');headers.delete('ETag');

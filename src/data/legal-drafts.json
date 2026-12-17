@@ -49,7 +49,7 @@
       ],
       [
         "Cloudflare Analytics",
-        "Foi observada no domínio oficial uma tentativa de injeção de beacon Cloudflare, bloqueada pela CSP existente. O código desta aplicação não habilita o beacon nem libera seu destino. A configuração externa deve ser revisada antes de qualquer ativação. Não declaramos esse monitoramento como ativo nem criamos uma opção de consentimento sem efeito."
+        "O Cloudflare Web Analytics mede visitas e desempenho após o aceite das métricas no painel de preferências. O site não ativa essa medição no Espaço Econômico Europeu, no Reino Unido ou na Suíça. A revogação encerra a medição."
       ],
       [
         "Como controlar preferências",
