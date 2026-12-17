@@ -18,7 +18,9 @@ test('newsletter validates origin, consent, email and size and ignores the honey
   assert.equal((await submit(form, { from: 'https://example.test' })).status, 403);
   assert.equal((await submit({ ...form, consent: 'true' })).status, 400);
   assert.equal((await submit({ ...form, email: 'invalid' })).status, 400);
-  assert.equal((await submit({ ...form, website: 'bot' })).status, 200);
+  const bot = await submit({ ...form, website: 'bot' });
+  assert.equal(bot.status, 200);
+  assert.equal((await bot.json()).created, undefined);
   assert.equal((await submit({ ...form, website: 'x'.repeat(2048) })).status, 413);
   assert.equal((await submit(form, { key: '' })).status, 503);
   assert.equal(fetch.mock.callCount(), 0);
@@ -33,7 +35,9 @@ test('newsletter creates contacts exclusively in the Café com Letras list', asy
     assert.deepEqual(JSON.parse(options.body).base, { email });
     return new Response(null, { status: 201 });
   });
-  assert.equal((await submit(form)).status, 200);
+  const response = await submit(form);
+  assert.equal(response.status, 200);
+  assert.equal((await response.json()).created, true);
   assert.equal(fetch.mock.callCount(), 1);
 });
 
@@ -46,7 +50,9 @@ test('newsletter handles active duplicates without modifying contacts', async t 
     assert.equal(options.method, undefined);
     return Response.json({ items: [{ base: contact }] });
   });
-  assert.equal((await submit(form)).status, 200);
+  const duplicate = await submit(form);
+  assert.equal(duplicate.status, 200);
+  assert.equal((await duplicate.json()).created, undefined);
   contact = { ...contact, status: 'removed', email_status: 'inactive' };
   assert.equal((await submit(form)).status, 409);
   assert.equal(fetch.mock.callCount(), 4);

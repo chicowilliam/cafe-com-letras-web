@@ -40,8 +40,8 @@
         "unity é um cookie funcional próprio, usado nas rotas legadas para lembrar Savassi ou Liberdade; expira em até sete dias, tem caminho /, SameSite=Lax e Secure sob HTTPS. Não é um cookie de autenticação. cafe-agenda-filter é uma chave de sessionStorage usada para transferir um filtro de categoria; é lida e removida na página da agenda ou descartada no fim da sessão."
       ],
       [
-        "Sem cookies opcionais ativos",
-        "Não foram encontrados Google Analytics, Google Tag Manager, pixels de publicidade ou uma integração opcional ativa nesta versão. Por isso, não há banner para aceitar ou rejeitar categorias inexistentes e não há registro fictício de consentimento. O painel de preferências permite consultar e limpar o armazenamento funcional. A hospedagem pode aplicar medidas técnicas de segurança, sujeitas à configuração do provedor."
+        "Métricas opcionais",
+        "O Google Analytics é carregado após sua autorização no painel de preferências. Mede páginas visitadas, origens reconhecidas e interações com links e serviços. O site não envia e-mail, parâmetros livres de URL nem conteúdo dos formulários nos eventos próprios de medição. O Google recebe dados técnicos da conexão. O armazenamento para publicidade permanece desativado. A escolha fica salva no navegador."
       ],
       [
         "Serviços externos e fontes",
@@ -53,7 +53,7 @@
       ],
       [
         "Como controlar preferências",
-        "Use Preferências de cookies no rodapé para apagar a preferência de unidade e o filtro temporário. Também é possível remover dados do domínio pelas configurações do navegador. Se houver futura integração opcional que dependa de consentimento, ela deverá permanecer bloqueada até a escolha e permitir rejeição e revogação. Nenhuma categoria opcional é ativada por esta etapa."
+        "Use Preferências de cookies no rodapé para aceitar ou revogar as métricas, apagar a preferência de unidade e remover o filtro temporário. A revogação interrompe o envio de eventos pelos controles do site e remove os cookies _ga acessíveis no domínio. Também é possível remover dados pelas configurações do navegador."
       ]
     ]
   ],

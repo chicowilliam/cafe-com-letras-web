@@ -8,7 +8,7 @@ import lunchData from '../data/almoco-executivo.json';
 import almocoClient from '../client/almoco?worker&url';
 import {renderSugestaoHome,renderSugestaoSecao,renderV2Sugestao,sugestaoSignature,sugestoesVigentes,type SugestoesData} from '../lib/sugestao';
 import sugestaoData from '../data/sugestao-do-chef.json';
-import {seoFor} from '../lib/seo';
+import {seoFor,pageGraph,shareImage} from '../lib/seo';
 import SiteFooter from '../components/SiteFooter.astro';
 import Visit from '../components/Visit.astro';
 import HomeExhibitions from '../components/HomeExhibitions.astro';
@@ -36,11 +36,11 @@ import livraria from '../design/v2/livraria.html?raw';
 import casa from '../design/v2/casa.html?raw';
 import celularRaw from '../design/claude/celular.html?raw';
 // custom: página gerada a partir dos dados (ex.: /artistas/<slug>/), com o mesmo cabeçalho, estilos e scripts.
-interface Custom {key:string;title:string;seoTitle?:string;description:string;path:string;html:string}
+interface Custom {image?:string;key:string;title:string;seoTitle?:string;description:string;path:string;html:string}
 interface Props {name?:string;custom?:Custom;documentTitle?:string}
 const {name='index',custom,documentTitle}=Astro.props;
 const titles:Record<string,WhatsAppContext>={index:'Home',gastronomia:'Gastronomia',programacao:'Programação',evento:'Evento',livraria:'Livraria',casa:'A Casa',celular:'Home no celular'};
-const descriptions:Record<string,string>={index:'Café com Letras Savassi, em Belo Horizonte. Restaurante, café, jazz club e livraria. Cardápio, programação e informações da casa.',gastronomia:'Gastronomia do Café com Letras Savassi: cardápio, almoço executivo, sugestões do chef, bar e vinhos.',programacao:'Programação cultural do Café com Letras Savassi: música, jazz, DJs, livros e exposições em Belo Horizonte.',evento:'Nova Onda: Matheus Avelar Quarteto no Café com Letras Savassi. Informações do modelo de evento da proposta visual.',livraria:'Livraria do Café com Letras Savassi: lançamentos, encontros e clubes de leitura.',casa:'Conheça o Café com Letras Savassi: história, endereço, horários de visita e eventos privados.',celular:'Café com Letras Savassi: gastronomia, programação cultural e informações da casa no celular.'};
+const descriptions:Record<string,string>={index:'Restaurante, livraria, música ao vivo e exposições na Savassi, em Belo Horizonte. Consulte o cardápio, a programação cultural, os horários e as reservas.',gastronomia:'Gastronomia do Café com Letras Savassi: cardápio, almoço executivo, sugestões do chef, bar e vinhos.',programacao:'Programação cultural do Café com Letras Savassi: música, jazz, DJs, livros e exposições em Belo Horizonte.',evento:'Nova Onda: Matheus Avelar Quarteto no Café com Letras Savassi. Informações do modelo de evento da proposta visual.',livraria:'Livraria do Café com Letras Savassi: lançamentos, encontros e clubes de leitura.',casa:'Conheça o Café com Letras Savassi: história, endereço, horários de visita e eventos privados.',celular:'Café com Letras Savassi: gastronomia, programação cultural e informações da casa no celular.'};
 // Home: destaque do dia e semana calculados no build; o navegador recalcula na virada do dia (src/client/home.ts).
 const homeArtists=new Map(publicData.artists.map(a=>[a.artist_id,a]));
 const now=process.env.CONTENT_DATE?{day:process.env.CONTENT_DATE,minutes:0}:bhNow();
@@ -68,13 +68,15 @@ const v2Design=!documentTitle&&((custom?.key.startsWith('artista')||custom?.key=
 const celular=mesa(dynamicHome(celularRaw));
 const gastronomiaPage=mesa(gastronomia);
 const content:Record<string,string>={index:home,gastronomia:gastronomiaPage,programacao:name==='programacao'?renderAgenda(programacao,publicData.events,homeArtists,homeState.today):programacao,evento,livraria,casa,celular};
-const title=custom?.seoTitle??('Café com Letras · '+(documentTitle??custom?.title??titles[name]));
-const description=documentTitle??custom?.description??descriptions[name];
+const title=custom?.seoTitle??(documentTitle??(custom?`${custom.title} · Café com Letras`:name==='index'?'Café com Letras Savassi · Restaurante e cultura em Belo Horizonte':`${titles[name]} · Café com Letras Savassi`));
+const description=documentTitle??custom?.description??descriptions[name]??'Café com Letras Savassi, em Belo Horizonte.';
 const canonical='https://cafecomletras.com.br'+(custom?custom.path:['index','celular'].includes(name)?'/':'/'+name+'/');
 const base=pages.find(p=>p.key==='savassi-desktop')!;
-// Somente entidades institucionais verificadas; não gerar Event para o modelo estático.
-const graph=seoFor(base).schema['@graph'].filter(x=>x['@type']!=='Event'&&x['@type']!=='WebPage');
-graph.push({'@type':'WebPage','@id':canonical+'#webpage',url:canonical,name:title,description,inLanguage:'pt-BR',isPartOf:{'@id':'https://cafecomletras.com.br/#website'}});
+const graph=seoFor(base).schema['@graph'].filter(x=>!['WebPage','BreadcrumbList'].includes(String(x['@type'])));
+const parent=custom?.key==='sets'&&custom.path!=='/sets/'?{name:'Sets do Café',path:'/sets/'}:
+ custom&&['artista','festival','exposicao'].some(key=>custom.key.startsWith(key))?{name:'Programação',path:'/programacao/'}:undefined;
+graph.push(...pageGraph(canonical,title,description,parent));
+const socialImage=custom?.image?new URL(custom.image,canonical).href:shareImage;
 const schema=JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c');
 const instituteName='Instituto Cidades Criativas';
 const instituteUrl='http://cidadescriativas.org.br/site/';
@@ -108,7 +110,7 @@ const [booksBeforeUpcoming,booksBeforeClubs,booksAfterClubs,booksAfterRecent]=ad
   <meta name="robots" content={production&&!documentTitle&&!['celular','evento'].includes(name)?'index, follow, max-image-preview:large':'noindex, nofollow'} />
   <link rel="canonical" href={canonical} />
   <meta property="og:type" content="website" /><meta property="og:locale" content="pt_BR" /><meta property="og:site_name" content="Café com Letras" />
-  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content="https://cafecomletras.com.br/img/share/cafe-com-letras.jpg" />
+  <meta property="og:title" content={title} /><meta property="og:description" content={description} /><meta property="og:url" content={canonical} /><meta property="og:image" content={socialImage} />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" href="/img/common/favicon.ico" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />

@@ -485,14 +485,14 @@
     "artistId": 1116,
     "slug": "vito-live-act",
     "kind": "DJ",
-    "genres": "DJ set com sax, flauta, gaita e voz",
+    "genres": "DJ set com saxofone, flauta, gaita e voz ao vivo",
     "photo": {
       "src": "/img/destaques/vito-live-act-800.webp",
       "small": "/img/destaques/vito-live-act-440.webp",
       "width": 800,
       "height": 1000,
-      "alt": "Vito tocando saxofone",
-      "position": "50% 20%"
+      "alt": "Vito tocando saxofone, de camisa vinho e suspensórios, diante de um fundo escuro",
+      "position": "50% 25%"
     }
   }
 ]

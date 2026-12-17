@@ -435,7 +435,10 @@ document.querySelectorAll<HTMLFormElement>('[data-newsletter-form]').forEach(for
       });
       const result = await response.json();
       status.textContent = result.message;
-      if (response.ok && result.ok) form.reset();
+      if (response.ok && result.ok) {
+        form.reset();
+        if (result.created === true) document.dispatchEvent(new Event('cafe-newsletter-created'));
+      }
     } catch {
       status.textContent = 'Não foi possível concluir a inscrição agora. Tente novamente mais tarde.';
     } finally {

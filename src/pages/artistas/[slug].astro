@@ -85,4 +85,4 @@ const html=template
  .replace('wrap g-5-7', bookLaunch && !photo ? 'wrap book-launch-layout' : 'wrap g-5-7');
 const description=`${artist.artist_name} no Café com Letras Savassi: ${profile.genres}.${next?` Agenda consultada em ${day(contentDay)}. Apresentação: ${day(next.calendar_date)}, ${shortTime(next.calendar_time)}.`:ex?` Exposição ${ex.title}: de ${longDay(ex.start)} a ${longDay(ex.end)}.`:''}`;
 ---
-<ClaudeLayout custom={{key:'artista',title:artist.artist_name,description,path:`/artistas/${profile.slug}/`,html}} />
+<ClaudeLayout custom={{key:'artista',image:photo?.src,title:artist.artist_name,description,path:`/artistas/${profile.slug}/`,html}} />
