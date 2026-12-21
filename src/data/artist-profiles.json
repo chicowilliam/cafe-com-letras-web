@@ -508,5 +508,19 @@
       "alt": "Igor Neves tocando teclado, de terno escuro, sob lâmpadas penduradas",
       "position": "50% 30%"
     }
+  },
+  {
+    "artistId": 1547,
+    "slug": "vinicius-mendes-e-rodrigo-torino-a-bossa-nova-mineira",
+    "kind": "Bossa Nova",
+    "genres": "bossa nova mineira",
+    "photo": {
+      "src": "/img/destaques/vinicius-mendes-e-rodrigo-torino-quarteto-800.webp",
+      "small": "/img/destaques/vinicius-mendes-e-rodrigo-torino-quarteto-440.webp",
+      "width": 800,
+      "height": 1000,
+      "alt": "Vinicius Mendes com saxofone tenor",
+      "position": "50% 30%"
+    }
   }
 ]
