@@ -494,5 +494,19 @@
       "alt": "Vito tocando saxofone, de camisa vinho e suspensórios, diante de um fundo escuro",
       "position": "50% 25%"
     }
+  },
+  {
+    "artistId": 1423,
+    "slug": "igor-neves-da-hora",
+    "kind": "Piano Bar",
+    "genres": "piano e teclados",
+    "photo": {
+      "src": "/img/destaques/igor-neves-da-hora-800.webp",
+      "small": "/img/destaques/igor-neves-da-hora-440.webp",
+      "width": 687,
+      "height": 859,
+      "alt": "Igor Neves tocando teclado, de terno escuro, sob lâmpadas penduradas",
+      "position": "50% 30%"
+    }
   }
 ]
