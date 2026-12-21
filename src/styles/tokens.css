@@ -38,6 +38,10 @@
 :root {
   --motion-press: 120ms;
   --motion-feedback: 160ms;
-  --motion-menu: 220ms;
+  --motion-navbar: 240ms;
+  --motion-menu: 400ms;
+  --motion-page: 350ms;
+  --motion-disclosure: 220ms;
+  --ease-exit: cubic-bezier(.4, 0, .6, 1);
   --motion-reveal: 280ms;
 }

@@ -1,3 +1,4 @@
+import {animateReveal} from './motion';
 import { bhNow, isUpcoming, watchAgendaDay } from '../lib/agenda-date';
 
 type Category = 'all' | 'music' | 'dj' | 'books';
@@ -94,6 +95,7 @@ export function initAgenda() {
       icon.toggleAttribute('hidden', icon.getAttribute('data-agenda-icon') !== (calendarMode ? 'list' : 'calendar'));
     }
     apply();
+    animateReveal(agenda);
   };
   switcher.addEventListener('click', toggle);
   switcher.addEventListener('keydown', event => { if (event.key === ' ') toggle(event); });
@@ -102,9 +104,11 @@ export function initAgenda() {
     if (button?.dataset.day) {
       day = button.dataset.day;
       apply(day);
+      animateReveal(agenda);
     } else if (button?.dataset.month) {
       month = button.dataset.month;
       apply();
+      animateReveal(agenda);
       toolbar.querySelector<HTMLElement>('[data-day][aria-pressed="true"]')?.focus({ preventScroll: true });
     }
   });
@@ -113,10 +117,12 @@ export function initAgenda() {
       const selected = control.dataset.agendaFilter as Category;
       if (!categories.has(selected)) return;
       event.preventDefault();
+      if(category===selected)return;
       category = selected;
       month = '';
       day = '';
       apply();
+      animateReveal(agenda);
     }
     control.addEventListener('click', activate);
     control.addEventListener('keydown', event => { if (event.key === ' ') activate(event); });

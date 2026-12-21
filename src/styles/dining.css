@@ -194,7 +194,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .dining-filters .chip { transition: background-color var(--motion-feedback); }
-  .menu-navigation[data-ready] { transition: top 200ms var(--curva); }
+  .menu-navigation[data-ready] { transition: top var(--motion-navbar) var(--curva); }
 }
 @media (max-width: 900px) {
   .dining-overview { grid-template-columns: minmax(0, 1fr); }

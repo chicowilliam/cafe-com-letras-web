@@ -6,13 +6,13 @@ html:has(.site-header) {
   position: sticky;
   top: 0;
   z-index: 24;
-  transition: transform 210ms cubic-bezier(.22, 1, .36, 1);
+  transition: transform var(--motion-navbar) var(--ease-ui);
 }
 .site-header[data-hidden]:not(:has(:focus-visible)) {
   transform: translateY(-100%);
   pointer-events: none;
-  transition-timing-function: cubic-bezier(.32, .1, .55, 1);
-  transition-duration: 180ms;
+  transition-timing-function: var(--ease-exit);
+  transition-duration: var(--motion-navbar);
 }
 .site-logo { display: block; line-height: 0; }
 .site-logo img { width: auto; height: 52px; }

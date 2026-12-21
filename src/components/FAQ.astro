@@ -15,6 +15,7 @@ const {v2=false}=Astro.props;
 </div>
 </section>
 <script>
+ import {motionTiming} from '../client/motion';
  const motion = matchMedia('(prefers-reduced-motion: reduce)');
 
  for (const details of document.querySelectorAll<HTMLDetailsElement>('[data-faq] details')) {
@@ -26,7 +27,7 @@ const {v2=false}=Astro.props;
 
   summary.addEventListener('click', event => {
    const expanded = !details.open || details.hasAttribute('data-closing');
-   if (motion.matches && !animation) return;
+   if ((motion.matches || event.detail===0) && !animation) return;
 
    event.preventDefault();
    const currentHeight = details.open ? answer.getBoundingClientRect().height : 0;
@@ -45,7 +46,7 @@ const {v2=false}=Astro.props;
     animation = undefined;
    };
 
-   if (motion.matches) {
+   if (motion.matches || event.detail===0) {
     finish();
     return;
    }
@@ -53,7 +54,7 @@ const {v2=false}=Astro.props;
    animation = answer.animate(
     [{ height: `${currentHeight}px` },
      { height: `${expanded ? answer.scrollHeight : 0}px` }],
-    { duration: expanded ? 210 : 160, easing: 'cubic-bezier(.2,.65,.35,1)' },
+    motionTiming(expanded?'--motion-disclosure':'--motion-feedback'),
    );
    animation.onfinish = finish;
   });

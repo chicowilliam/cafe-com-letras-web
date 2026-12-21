@@ -10,7 +10,7 @@ body[data-v2]{
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:128px;
   --gutter:20px; --max:1360px;
   --raio-acao:999px;
-  --t-rapida:150ms; --t-media:220ms; --curva:cubic-bezier(.2,.7,.2,1);
+  --t-rapida:var(--motion-feedback); --t-media:var(--motion-disclosure); --curva:var(--ease-ui);
 }
 @media (min-width:768px){body[data-v2]{--gutter:40px}}
 @media (min-width:1280px){body[data-v2]{--gutter:56px}}
@@ -21,7 +21,7 @@ body[data-v2]{margin:0;background:var(--papel);color:var(--tinta);font-family:va
 body[data-v2] img{display:block;max-width:100%;height:auto}
 body[data-v2] h1,body[data-v2] h2,body[data-v2] h3,body[data-v2] h4{font-family:var(--f-display);font-weight:800;letter-spacing:-.025em;line-height:.98;margin:0;text-wrap:balance}
 body[data-v2] p{margin:0;max-width:38em}
-body[data-v2] a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;transition:text-decoration-thickness var(--t-rapida) var(--curva),color var(--t-rapida) var(--curva)}
+body[data-v2] a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em;transition:opacity var(--t-rapida) var(--curva),text-decoration-thickness var(--t-rapida) var(--curva),color var(--t-rapida) var(--curva),border-color var(--t-rapida) var(--curva)}
 body[data-v2] a:hover{text-decoration-thickness:2px}
 body[data-v2] :focus-visible{outline:2px solid var(--palco);outline-offset:3px;border-radius:2px}
 body[data-v2] .inv :focus-visible,body[data-v2] .no-palco :focus-visible,body[data-v2] .na-mesa :focus-visible{outline-color:#fff}
@@ -65,7 +65,7 @@ body[data-v2] .link:hover{text-decoration-thickness:3px}
 body[data-v2] .topo{border-bottom:1px solid var(--linha);background:var(--papel);position:relative;z-index:40}
 @media (min-width:1024px){
   html:has([data-desktop-header]){scroll-padding-top:calc(var(--site-header-height, 79px) + 12px)}
-  body[data-v2] .topo{position:sticky;top:0;transition:transform 200ms var(--curva)}
+  body[data-v2] .topo{position:sticky;top:0;transition:transform var(--motion-navbar) var(--curva)}
   body[data-v2] .topo[data-hidden]:not(:focus-within){transform:translateY(-100%);pointer-events:none}
   body[data-v2][data-page="index"] .topo:not([data-past-opening]){position:relative;transition:none}
   body[data-v2] .topo:is(:focus-within,[data-past-opening="entering"]){transition:none}
@@ -103,9 +103,6 @@ body[data-v2] .menu-m{position:static}
 body[data-v2] .menu-m>summary{list-style:none;display:grid;place-items:center;width:46px;height:46px;border:1.5px solid var(--tinta);border-radius:var(--raio-acao);color:var(--tinta);cursor:pointer;position:relative;z-index:52;background:var(--papel);transition:background-color var(--t-rapida) var(--curva)}
 body[data-v2] .menu-m>summary:active{background:var(--pedra)}
 body[data-v2] .menu-m>summary::-webkit-details-marker{display:none}
-body[data-v2] .menu-m>summary .fechar{display:none}
-body[data-v2] .menu-m[open]>summary .abrir{display:none}
-body[data-v2] .menu-m[open]>summary .fechar{display:inline}
 body[data-v2] .menu-m .painel{position:fixed;inset:0;z-index:51;background:var(--papel);padding:96px var(--gutter) 32px;overflow-y:auto;display:flex;flex-direction:column;gap:var(--s6)}
 body[data-v2] .menu-m .painel nav{display:flex;flex-direction:column}
 body[data-v2] .menu-m .painel nav a{font-family:var(--f-display);font-weight:800;font-size:36px;letter-spacing:-.02em;line-height:1.1;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--linha)}
@@ -310,7 +307,7 @@ body[data-v2] .acordeao summary{list-style:none;display:flex;align-items:center;
 body[data-v2] .acordeao summary::-webkit-details-marker{display:none}
 body[data-v2] .acordeao summary .qtd{font-weight:500;font-size:15px;color:var(--texto-2);margin-left:auto}
 body[data-v2] .acordeao summary::after{content:"";flex:none;width:12px;height:12px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform var(--t-media) var(--curva)}
-body[data-v2] .acordeao details[open] summary::after{transform:rotate(225deg) translateY(-3px)}
+body[data-v2] .acordeao details[open]:not([data-closing]) summary::after{transform:rotate(225deg) translateY(-3px)}
 body[data-v2] .acordeao summary:hover{color:var(--mesa)}
 body[data-v2] .acordeao .conteudo{padding:0 0 var(--s5)}
 body[data-v2] .acordeao.faq summary{font-size:19px;font-weight:600;letter-spacing:0}
@@ -445,7 +442,7 @@ body[data-v2] .topo .marca img { object-fit: contain; object-position: left; }
 @media (width < 1024px){
   html:has([data-desktop-header]){scroll-padding-top:calc(var(--site-header-height, 65px) + 12px)}
   html:has(.menu-m[open]){overflow:hidden}
-  body[data-v2] .topo{position:sticky;top:0;transition:transform 200ms var(--curva)}
+  body[data-v2] .topo{position:sticky;top:0;transition:transform var(--motion-navbar) var(--curva)}
   body[data-v2][data-page="index"] .topo:not([data-past-opening]){position:relative;transition:none}
   body[data-v2] .topo[data-hidden]:not(:has(.menu-m[open],:focus-visible)){transform:translateY(-100%);pointer-events:none}
   body[data-v2] .topo:is([data-past-opening="entering"],:has(.menu-m[open],:focus-visible)){transition:none}
@@ -570,7 +567,7 @@ body[data-v2] .programa .agenda-barra {
   margin-block: var(--s2) var(--s4);
   background: var(--papel);
   border-bottom: 1px solid var(--linha);
-  transition: top 200ms var(--curva);
+  transition: top var(--motion-navbar) var(--curva);
 }
 @media (min-width: 1024px) {
   body[data-v2]:has(.topo[data-hidden]:not(:focus-within)) .programa .agenda-barra { top: 0; }
@@ -599,12 +596,17 @@ body[data-v2] .agenda-barra a {
   white-space: nowrap;
 }
 body[data-v2] .agenda-barra a:is(:hover,[aria-pressed="true"]) { color: var(--palco); }
-body[data-v2] .agenda-filtros a[aria-pressed="true"]::after {
+body[data-v2] .agenda-filtros a::after {
   content: "";
   position: absolute;
   inset: auto 8px 0;
   border-bottom: 2px solid currentColor;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform var(--motion-disclosure) var(--ease-ui), opacity var(--motion-feedback) var(--ease-ui);
 }
+body[data-v2] .agenda-filtros a[aria-pressed="true"]::after { transform: scaleX(1); opacity: 1; }
+body[data-design='claude'][data-input='keyboard'] .agenda-filtros a::after { transition: none; }
 body[data-v2] .agenda-vista svg[hidden] { display:none; }
 body[data-v2] .agenda-barra a:focus-visible { outline-offset: -3px; }
 @media (max-width: 480px) {

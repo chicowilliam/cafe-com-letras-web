@@ -1,3 +1,4 @@
+import {animateReveal} from './motion';
 import data from '../data/almoco-executivo.json';
 import sugestaoData from '../data/sugestao-do-chef.json';
 import {renderSugestaoHome,renderSugestaoSecao,renderV2Sugestao,sugestaoSignature,sugestoesVigentes,type SugestoesData} from '../lib/sugestao';
@@ -49,7 +50,7 @@ function refresh(){
  timer=window.setTimeout(refresh,60_000-date.getTime()%60_000);
 }
 
-function select(tab:HTMLButtonElement,focus=false){
+function select(tab:HTMLButtonElement,focus=false,animate=false){
  const list=tab.closest('[role="tablist"]');
  const root=tab.closest('[data-almoco]');
  if(!list||!root)return;
@@ -58,7 +59,11 @@ function select(tab:HTMLButtonElement,focus=false){
   other.setAttribute('aria-selected',String(on));
   other.tabIndex=on?0:-1;
   const panel=root.querySelector<HTMLElement>('#'+CSS.escape(other.getAttribute('aria-controls')??''));
-  if(panel)panel.hidden=!on;
+  if(panel){
+   const changed=panel.hidden&&on;
+   panel.hidden=!on;
+   if(changed&&animate)animateReveal(panel);
+  }
  }
  if(focus)tab.focus();
 }
@@ -89,7 +94,7 @@ function initAlmoco(){
  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refresh();});
  document.addEventListener('click',event=>{
   const tab=event.target instanceof Element?event.target.closest<HTMLButtonElement>('[data-almoco-tab]'):null;
-  if(tab)select(tab);
+  if(tab)select(tab,false,event.detail>0);
  });
  document.addEventListener('keydown',event=>{
   const tab=event.target instanceof Element?event.target.closest<HTMLButtonElement>('[data-almoco-tab]'):null;
