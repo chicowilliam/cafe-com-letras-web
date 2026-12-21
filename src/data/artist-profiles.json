@@ -497,29 +497,15 @@
   },
   {
     "artistId": 1423,
-    "slug": "igor-neves",
+    "slug": "igor-neves-da-hora",
     "kind": "Piano Bar",
     "genres": "piano e teclados",
     "photo": {
-      "src": "/img/destaques/igor-neves-687.webp",
-      "small": "/img/destaques/igor-neves-440.webp",
+      "src": "/img/destaques/igor-neves-da-hora-800.webp",
+      "small": "/img/destaques/igor-neves-da-hora-440.webp",
       "width": 687,
       "height": 859,
-      "alt": "Igor Neves tocando teclado",
-      "position": "50% 25%"
-    }
-  },
-  {
-    "artistId": 1547,
-    "slug": "vinicius-mendes-e-rodrigo-torino-a-bossa-nova-mineira",
-    "kind": "Bossa Nova",
-    "genres": "bossa nova mineira",
-    "photo": {
-      "src": "/img/destaques/vinicius-mendes-e-rodrigo-torino-quarteto-800.webp",
-      "small": "/img/destaques/vinicius-mendes-e-rodrigo-torino-quarteto-440.webp",
-      "width": 800,
-      "height": 1000,
-      "alt": "Vinicius Mendes com saxofone tenor",
+      "alt": "Igor Neves tocando teclado, de terno escuro, sob lâmpadas penduradas",
       "position": "50% 30%"
     }
   }
