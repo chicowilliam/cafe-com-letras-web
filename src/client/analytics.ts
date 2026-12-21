@@ -18,7 +18,9 @@ const cleanHost = (url: URL) => url.hostname.replace(/^(www|m)\./, '');
 export function initAnalytics(dialog: HTMLDialogElement) {
   const id = dialog.dataset.ga4 ?? '';
   const controls = dialog.querySelector<HTMLElement>('[data-analytics-controls]');
-  if (!/^G-[A-Z0-9]+$/.test(id) || !controls) return;
+  const gaEnabled = /^G-[A-Z0-9]+$/.test(id);
+  const rumEnabled = dialog.dataset.webAnalytics === 'enabled';
+  if ((!gaEnabled && !rumEnabled) || !controls) return;
 
   const allow = controls.querySelector<HTMLButtonElement>('[data-analytics-allow]')!;
   const status = controls.querySelector<HTMLElement>('[data-analytics-status]')!;
@@ -26,6 +28,32 @@ export function initAnalytics(dialog: HTMLDialogElement) {
   const optOut = `ga-disable-${id}`;
   let active = false;
   let initialized = false;
+  let beacon: HTMLScriptElement | undefined;
+  let pendingBeacon: AbortController | undefined;
+
+  async function loadBeacon() {
+    if (!rumEnabled || beacon || pendingBeacon || document.querySelector('script[data-cf-beacon]')) return;
+    const request = new AbortController();
+    pendingBeacon = request;
+    try {
+      const response = await fetch('/api/web-analytics', { signal: request.signal });
+      if (!response.ok || response.status === 204 || pendingBeacon !== request) return;
+      const { token } = await response.json();
+      if (!active || request.signal.aborted || typeof token !== 'string' || !/^[a-f0-9]{32}$/i.test(token)) return;
+      if (document.querySelector('script[data-cf-beacon]')) return;
+      beacon = document.createElement('script');
+      beacon.type = 'module';
+      beacon.async = true;
+      beacon.referrerPolicy = 'no-referrer';
+      beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      beacon.dataset.cfBeacon = JSON.stringify({ token });
+      document.head.append(beacon);
+    } catch {
+      // A medição opcional não interfere na navegação.
+    } finally {
+      if (pendingBeacon === request) pendingBeacon = undefined;
+    }
+  }
 
   const current = new URL(location.href);
   const canonical = document.querySelector<HTMLLinkElement>('link[rel=canonical]');
@@ -54,7 +82,7 @@ export function initAnalytics(dialog: HTMLDialogElement) {
   function tag(..._args: unknown[]) { layer.push(arguments); }
 
   function send(name: string, details: Record<string, string> = {}) {
-    if (active) tag('event', name, { ...context, ...details, send_to: id });
+    if (active && gaEnabled) tag('event', name, { ...context, ...details, send_to: id });
   }
 
   function setPreference(allowed: boolean) {
@@ -63,20 +91,26 @@ export function initAnalytics(dialog: HTMLDialogElement) {
     const consent = allowed && !gpc;
     status.textContent = gpc ? 'Métricas desativadas pelo Global Privacy Control.' :
       consent ? 'Métricas permitidas.' : 'Métricas desativadas.';
-    Reflect.set(window, optOut, !consent);
+    if (gaEnabled) Reflect.set(window, optOut, !consent);
     if (consent === active) return;
     active = consent;
     if (!consent) {
-      tag('consent', 'update', denied);
+      if (initialized) tag('consent', 'update', denied);
+      pendingBeacon?.abort();
+      pendingBeacon = undefined;
       for (const cookie of document.cookie.split(';')) {
         const name = cookie.trim().split('=')[0];
         if (!name || !/^_ga(?:_[A-Z0-9]+)?$/.test(name)) continue;
         document.cookie = name + '=; Max-Age=0; Path=/; Secure';
         document.cookie = name + '=; Max-Age=0; Path=/; Secure; Domain=' + location.hostname;
       }
+      // O recarregamento encerra os listeners do beacon.
+      if (beacon) location.reload();
       return;
     }
 
+    void loadBeacon();
+    if (!gaEnabled) return;
     const granted = { ...denied, analytics_storage: 'granted' };
     if (initialized) {
       tag('consent', 'update', granted);

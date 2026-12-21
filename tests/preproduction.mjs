@@ -52,3 +52,35 @@ for (const [platform, url, host] of widgetUrls) {
 }
 assert.equal(setEmbed('SoundCloud', 'https://on.soundcloud.com/example'), undefined);
 assert.equal(setEmbed('Spotify', 'https://open.spotify.com.example.org/track/example123'), undefined);
+
+const rumToken='a'.repeat(32);
+const rumEnv={CF_WEB_ANALYTICS_TOKEN:rumToken,GA4_MEASUREMENT_ID:'G-TEST'};
+for(const [host,country,gpc,expected] of [
+ ['cafecomletras.com.br','BR',false,200],
+ ['cafecomletras.com.br','DE',false,204],
+ ['cafecomletras.com.br','GB',false,204],
+ ['cafecomletras.com.br','CH',false,204],
+ ['cafecomletras.com.br','XX',false,204],
+ ['cafecomletras.com.br','BR',true,204],
+ ['hash.cafe-com-letras-pages.pages.dev','BR',false,204],
+]){
+ const request=new Request(`https://${host}/api/web-analytics`,{headers:gpc?{'Sec-GPC':'1'}:{}});
+ Object.defineProperty(request,'cf',{value:{country}});
+ const response=await onRequest({request,env:rumEnv,next:async()=>new Response(null,{status:500})});
+ assert.equal(response.status,expected);
+ assert.equal(response.headers.get('Cache-Control'),'private, no-store');
+ if(expected===200)assert.deepEqual(await response.json(),{token:rumToken});
+}
+for(const [host,expected] of [['cafecomletras.com.br',true],['hash.cafe-com-letras-pages.pages.dev',false]]){
+ const response=await onRequest({
+  request:new Request(`https://${host}/`),env:rumEnv,
+  next:async()=>new Response('<dialog data-web-analytics="" data-ga4=""></dialog>',{headers:{'Content-Type':'text/html'}}),
+ });
+ const policy=response.headers.get('Content-Security-Policy');
+ assert.equal(response.headers.get('Cache-Control')?.includes('no-transform')??false,expected);
+ assert.equal(policy.includes('https://static.cloudflareinsights.com/beacon.min.js'),expected);
+ assert.equal(policy.includes('https://cloudflareinsights.com/cdn-cgi/rum'),expected);
+ assert.equal(policy.includes('https://www.googletagmanager.com'),expected);
+ assert.equal((await response.text()).includes('data-web-analytics="enabled"'),expected);
+}
+console.log('Web Analytics: CSP, produção, região e GPC validados.');
