@@ -522,19 +522,5 @@
       "alt": "Vinicius Mendes com saxofone tenor",
       "position": "50% 30%"
     }
-  },
-  {
-    "artistId": 1548,
-    "slug": "celio-balona-e-jaiminho",
-    "kind": "Bossa Nova",
-    "genres": "bossa nova",
-    "photo": {
-      "src": "/img/destaques/celio-balona-e-jaiminho-595.webp",
-      "small": "/img/destaques/celio-balona-e-jaiminho-440.webp",
-      "width": 595,
-      "height": 744,
-      "alt": "Célio Balona com seu acordeão",
-      "position": "50% 30%"
-    }
   }
 ]
