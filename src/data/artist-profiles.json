@@ -522,5 +522,31 @@
       "alt": "Vinicius Mendes com saxofone tenor",
       "position": "50% 30%"
     }
+  },
+  {
+    "artistId": 1514,
+    "slug": "bossa-nova-com-barbara-barcellos-e-evan-megaro-quarteto",
+    "kind": "Bossa Nova",
+    "genres": "bossa nova, MPB e jazz",
+    "photo": {
+      "src": "/img/destaques/bossa-nova-com-barbara-barcellos-e-evan-megaro-quarteto-800.webp",
+      "small": "/img/destaques/bossa-nova-com-barbara-barcellos-e-evan-megaro-quarteto-440.webp",
+      "width": 800,
+      "height": 1000,
+      "alt": "Bárbara Barcellos sorrindo ao lado de Evan Megaro",
+      "position": "50% 30%"
+    }
+  },
+  {
+    "artistId": 1548,
+    "slug": "contraponto-de-encontro-essencial",
+    "kind": "Livro",
+    "genres": "clube de leitura · “Essencial”"
+  },
+  {
+    "artistId": 1549,
+    "slug": "ler-em-voz-alta-gesto-de-gravidade",
+    "kind": "Livro",
+    "genres": "leitura coletiva · “Gesto de gravidade”"
   }
 ]
