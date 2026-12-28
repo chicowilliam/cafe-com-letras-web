@@ -21,8 +21,11 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
 
   <div class="opening-layout">
     <div class="opening-copy">
+      <div class="opening-message">
       <h1 id="cafe-opening-title">A vida <span>com cultura</span> <span>é melhor.</span></h1>
       <p class="opening-description">Bistrô, livraria, exposições e música ao vivo, de dia e à noite. Desde 1996 na Savassi, aberto todos os dias a partir das 12h.</p>
+      <p class="holiday-note" hidden>Uma pequena pausa.<br/>Voltamos dia 4 de janeiro. Até breve!</p>
+      </div>
       <div class="opening-actions">
         <a href="/programacao/">Programação cultural</a>
         <a href="/gastronomia/#cardapio">Cardápio</a>
@@ -192,3 +195,37 @@ const photos = [4, 1, 8, 2, 5, 6, 7, 9, 3];
     .opening-frame:is(.is-current, .is-previous) img { animation: none; }
   }
 </style>
+
+<style>
+  .opening-message { position: relative; display: flow-root; }
+  .opening-message:has(.holiday-note:not([hidden])) :is(h1,.opening-description) {
+    visibility: hidden;
+  }
+  .holiday-note:not([hidden]) {
+    position: absolute;
+    bottom: clamp(14px, 2vw, 30px);
+    left: 0;
+    color: var(--opening-cream);
+    font: italic 400 clamp(25px, 4.4vw, 78px)/1.04 var(--f-texto);
+    letter-spacing: -.035em;
+    text-shadow: 0 1px 8px var(--opening-ink);
+  }
+  @media(max-width:767px) {
+    .holiday-note:not([hidden]) { font-size: min(6.6vw, 38px); }
+  }
+</style>
+<script>
+  const note = document.querySelector<HTMLElement>('.holiday-note');
+  const until = Date.parse('2027-01-04T00:00:00-03:00'); // America/Sao_Paulo
+  let timer: number;
+  function syncNotice() {
+    if (!note) return;
+    clearTimeout(timer);
+    const remaining = until - Date.now();
+    note.hidden = remaining <= 0;
+    if (remaining > 0) timer = window.setTimeout(syncNotice, Math.min(remaining, 2147483647));
+  }
+  syncNotice();
+  window.addEventListener('pageshow', syncNotice);
+  document.addEventListener('visibilitychange', syncNotice);
+</script>
