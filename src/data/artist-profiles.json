@@ -604,5 +604,19 @@
       "alt": "Andreia Around sorrindo, tocando nos toca-discos digitais",
       "position": "50% 30%"
     }
+  },
+  {
+    "artistId": 962,
+    "slug": "dj-fumaca",
+    "kind": "DJ",
+    "genres": "rap, R&B e música brasileira",
+    "photo": {
+      "src": "/img/destaques/dj-fumaca-592.webp",
+      "small": "/img/destaques/dj-fumaca-440.webp",
+      "width": 592,
+      "height": 741,
+      "alt": "DJ Fumaça de boné rosa, segurando um disco de vinil entre estantes de discos",
+      "position": "50% 30%"
+    }
   }
 ]
