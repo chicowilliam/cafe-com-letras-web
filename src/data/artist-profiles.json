@@ -590,5 +590,19 @@
       "alt": "DJ SoulPolis sorrindo, segurando uma controladora",
       "position": "50% 30%"
     }
+  },
+  {
+    "artistId": 619,
+    "slug": "dj-andreia-around",
+    "kind": "DJ",
+    "genres": "world music, jazzy, funky e bossa",
+    "photo": {
+      "src": "/img/destaques/dj-andreia-around-480.webp",
+      "small": "/img/destaques/dj-andreia-around-440.webp",
+      "width": 480,
+      "height": 600,
+      "alt": "Andreia Around sorrindo, tocando nos toca-discos digitais",
+      "position": "50% 30%"
+    }
   }
 ]
