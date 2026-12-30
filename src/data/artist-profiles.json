@@ -548,5 +548,47 @@
     "slug": "ler-em-voz-alta-gesto-de-gravidade",
     "kind": "Livro",
     "genres": "leitura coletiva · “Gesto de gravidade”"
+  },
+  {
+    "artistId": 1317,
+    "slug": "dj-linguini",
+    "kind": "DJ",
+    "genres": "música eletrônica periférica e hip hop",
+    "photo": {
+      "src": "/img/destaques/dj-linguini-662.webp",
+      "small": "/img/destaques/dj-linguini-440.webp",
+      "width": 662,
+      "height": 827,
+      "alt": "Retrato de Linguini de camiseta verde",
+      "position": "50% 30%"
+    }
+  },
+  {
+    "artistId": 1390,
+    "slug": "dj-pp",
+    "kind": "DJ",
+    "genres": "indie brasileiro e músicas das Geraes",
+    "photo": {
+      "src": "/img/destaques/dj-pp-800.webp",
+      "small": "/img/destaques/dj-pp-440.webp",
+      "width": 800,
+      "height": 1000,
+      "alt": "DJ PP com fones de ouvido, tocando",
+      "position": "50% 30%"
+    }
+  },
+  {
+    "artistId": 1346,
+    "slug": "dj-soulpolis",
+    "kind": "DJ",
+    "genres": "disco, soul, house e música afro-brasileira",
+    "photo": {
+      "src": "/img/destaques/dj-soulpolis-800.webp",
+      "small": "/img/destaques/dj-soulpolis-440.webp",
+      "width": 800,
+      "height": 1000,
+      "alt": "DJ SoulPolis sorrindo, segurando uma controladora",
+      "position": "50% 30%"
+    }
   }
 ]
