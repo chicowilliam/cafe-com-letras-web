@@ -646,5 +646,19 @@
       "alt": "DJ Aída Lage sorrindo, com fones de ouvido apoiados no rosto",
       "position": "50% 30%"
     }
+  },
+  {
+    "artistId": 1550,
+    "slug": "dj-ramon-farias",
+    "kind": "DJ",
+    "genres": "soul music, do northern soul ao samba rock",
+    "photo": {
+      "src": "/img/destaques/dj-ramon-farias-682.webp",
+      "small": "/img/destaques/dj-ramon-farias-440.webp",
+      "width": 682,
+      "height": 852,
+      "alt": "DJ Ramon Farias de jaqueta laranja, mixando nos toca-discos",
+      "position": "50% 30%"
+    }
   }
 ]
