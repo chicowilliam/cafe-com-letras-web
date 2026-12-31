@@ -618,5 +618,33 @@
       "alt": "DJ Fumaça de boné rosa, segurando um disco de vinil entre estantes de discos",
       "position": "50% 30%"
     }
+  },
+  {
+    "artistId": 41,
+    "slug": "dj-dju",
+    "kind": "DJ",
+    "genres": "anos 1970 e 1980, nacionais e internacionais",
+    "photo": {
+      "src": "/img/destaques/dj-dju-260.webp",
+      "small": "/img/destaques/dj-dju-260.webp",
+      "width": 260,
+      "height": 325,
+      "alt": "DJ Dju sorrindo, de fones de ouvido, nos toca-discos (foto em preto e branco)",
+      "position": "50% 30%"
+    }
+  },
+  {
+    "artistId": 582,
+    "slug": "dj-aida-lage",
+    "kind": "DJ",
+    "genres": "brasilidades e latinidades",
+    "photo": {
+      "src": "/img/destaques/dj-aida-lage-800.webp",
+      "small": "/img/destaques/dj-aida-lage-440.webp",
+      "width": 800,
+      "height": 1000,
+      "alt": "DJ Aída Lage sorrindo, com fones de ouvido apoiados no rosto",
+      "position": "50% 30%"
+    }
   }
 ]
