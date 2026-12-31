@@ -660,5 +660,19 @@
       "alt": "DJ Ramon Farias de jaqueta laranja, mixando nos toca-discos",
       "position": "50% 30%"
     }
+  },
+  {
+    "artistId": 1551,
+    "slug": "jaiminho-silva-trio",
+    "kind": "Bossa Nova",
+    "genres": "bossa nova, jazz e MPB",
+    "photo": {
+      "src": "/img/destaques/jaiminho-silva-trio-800.webp",
+      "small": "/img/destaques/jaiminho-silva-trio-440.webp",
+      "width": 800,
+      "height": 1000,
+      "alt": "Jaiminho Silva sorrindo ao piano de cauda, de terno preto",
+      "position": "40% 25%"
+    }
   }
 ]
