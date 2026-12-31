@@ -646,5 +646,33 @@
       "alt": "DJ Aída Lage sorrindo, com fones de ouvido apoiados no rosto",
       "position": "50% 30%"
     }
+  },
+  {
+    "artistId": 1550,
+    "slug": "dj-ramon-farias",
+    "kind": "DJ",
+    "genres": "soul music, do northern soul ao samba rock",
+    "photo": {
+      "src": "/img/destaques/dj-ramon-farias-682.webp",
+      "small": "/img/destaques/dj-ramon-farias-440.webp",
+      "width": 682,
+      "height": 852,
+      "alt": "DJ Ramon Farias de jaqueta laranja, mixando nos toca-discos",
+      "position": "50% 30%"
+    }
+  },
+  {
+    "artistId": 1551,
+    "slug": "jaiminho-silva-trio",
+    "kind": "Bossa Nova",
+    "genres": "bossa nova, jazz e MPB",
+    "photo": {
+      "src": "/img/destaques/jaiminho-silva-trio-800.webp",
+      "small": "/img/destaques/jaiminho-silva-trio-440.webp",
+      "width": 800,
+      "height": 1000,
+      "alt": "Jaiminho Silva sorrindo ao piano de cauda, de terno preto",
+      "position": "40% 25%"
+    }
   }
 ]
