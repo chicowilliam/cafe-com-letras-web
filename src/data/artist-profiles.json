@@ -674,5 +674,19 @@
       "alt": "Jaiminho Silva sorrindo ao piano de cauda, de terno preto",
       "position": "40% 25%"
     }
+  },
+  {
+    "artistId": 1552,
+    "slug": "nailon-e-aco",
+    "kind": "Jazz",
+    "genres": "música instrumental, de Frank Zappa a Hermeto Pascoal",
+    "photo": {
+      "src": "/img/destaques/nailon-e-aco-800.webp",
+      "small": "/img/destaques/nailon-e-aco-440.webp",
+      "width": 800,
+      "height": 1000,
+      "alt": "Alexandre Gismonti, com o violão, e Bracher, com a guitarra, sorrindo diante de uma cortina verde",
+      "position": "50% 30%"
+    }
   }
 ]
